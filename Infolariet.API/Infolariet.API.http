@@ -1,0 +1,6 @@
+@Infolariet.API_HostAddress = http://localhost:5129
+
+GET {{Infolariet.API_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

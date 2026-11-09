@@ -1,0 +1,10 @@
+<Solution>
+  <Project Path="docker-compose.dcproj">
+    <Build />
+  </Project>
+  <Project Path="Infolariet.API/Infolariet.API.csproj" />
+  <Project Path="Infolariet.Client/Infolariet.Client.csproj" />
+  <Project Path="Infolariet.Domain/Infolariet.Domain.csproj" />
+  <Project Path="Infolariet.Infrastructure/Infolariet.Infrastructure.csproj" />
+  <Project Path="Infolariet.Shared/Infolariet.Shared.csproj" />
+</Solution>

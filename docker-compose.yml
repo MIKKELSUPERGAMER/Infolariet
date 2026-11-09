@@ -1,0 +1,33 @@
+services:
+  infolariet.api:
+    container_name: infolariet-api
+    image: ${DOCKER_REGISTRY-}infolarietapi
+    build:
+      context: .
+      dockerfile: Infolariet.API/Dockerfile
+    networks:
+      - backend
+      - frontend #backend til at connecte til databasen, frontend er så man kan tilgå uden fra compose netværket
+    ports:
+      - 9900:8081
+    depends_on:
+      - infolariet.db #denne docker container starter kun når db kører
+
+  infolariet.db:
+    container_name: infolariet-db
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    networks:
+      - backend
+    ports:
+      - 1433:1433
+    hostname: infolariet.db #DNS navn til compose netværket, den opretter også navnet på docker build som DNS navn, så dette er overflødigt lige nu, men nu er den klar til at ændres!!, den laver også "container_name"
+    environment:
+      SA_PASSWORD: "YourStrong!Passw0rd"
+      ACCEPT_EULA: "Y"
+
+networks:
+  frontend:
+    driver: bridge #bridge er default, så det er unødigt at definere her, men så står det!!!!
+  backend:
+    internal: true
+    driver: bridge
