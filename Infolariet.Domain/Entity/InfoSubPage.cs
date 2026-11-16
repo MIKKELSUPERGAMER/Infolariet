@@ -6,6 +6,8 @@ namespace Infolariet.Domain.Entity
 {
     public class InfoSubPage : AggregateRoot
     {
+        //EF
+        public virtual InfoPage InfoPage { get; private set; }
 
         private InfoSubPage()
         {

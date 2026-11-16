@@ -6,7 +6,10 @@ namespace Infolariet.Domain.Entity
 {
     public class InfoPage : AggregateRoot
     {
-
+        //EF
+        public virtual MainPage MainPage { get; private set; }
+        public virtual List<InfoSubPage> InfoSubPages { get; private set; } = new List<InfoSubPage>();
+        
         private InfoPage()
         {
 

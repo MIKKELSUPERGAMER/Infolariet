@@ -6,6 +6,8 @@ namespace Infolariet.Domain.Entity
 {
     public class AnswerOption : AggregateRoot
     {
+        //EF
+        public virtual Question Question { get; private set; }
 
         private AnswerOption()
         {
