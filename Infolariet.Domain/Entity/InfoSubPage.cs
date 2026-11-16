@@ -4,17 +4,17 @@ using System.Text;
 
 namespace Infolariet.Domain.Entity
 {
-    public class QuizPage : Entity
+    public class InfoSubPage : AggregateRoot
     {
 
-        private QuizPage()
+        private InfoSubPage()
         {
 
         }
 
-        public static QuizPage Create()
+        public static InfoSubPage Create()
         {
-            return new QuizPage();
+            return new InfoSubPage();
         }
     }
 }
