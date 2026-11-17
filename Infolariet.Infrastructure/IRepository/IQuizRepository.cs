@@ -1,0 +1,16 @@
+﻿using Infolariet.Domain.Entity;
+using System;
+using System.Collections.Generic;
+using System.Text;
+
+namespace Infolariet.Infrastructure.IRepository
+{
+    public interface IQuizRepository
+    {
+        Task<List<Quiz>> GetAllQuizzesAsync();
+        Task<Quiz> GetQuizByIDAsync(Guid id);
+        Task AddQuizAsync(Quiz quiz);
+        Task UpdateQuizAsync(Quiz quiz);
+        Task DeleteQuizAsync(Quiz quiz);
+    }
+}

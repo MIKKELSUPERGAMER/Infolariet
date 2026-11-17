@@ -141,6 +141,16 @@ namespace Infolariet.Infrastructure.Migrations
                         onDelete: ReferentialAction.Cascade);
                 });
 
+            migrationBuilder.InsertData(
+                table: "Admins",
+                column: "ID",
+                value: new Guid("c56e70f0-cad9-4e95-adf6-240824f7cf59"));
+
+            migrationBuilder.InsertData(
+                table: "MainPages",
+                column: "ID",
+                value: new Guid("3482d321-16ec-4904-8983-057f82714095"));
+
             migrationBuilder.CreateIndex(
                 name: "IX_AnswerOptions_QuestionID",
                 table: "AnswerOptions",

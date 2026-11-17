@@ -1,0 +1,51 @@
+﻿using Infolariet.Domain.Entity;
+using Infolariet.Infrastructure.Data;
+using Infolariet.Infrastructure.IRepository;
+using Microsoft.EntityFrameworkCore;
+using System;
+using System.Collections.Generic;
+using System.Text;
+
+namespace Infolariet.Infrastructure.Repository
+{
+    public class AnswerOptionRepository : IAnswerOptionRepository
+    {
+        private readonly InfolarietDbContext _context;
+
+        public AnswerOptionRepository(InfolarietDbContext context)
+        {
+            _context = context;
+        }
+
+        //CREATE
+        public async Task AddAnswerOptionAsync(AnswerOption answerOption)
+        {
+            _context.AnswerOptions.Add(answerOption);
+            await _context.SaveChangesAsync();
+        }
+
+        //READ
+        public async Task<List<AnswerOption>> GetAllAnswerOptionsAsync()
+        {
+            return await _context.AnswerOptions.ToListAsync();
+        }
+        public async Task<AnswerOption> GetAnswerOptionByIDAsync(Guid id)
+        {
+            return await _context.AnswerOptions.FindAsync(id);
+        }
+
+        //UPDATE
+        public async Task UpdateAnswerOptionAsync(AnswerOption answerOption)
+        {
+            _context.AnswerOptions.Update(answerOption);
+            await _context.SaveChangesAsync();
+        }
+
+        //DELETE
+        public async Task DeleteAnswerOptionAsync(AnswerOption answerOption)
+        {
+            _context.AnswerOptions.Remove(answerOption);
+            await _context.SaveChangesAsync();
+        }
+    }
+}

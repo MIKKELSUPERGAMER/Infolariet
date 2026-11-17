@@ -17,6 +17,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\Infolariet.Infrastructure\Infolariet.Infrastructure.csproj" />
+    <ProjectReference Include="..\Infolariet.Shared\Infolariet.Shared.csproj" />
   </ItemGroup>
 
 </Project>
