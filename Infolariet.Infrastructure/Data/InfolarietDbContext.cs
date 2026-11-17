@@ -32,7 +32,7 @@ namespace Infolariet.Infrastructure.Data
                 .WithMany(q => q.AnswerOptions);
 
             modelBuilder.Entity<HiScoreEntry>()
-                .HasOne(hie => hie.Quiz)
+                .HasOne(hse => hse.Quiz)
                 .WithMany(qz => qz.HiScoreEntries);
 
             modelBuilder.Entity<InfoPage>()
