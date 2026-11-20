@@ -15,14 +15,16 @@ namespace Infolariet.Domain.Entity
         public virtual List<Question> Questions { get; private set; } = new List<Question>();
         public virtual List<HiScoreEntry> HiScoreEntries { get; private set; } = new List<HiScoreEntry>();
 
-        private Quiz()
+        private Quiz(Guid MainPageID)
         {
-
+            this.MainPageID = MainPageID;
+            Question.Create(ID);
+            HiScoreEntry.Create(ID);
         }
 
-        public static Quiz Create()
+        public static Quiz Create(Guid MainPageID)
         {
-            return new Quiz();
+            return new Quiz(MainPageID);
         }
     }
 }

@@ -15,14 +15,15 @@ namespace Infolariet.Domain.Entity
         public Guid QuizID { get; private set; }
         public virtual List<AnswerOption> AnswerOptions { get; private set; } = new List<AnswerOption>();
 
-        private Question()
+        private Question(Guid QuizID)
         {
-
+            this.QuizID = QuizID;
+            AnswerOption.Create(ID);
         }
 
-        public static Question Create()
+        public static Question Create(Guid QuizID)
         {
-            return new Question();
+            return new Question(QuizID);
         }
     }
 }

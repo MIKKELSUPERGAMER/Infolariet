@@ -13,14 +13,14 @@ namespace Infolariet.Domain.Entity
         public virtual Quiz Quiz { get; private set; }
         public Guid QuizID { get; private set; }
 
-        private HiScoreEntry()
+        private HiScoreEntry(Guid QuizID)
         {
-
+            this.QuizID = QuizID;
         }
 
-        public static HiScoreEntry Create()
+        public static HiScoreEntry Create(Guid QuizID)
         {
-            return new HiScoreEntry();
+            return new HiScoreEntry(QuizID);
         }
     }
 }

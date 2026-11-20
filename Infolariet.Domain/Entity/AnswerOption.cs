@@ -13,14 +13,14 @@ namespace Infolariet.Domain.Entity
         public virtual Question Question { get; private set; }
         public Guid QuestionID { get; private set; }
 
-        private AnswerOption()
+        private AnswerOption(Guid QuestionID)
         {
-
+            this.QuestionID = QuestionID;
         }
 
-        public static AnswerOption Create()
+        public static AnswerOption Create(Guid QuestionID)
         {
-            return new AnswerOption();
+            return new AnswerOption(QuestionID);
         }
     }
 }
