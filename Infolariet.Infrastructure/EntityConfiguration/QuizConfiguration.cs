@@ -13,7 +13,6 @@ namespace Infolariet.Infrastructure.EntityConfiguration
         {
             builder.HasKey(qz => qz.ID);
 
-            builder.HasData(Quiz.Create());
         }
     }
 }

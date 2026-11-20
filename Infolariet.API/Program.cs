@@ -1,4 +1,4 @@
-using Infolariet.Infrastructure;
+using Infolariet.Domain.Entity;
 using Infolariet.Infrastructure.Data;
 using Infolariet.Infrastructure.IRepository;
 using Infolariet.Infrastructure.Repository;
@@ -31,7 +31,35 @@ builder.Services.AddOpenApi(options =>
 });
 
 //Dependency Injection
-builder.Services.AddInfrastructure(builder.Configuration);
+builder.Services.AddDbContext<InfolarietDbContext>
+    (options => options.UseSqlServer(builder.Configuration.GetConnectionString("Default"))
+        .UseAsyncSeeding(async (context, _, cancellationToken) =>
+        {
+            if (await context.Set<MainPage>().AnyAsync(cancellationToken))
+                return;
+
+            var mainPage = MainPage.Create();
+            var infoPage = InfoPage.Create();
+            var infoSubPage = InfoSubPage.Create();
+            var quiz = Quiz.Create();
+            var question = Question.Create();
+            var answer = AnswerOption.Create();
+
+            question.AnswerOptions.Add(answer);
+            quiz.Questions.Add(question);
+            infoPage.InfoSubPages.Add(infoSubPage);
+            mainPage.InfoPages.Add(infoPage);
+            mainPage.Quizzes.Add(quiz);
+
+            // Add the top of the tree and EF follows the lists to the rest
+            context.Set<MainPage>().Add(mainPage);
+            context.Set<Admin>().Add(Admin.Create());
+
+            await context.SaveChangesAsync(cancellationToken);
+
+        }));
+
+
 builder.Services.AddScoped<IAdminRepository, AdminRepository>();
 builder.Services.AddScoped<IAnswerOptionRepository, AnswerOptionRepository>();
 builder.Services.AddScoped<IHiScoreEntryRepository, HiScoreEntryRepository>();

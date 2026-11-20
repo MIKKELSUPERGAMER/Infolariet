@@ -13,7 +13,6 @@ namespace Infolariet.Infrastructure.EntityConfiguration
         {
             builder.HasKey(hse => hse.ID);
 
-            builder.HasData(HiScoreEntry.Create());
         }
     }
 }

@@ -13,7 +13,6 @@ namespace Infolariet.Infrastructure.EntityConfiguration
         {
             builder.HasKey(isp => isp.ID);
 
-            builder.HasData(InfoSubPage.Create());
         }
     }
 }
