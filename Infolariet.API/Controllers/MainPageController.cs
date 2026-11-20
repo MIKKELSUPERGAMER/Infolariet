@@ -16,11 +16,28 @@ namespace Infolariet.API.Controllers
             _mainPageRepository = mainPageRepository;
         }
 
+        //CREATE
+        [HttpPost]
+        [EndpointSummary("Summary: Adds a new MainPage.")]
+        [EndpointDescription("Adds a new MainPage entity to the database via repository pattern, then returns the added MainPage.")]
+        public async Task<IActionResult> AddMainPage(MainPageDTO mainPageDTO)
+        {
+            var mainPage = MainPageDTOMapper.DTOToMainPage(mainPageDTO);
+            await _mainPageRepository.AddMainPageAsync(mainPage);
+            return Ok(MainPageDTOMapper.ToMainPageDTO(mainPage));
+        }
+
+        //READ
         [HttpGet("getallmainpages")]
         public async Task<IEnumerable<MainPageDTO>> GetAllMainPages()
         {
             var mainPages = await _mainPageRepository.GetAllMainPagesAsync();
             return mainPages.Select(MainPageDTOMapper.ToMainPageDTO);
         }
+
+        //UPDATE
+
+
+        //DELETE
     }
 }

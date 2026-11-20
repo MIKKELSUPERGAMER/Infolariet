@@ -12,8 +12,6 @@ namespace Infolariet.Infrastructure.EntityConfiguration
         public void Configure(EntityTypeBuilder<InfoSubPage> builder)
         {
             builder.HasKey(isp => isp.ID);
-
-            builder.HasData(InfoSubPage.Create());
         }
     }
 }

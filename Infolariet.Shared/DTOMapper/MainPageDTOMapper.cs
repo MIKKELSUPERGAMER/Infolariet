@@ -12,6 +12,9 @@ namespace Infolariet.Shared.DTOMapper
         {
             return new MainPageDTO(
                 mainPage.ID,
+                mainPage.MainPageText,
+                mainPage.MainPageFilePath,
+                mainPage.MainPageColor,
                 mainPage.InfoPages,
                 mainPage.Quizzes
             );

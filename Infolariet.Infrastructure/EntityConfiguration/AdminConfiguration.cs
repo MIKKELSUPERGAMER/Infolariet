@@ -12,8 +12,6 @@ namespace Infolariet.Infrastructure.EntityConfiguration
         public void Configure(EntityTypeBuilder<Admin> builder)
         {
             builder.HasKey(a => a.ID);
-
-            builder.HasData(Admin.Create());
         }
     }
 }

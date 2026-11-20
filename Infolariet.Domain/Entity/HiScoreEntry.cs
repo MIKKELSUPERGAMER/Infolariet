@@ -6,11 +6,12 @@ namespace Infolariet.Domain.Entity
 {
     public class HiScoreEntry : Entity
     {
-        public string Name { get; private set; }
-        public byte[] AvatarFile { get; private set; }
+        public string Name { get; private set; } = string.Empty;
+        public string AvatarFilePath { get; private set; } = string.Empty;
 
         //EF
         public virtual Quiz Quiz { get; private set; }
+        public Guid QuizID { get; private set; }
 
         private HiScoreEntry()
         {

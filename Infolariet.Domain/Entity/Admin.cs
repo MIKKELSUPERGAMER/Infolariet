@@ -6,6 +6,7 @@ namespace Infolariet.Domain.Entity
 {
     public class Admin : AggregateRoot
     {
+        public string Password { get; private set; } = string.Empty; //den skal hashes til databasen!
 
         private Admin()
         {
