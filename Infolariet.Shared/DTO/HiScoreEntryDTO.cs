@@ -9,6 +9,7 @@ namespace Infolariet.Shared.DTO
         Guid ID,
         string Name,
         string AvatarFilePath,
+        int Score,
         Guid QuizID
         );
 }

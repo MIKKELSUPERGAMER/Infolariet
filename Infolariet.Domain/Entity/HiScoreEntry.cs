@@ -8,6 +8,7 @@ namespace Infolariet.Domain.Entity
     {
         public string Name { get; private set; } = string.Empty;
         public string AvatarFilePath { get; private set; } = string.Empty;
+        public int Score { get; private set; }
 
         //EF
         public virtual Quiz Quiz { get; private set; }

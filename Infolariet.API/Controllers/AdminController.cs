@@ -1,4 +1,9 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Infolariet.Infrastructure.IRepository;
+using Infolariet.Infrastructure.Repository;
+using Infolariet.Shared.DTO;
+using Infolariet.Shared.DTOMapper;
+using Microsoft.AspNetCore.Mvc;
+using System.Net;
 
 namespace Infolariet.API.Controllers
 {
@@ -6,9 +11,11 @@ namespace Infolariet.API.Controllers
     [Route("api/[controller]")]
     public class AdminController : Controller
     {
-        public IActionResult Index()
+        private readonly IAdminRepository _adminRepository;
+        public AdminController(IAdminRepository adminRepository)
         {
-            return View();
+            _adminRepository = adminRepository;
         }
+        //lader denne api controller forblive tom indtil videre.
     }
 }

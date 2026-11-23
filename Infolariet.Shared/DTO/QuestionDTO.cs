@@ -9,6 +9,9 @@ namespace Infolariet.Shared.DTO
         Guid ID,
         string QuestionText,
         string QuestionFilePath,
+        int QuestionTimeSeconds,
+        int QuestionOrder,
+        int QuestionPointValue,
         Guid QuizID,
         List<AnswerOption> AnswerOptions
         );

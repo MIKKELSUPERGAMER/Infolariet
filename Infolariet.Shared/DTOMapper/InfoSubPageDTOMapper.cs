@@ -1,10 +1,28 @@
-﻿using System;
+﻿using Infolariet.Domain.Entity;
+using Infolariet.Shared.DTO;
+using System;
 using System.Collections.Generic;
 using System.Text;
 
 namespace Infolariet.Shared.DTOMapper
 {
-    internal class InfoSubPageDTOMapper
+    public class InfoSubPageDTOMapper
     {
+        public static InfoSubPageDTO ToInfoSubPageDTO(InfoSubPage infoSubPage)
+        {
+            return new InfoSubPageDTO(
+                infoSubPage.ID,
+                infoSubPage.InfoSubPageText,
+                infoSubPage.InfoSubPageFilePath,
+                infoSubPage.InfoPageID
+            );
+        }
+
+        public static InfoSubPage DTOToInfoSubPage(InfoSubPageDTO infoSubPageDTO)
+        {
+            return InfoSubPage.Create(
+                infoSubPageDTO.InfoPageID
+                );
+        }
     }
 }

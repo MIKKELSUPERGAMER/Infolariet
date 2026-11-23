@@ -8,21 +8,21 @@ namespace Infolariet.Shared.DTOMapper
 {
     public class AnswerOptionDTOMapper
     {
-        public static MainPageDTO ToMainPageDTO(MainPage mainPage)
+        public static AnswerOptionDTO ToAnswerOptionDTO(AnswerOption answerOption)
         {
-            return new MainPageDTO(
-                mainPage.ID,
-                mainPage.MainPageText,
-                mainPage.MainPageFilePath,
-                mainPage.MainPageColor,
-                mainPage.InfoPages,
-                mainPage.Quizzes
+            return new AnswerOptionDTO(
+                answerOption.ID,
+                answerOption.AnswerOptionText,
+                answerOption.Correct,
+                answerOption.QuestionID
             );
         }
 
-        public static MainPage DTOToMainPage(MainPageDTO mainPageDTO)
+        public static AnswerOption DTOToAnswerOption(AnswerOptionDTO answerOptionDTO)
         {
-            return MainPage.Create();
+            return AnswerOption.Create(
+                answerOptionDTO.QuestionID
+                );
         }
     }
 }
