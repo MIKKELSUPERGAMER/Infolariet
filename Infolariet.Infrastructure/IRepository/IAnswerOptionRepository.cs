@@ -9,6 +9,7 @@ namespace Infolariet.Infrastructure.IRepository
     {
         Task<List<AnswerOption>> GetAllAnswerOptionsAsync();
         Task<AnswerOption> GetAnswerOptionByIDAsync(Guid id);
+        Task<List<AnswerOption>> GetAnswerOptionsByQuestionIDAsync(Guid questionID);
         Task AddAnswerOptionAsync(AnswerOption answerOption);
         Task UpdateAnswerOptionAsync(AnswerOption answerOption);
         Task DeleteAnswerOptionAsync(Guid id);

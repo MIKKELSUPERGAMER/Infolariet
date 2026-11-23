@@ -18,8 +18,12 @@ namespace Infolariet.Domain.Entity
         private MainPage()
         {
             MainPageColor = Color.Green; //sætter default værdi
-            InfoPage.Create(ID);
-            Quiz.Create(ID);
+            var infoPage = InfoPage.Create(ID);
+            var quiz = Quiz.Create(ID);
+            InfoSubPage.Create(infoPage.ID);
+            var question = Question.Create(quiz.ID);
+            HiScoreEntry.Create(quiz.ID);
+            AnswerOption.Create(question.ID);
         }
 
         public static MainPage Create()

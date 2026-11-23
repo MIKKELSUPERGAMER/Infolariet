@@ -22,41 +22,41 @@ namespace Infolariet.API.Controllers
         public async Task<IActionResult> AddAnswerOption(AnswerOptionDTO answerOptionDTO)
         {
             var answerOption = AnswerOptionDTOMapper.DTOToAnswerOption(answerOptionDTO);
-            await _mainPageRepository.AddMainPageAsync(mainPage);
-            return Ok(MainPageDTOMapper.ToMainPageDTO(mainPage));
+            await _answerOptionRepository.AddAnswerOptionAsync(answerOption);
+            return Ok(AnswerOptionDTOMapper.ToAnswerOptionDTO(answerOption));
         }
 
         //READ
-        [HttpGet("getallmainpages")]
-        [EndpointSummary("Summary: Returns all MainPages.")]
-        public async Task<IEnumerable<MainPageDTO>> GetAllMainPages()
+        [HttpGet("getallansweroptions")]
+        [EndpointSummary("Summary: Returns all AnswerOptions.")]
+        public async Task<IEnumerable<AnswerOptionDTO>> GetAllAnswerOptions()
         {
-            var mainPages = await _mainPageRepository.GetAllMainPagesAsync();
-            return mainPages.Select(MainPageDTOMapper.ToMainPageDTO);
+            var answerOptions = await _answerOptionRepository.GetAllAnswerOptionsAsync();
+            return answerOptions.Select(AnswerOptionDTOMapper.ToAnswerOptionDTO);
         }
 
         [HttpGet("{id}")]
-        [EndpointSummary("Summary: Returns the MainPage with the specified ID.")]
-        public async Task<MainPageDTO> GetMainPageByID(Guid id)
+        [EndpointSummary("Summary: Returns the AnswerOption with the specified ID.")]
+        public async Task<AnswerOptionDTO> GetAnswerOptionByID(Guid id)
         {
-            var mainPage = await _mainPageRepository.GetMainPageByIDAsync(id);
-            return MainPageDTOMapper.ToMainPageDTO(mainPage);
+            var answerOption = await _answerOptionRepository.GetAnswerOptionByIDAsync(id);
+            return AnswerOptionDTOMapper.ToAnswerOptionDTO(answerOption);
         }
 
         //UPDATE
         [HttpPut]
-        [EndpointSummary("Summary: Updates the MainPage with the ID specified in the JSON body.")]
-        public void Update(MainPageDTO mainPage)
+        [EndpointSummary("Summary: Updates the AnswerOption with the ID specified in the JSON body.")]
+        public void Update(AnswerOptionDTO answerOption)
         {
-            _mainPageRepository.UpdateMainPageAsync(MainPageDTOMapper.DTOToMainPage(mainPage));
+            _answerOptionRepository.UpdateAnswerOptionAsync(AnswerOptionDTOMapper.DTOToAnswerOption(answerOption));
         }
 
         //DELETE
         [HttpDelete("{id}")]
-        [EndpointSummary("Summary: Deletes the MainPage with the specified ID.")]
-        public async Task<StatusCodeResult> DeleteMainPage(Guid id) //returnerer en statuscode... 
+        [EndpointSummary("Summary: Deletes the AnswerOption with the specified ID.")]
+        public async Task<StatusCodeResult> DeleteAnswerOption(Guid id) //returnerer en statuscode... 
         {
-            await _mainPageRepository.DeleteMainPageAsync(id);
+            await _answerOptionRepository.DeleteAnswerOptionAsync(id);
             int statusCode = (int)HttpStatusCode.OK;
             return new StatusCodeResult(statusCode);
         }

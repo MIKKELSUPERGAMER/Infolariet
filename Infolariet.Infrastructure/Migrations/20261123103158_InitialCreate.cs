@@ -104,6 +104,7 @@ namespace Infolariet.Infrastructure.Migrations
                     ID = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
                     Name = table.Column<string>(type: "nvarchar(max)", nullable: false),
                     AvatarFilePath = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    Score = table.Column<int>(type: "int", nullable: false),
                     QuizID = table.Column<Guid>(type: "uniqueidentifier", nullable: false)
                 },
                 constraints: table =>
@@ -124,6 +125,9 @@ namespace Infolariet.Infrastructure.Migrations
                     ID = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
                     QuestionText = table.Column<string>(type: "nvarchar(max)", nullable: false),
                     QuestionFilePath = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    QuestionTimeSeconds = table.Column<int>(type: "int", nullable: false),
+                    QuestionOrder = table.Column<int>(type: "int", nullable: false),
+                    QuestionPointValue = table.Column<int>(type: "int", nullable: false),
                     QuizID = table.Column<Guid>(type: "uniqueidentifier", nullable: false)
                 },
                 constraints: table =>
@@ -160,7 +164,7 @@ namespace Infolariet.Infrastructure.Migrations
             migrationBuilder.InsertData(
                 table: "MainPages",
                 columns: new[] { "ID", "MainPageColor", "MainPageFilePath", "MainPageText" },
-                values: new object[] { new Guid("ea8741e2-fc58-4877-90a9-750e89f4ef49"), -16744448, "", "" });
+                values: new object[] { new Guid("39008d8f-51f5-430b-8bae-1710416d7fea"), -16744448, "", "" });
 
             migrationBuilder.CreateIndex(
                 name: "IX_AnswerOptions_QuestionID",

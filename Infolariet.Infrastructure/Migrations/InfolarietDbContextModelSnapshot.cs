@@ -77,6 +77,9 @@ namespace Infolariet.Infrastructure.Migrations
                     b.Property<Guid>("QuizID")
                         .HasColumnType("uniqueidentifier");
 
+                    b.Property<int>("Score")
+                        .HasColumnType("int");
+
                     b.HasKey("ID");
 
                     b.HasIndex("QuizID");
@@ -156,7 +159,7 @@ namespace Infolariet.Infrastructure.Migrations
                     b.HasData(
                         new
                         {
-                            ID = new Guid("ea8741e2-fc58-4877-90a9-750e89f4ef49"),
+                            ID = new Guid("39008d8f-51f5-430b-8bae-1710416d7fea"),
                             MainPageColor = -16744448,
                             MainPageFilePath = "",
                             MainPageText = ""
@@ -173,9 +176,18 @@ namespace Infolariet.Infrastructure.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<int>("QuestionOrder")
+                        .HasColumnType("int");
+
+                    b.Property<int>("QuestionPointValue")
+                        .HasColumnType("int");
+
                     b.Property<string>("QuestionText")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
+
+                    b.Property<int>("QuestionTimeSeconds")
+                        .HasColumnType("int");
 
                     b.Property<Guid>("QuizID")
                         .HasColumnType("uniqueidentifier");
