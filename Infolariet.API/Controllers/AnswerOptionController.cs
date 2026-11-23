@@ -43,6 +43,14 @@ namespace Infolariet.API.Controllers
             return AnswerOptionDTOMapper.ToAnswerOptionDTO(answerOption);
         }
 
+        [HttpGet("question/{questionID}")]
+        [EndpointSummary("Summary: Returns all AnswerOptions connected to the specified QuestionID.")]
+        public async Task<IEnumerable<AnswerOptionDTO>> GetAnswerOptionsByQuestionID(Guid questionID)
+        {
+            var answerOptions = await _answerOptionRepository.GetAnswerOptionsByQuestionIDAsync(questionID);
+            return answerOptions.Select(AnswerOptionDTOMapper.ToAnswerOptionDTO);
+        }
+
         //UPDATE
         [HttpPut]
         [EndpointSummary("Summary: Updates the AnswerOption with the ID specified in the JSON body.")]
