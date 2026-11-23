@@ -3,6 +3,7 @@ using Infolariet.Shared.DTO;
 using Infolariet.Shared.DTOMapper;
 using Microsoft.AspNetCore.Http.HttpResults;
 using Microsoft.AspNetCore.Mvc;
+using System.Net;
 
 namespace Infolariet.API.Controllers
 {
@@ -19,7 +20,6 @@ namespace Infolariet.API.Controllers
         //CREATE
         [HttpPost]
         [EndpointSummary("Summary: Adds a new MainPage.")]
-        [EndpointDescription("Adds a new MainPage entity to the database via repository pattern, then returns the added MainPage.")]
         public async Task<IActionResult> AddMainPage(MainPageDTO mainPageDTO)
         {
             var mainPage = MainPageDTOMapper.DTOToMainPage(mainPageDTO);
@@ -29,20 +29,37 @@ namespace Infolariet.API.Controllers
 
         //READ
         [HttpGet("getallmainpages")]
+        [EndpointSummary("Summary: Returns all MainPages.")]
         public async Task<IEnumerable<MainPageDTO>> GetAllMainPages()
         {
             var mainPages = await _mainPageRepository.GetAllMainPagesAsync();
             return mainPages.Select(MainPageDTOMapper.ToMainPageDTO);
         }
 
-        //UPDATE
+        [HttpGet("{id}")]
+        [EndpointSummary("Summary: Returns the MainPage with the specified ID.")]
+        public async Task<MainPageDTO> GetMainPageByID(Guid id)
+        {
+            var mainPage = await _mainPageRepository.GetMainPageByIDAsync(id);
+            return MainPageDTOMapper.ToMainPageDTO(mainPage);
+        }
 
+        //UPDATE
+        [HttpPut]
+        [EndpointSummary("Summary: Updates the MainPage with the ID specified in the JSON body.")]
+        public void Update(MainPageDTO mainPage)
+        {
+            _mainPageRepository.UpdateMainPageAsync(MainPageDTOMapper.DTOToMainPage(mainPage));
+        }
 
         //DELETE
         [HttpDelete("{id}")]
-        public async StatusCodeHttpResult DeleteMainPage()
+        [EndpointSummary("Summary: Deletes the MainPage with the specified ID.")]
+        public async Task<StatusCodeResult> DeleteMainPage(Guid id) //returnerer en statuscode... 
         {
-            _mainPageRepository.DeleteMainPageAsync(id);
+            await _mainPageRepository.DeleteMainPageAsync(id);
+            int statusCode = (int)HttpStatusCode.OK;
+            return new StatusCodeResult(statusCode);
         }
     }
 }
