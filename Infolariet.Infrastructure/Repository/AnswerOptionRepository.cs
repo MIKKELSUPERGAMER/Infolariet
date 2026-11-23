@@ -42,8 +42,9 @@ namespace Infolariet.Infrastructure.Repository
         }
 
         //DELETE
-        public async Task DeleteAnswerOptionAsync(AnswerOption answerOption)
+        public async Task DeleteAnswerOptionAsync(Guid id)
         {
+            var answerOption = await GetAnswerOptionByIDAsync(id);
             _context.AnswerOptions.Remove(answerOption);
             await _context.SaveChangesAsync();
         }

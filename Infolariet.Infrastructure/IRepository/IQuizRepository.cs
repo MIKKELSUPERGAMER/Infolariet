@@ -11,6 +11,6 @@ namespace Infolariet.Infrastructure.IRepository
         Task<Quiz> GetQuizByIDAsync(Guid id);
         Task AddQuizAsync(Quiz quiz);
         Task UpdateQuizAsync(Quiz quiz);
-        Task DeleteQuizAsync(Quiz quiz);
+        Task DeleteQuizAsync(Guid id);
     }
 }

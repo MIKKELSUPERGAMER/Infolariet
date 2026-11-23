@@ -11,6 +11,6 @@ namespace Infolariet.Infrastructure.IRepository
         Task<AnswerOption> GetAnswerOptionByIDAsync(Guid id);
         Task AddAnswerOptionAsync(AnswerOption answerOption);
         Task UpdateAnswerOptionAsync(AnswerOption answerOption);
-        Task DeleteAnswerOptionAsync(AnswerOption answerOption);
+        Task DeleteAnswerOptionAsync(Guid id);
     }
 }

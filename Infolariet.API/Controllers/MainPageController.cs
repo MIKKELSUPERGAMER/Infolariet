@@ -1,7 +1,7 @@
 ﻿using Infolariet.Infrastructure.IRepository;
 using Infolariet.Shared.DTO;
 using Infolariet.Shared.DTOMapper;
-
+using Microsoft.AspNetCore.Http.HttpResults;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Infolariet.API.Controllers
@@ -39,5 +39,10 @@ namespace Infolariet.API.Controllers
 
 
         //DELETE
+        [HttpDelete("{id}")]
+        public async StatusCodeHttpResult DeleteMainPage()
+        {
+            _mainPageRepository.DeleteMainPageAsync(id);
+        }
     }
 }

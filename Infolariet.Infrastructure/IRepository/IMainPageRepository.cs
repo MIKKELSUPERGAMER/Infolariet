@@ -11,6 +11,6 @@ namespace Infolariet.Infrastructure.IRepository
         Task<MainPage> GetMainPageByIDAsync(Guid id);
         Task AddMainPageAsync(MainPage mainPage);
         Task UpdateMainPageAsync(MainPage mainPage);
-        Task DeleteMainPageAsync(MainPage mainPage);
+        Task DeleteMainPageAsync(Guid id);
     }
 }

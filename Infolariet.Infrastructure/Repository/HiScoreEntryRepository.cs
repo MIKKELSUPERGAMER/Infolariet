@@ -42,8 +42,9 @@ namespace Infolariet.Infrastructure.Repository
         }
 
         //DELETE
-        public async Task DeleteHiScoreEntryAsync(HiScoreEntry hiScoreEntry)
+        public async Task DeleteHiScoreEntryAsync(Guid id)
         {
+            var hiScoreEntry = await GetHiScoreEntryByIDAsync(id);
             _context.HiScoreEntries.Remove(hiScoreEntry);
             await _context.SaveChangesAsync();
         }

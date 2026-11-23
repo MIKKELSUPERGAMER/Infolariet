@@ -42,8 +42,9 @@ namespace Infolariet.Infrastructure.Repository
         }
 
         //DELETE
-        public async Task DeleteAdminAsync(Admin admin)
+        public async Task DeleteAdminAsync(Guid id)
         {
+            var admin = await GetAdminByIDAsync(id);
             _context.Admins.Remove(admin);
             await _context.SaveChangesAsync();
         }
