@@ -21,4 +21,8 @@
     <Folder Include="wwwroot\sample-data\" />
   </ItemGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="..\Infolariet.Shared\Infolariet.Shared.csproj" />
+  </ItemGroup>
+
 </Project>

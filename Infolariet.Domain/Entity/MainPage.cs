@@ -7,6 +7,7 @@ namespace Infolariet.Domain.Entity
 {
     public class MainPage : AggregateRoot
     {
+        public string MainPageTitle { get; private set; } = string.Empty;
         public string MainPageText { get; private set; } = string.Empty;
         public string MainPageFilePath { get; private set; } = string.Empty;
         public Color MainPageColor { get; private set; }

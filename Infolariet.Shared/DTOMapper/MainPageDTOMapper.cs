@@ -12,6 +12,7 @@ namespace Infolariet.Shared.DTOMapper
         {
             return new MainPageDTO(
                 mainPage.ID,
+                mainPage.MainPageTitle,
                 mainPage.MainPageText,
                 mainPage.MainPageFilePath,
                 mainPage.MainPageColor,
