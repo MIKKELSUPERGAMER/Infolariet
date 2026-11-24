@@ -6,7 +6,7 @@ using System.Text;
 
 namespace Infolariet.Shared.DTOMapper
 {
-    internal class QuizDTOMapper
+    public class QuizDTOMapper
     {
         public static QuizDTO ToQuizDTO(Quiz quiz)
         {

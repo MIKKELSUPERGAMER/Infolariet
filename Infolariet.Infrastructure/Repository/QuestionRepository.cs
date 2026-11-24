@@ -33,6 +33,12 @@ namespace Infolariet.Infrastructure.Repository
         {
             return await _context.Questions.FindAsync(id);
         }
+        public async Task<List<Question>> GetQuestionsByQuizIDAsync(Guid quizID)
+        {
+            return await _context.Questions
+                .Where(q => q.QuizID == quizID)
+                .ToListAsync();
+        }
 
         //UPDATE
         public async Task UpdateQuestionAsync(Question question)

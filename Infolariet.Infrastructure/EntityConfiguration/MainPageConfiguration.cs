@@ -19,7 +19,7 @@ namespace Infolariet.Infrastructure.EntityConfiguration
                 argb => Color.FromArgb(argb)
                 );
 
-            builder.HasData(MainPage.Create());
+            builder.HasData(SeedData.mainPage);
         }
     }
 }

@@ -12,6 +12,8 @@ namespace Infolariet.Infrastructure.EntityConfiguration
         public void Configure(EntityTypeBuilder<InfoPage> builder)
         {
             builder.HasKey(ip => ip.ID);
+
+            builder.HasData(SeedData.infoPage);
         }
     }
 }

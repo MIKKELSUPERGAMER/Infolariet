@@ -164,7 +164,37 @@ namespace Infolariet.Infrastructure.Migrations
             migrationBuilder.InsertData(
                 table: "MainPages",
                 columns: new[] { "ID", "MainPageColor", "MainPageFilePath", "MainPageText" },
-                values: new object[] { new Guid("39008d8f-51f5-430b-8bae-1710416d7fea"), -16744448, "", "" });
+                values: new object[] { new Guid("d79d639f-a549-4595-868d-c31e47b3e778"), -16744448, "", "" });
+
+            migrationBuilder.InsertData(
+                table: "InfoPages",
+                columns: new[] { "ID", "InfoPageFilePath", "InfoPageText", "MainPageID" },
+                values: new object[] { new Guid("aa80cef2-ee03-4803-91bf-e9f171099453"), "", "", new Guid("d79d639f-a549-4595-868d-c31e47b3e778") });
+
+            migrationBuilder.InsertData(
+                table: "Quizzes",
+                columns: new[] { "ID", "MainPageID", "QuizFilePath", "QuizText" },
+                values: new object[] { new Guid("6181c426-c016-456c-a5fb-ab1f46eb9be4"), new Guid("d79d639f-a549-4595-868d-c31e47b3e778"), "", "" });
+
+            migrationBuilder.InsertData(
+                table: "HiScoreEntries",
+                columns: new[] { "ID", "AvatarFilePath", "Name", "QuizID", "Score" },
+                values: new object[] { new Guid("cb0ad016-a183-4793-9d91-e39c538152b4"), "", "", new Guid("6181c426-c016-456c-a5fb-ab1f46eb9be4"), 0 });
+
+            migrationBuilder.InsertData(
+                table: "InfoSubPages",
+                columns: new[] { "ID", "InfoPageID", "InfoSubPageFilePath", "InfoSubPageText" },
+                values: new object[] { new Guid("a362c56b-57af-4644-8bdf-bcc8bda1f1fa"), new Guid("aa80cef2-ee03-4803-91bf-e9f171099453"), "", "" });
+
+            migrationBuilder.InsertData(
+                table: "Questions",
+                columns: new[] { "ID", "QuestionFilePath", "QuestionOrder", "QuestionPointValue", "QuestionText", "QuestionTimeSeconds", "QuizID" },
+                values: new object[] { new Guid("f676dd2c-ef85-4427-a4a0-c6e0dec5fd3b"), "", 0, 10, "", 30, new Guid("6181c426-c016-456c-a5fb-ab1f46eb9be4") });
+
+            migrationBuilder.InsertData(
+                table: "AnswerOptions",
+                columns: new[] { "ID", "AnswerOptionText", "Correct", "QuestionID" },
+                values: new object[] { new Guid("4facf6f2-35a7-4bb0-a8b9-42a5782a99a8"), "", false, new Guid("f676dd2c-ef85-4427-a4a0-c6e0dec5fd3b") });
 
             migrationBuilder.CreateIndex(
                 name: "IX_AnswerOptions_QuestionID",

@@ -13,14 +13,14 @@ namespace Infolariet.Domain.Entity
         public virtual InfoPage InfoPage { get; private set; }
         public Guid InfoPageID { get; private set; }
 
-        private InfoSubPage(Guid InfoPageID)
+        private InfoSubPage(Guid infoPageID)
         {
-            this.InfoPageID = InfoPageID;
+            InfoPageID = infoPageID;
         }
 
-        public static InfoSubPage Create(Guid InfoPageID)
+        public static InfoSubPage Create(Guid infoPageID)
         {
-            return new InfoSubPage(InfoPageID);
+            return new InfoSubPage(infoPageID);
         }
     }
 }
