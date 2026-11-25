@@ -44,9 +44,11 @@ builder.Services.AddDbContext<InfolarietDbContext>
             var quiz = Quiz.Create(mainPage.ID);
             var question = Question.Create(quiz.ID);
             var answer = AnswerOption.Create(question.ID);
+            var hiScoreEntry = HiScoreEntry.Create(quiz.ID);
 
             question.AnswerOptions.Add(answer);
             quiz.Questions.Add(question);
+            quiz.HiScoreEntries.Add(hiScoreEntry);
             infoPage.InfoSubPages.Add(infoSubPage);
             mainPage.InfoPages.Add(infoPage);
             mainPage.Quizzes.Add(quiz);
@@ -69,7 +71,15 @@ builder.Services.AddScoped<IMainPageRepository, MainPageRepository>();
 builder.Services.AddScoped<IQuestionRepository, QuestionRepository>();
 builder.Services.AddScoped<IQuizRepository, QuizRepository>();
 
-builder.Services.AddControllers();
+builder.Services.AddCors(options =>
+{
+    options.AddPolicy("AllowBlazorOrigin", policy =>
+    {
+        policy.WithOrigins("http://localhost:7700","https://localhost:7701")
+              .AllowAnyHeader()
+              .AllowAnyMethod();
+    });
+});
 
 var app = builder.Build();
 
@@ -86,6 +96,8 @@ if (app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
+
+app.UseCors("AllowBlazorOrigin");
 
 app.UseAuthorization();
 

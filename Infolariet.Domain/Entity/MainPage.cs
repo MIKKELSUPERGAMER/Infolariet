@@ -7,6 +7,7 @@ namespace Infolariet.Domain.Entity
 {
     public class MainPage : AggregateRoot
     {
+        public string MainPageTitle { get; private set; } = string.Empty;
         public string MainPageText { get; private set; } = string.Empty;
         public string MainPageFilePath { get; private set; } = string.Empty;
         public Color MainPageColor { get; private set; }
@@ -17,13 +18,7 @@ namespace Infolariet.Domain.Entity
 
         private MainPage()
         {
-            MainPageColor = Color.Green; //sætter default værdi
-            var infoPage = InfoPage.Create(ID);
-            var quiz = Quiz.Create(ID);
-            InfoSubPage.Create(infoPage.ID);
-            var question = Question.Create(quiz.ID);
-            HiScoreEntry.Create(quiz.ID);
-            AnswerOption.Create(question.ID);
+            MainPageColor = Color.Green; //default værdi er grøn!
         }
 
         public static MainPage Create()

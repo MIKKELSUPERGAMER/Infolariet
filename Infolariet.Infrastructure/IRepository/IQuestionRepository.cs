@@ -9,6 +9,7 @@ namespace Infolariet.Infrastructure.IRepository
     {
         Task<List<Question>> GetAllQuestionsAsync();
         Task<Question> GetQuestionByIDAsync(Guid id);
+        Task<List<Question>> GetQuestionsByQuizIDAsync(Guid quizID);
         Task AddQuestionAsync(Question question);
         Task UpdateQuestionAsync(Question question);
         Task DeleteQuestionAsync(Guid id);

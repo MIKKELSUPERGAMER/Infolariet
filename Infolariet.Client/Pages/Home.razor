@@ -1,4 +1,6 @@
 ﻿@page "/"
+@using Client.IServices
+@using Client.Services
 
 <PageTitle>Home</PageTitle>
 
@@ -6,4 +8,24 @@
 <p>DETTE ER BARE TEST BILLEDE</p>
 <h1>Hello, world!</h1>
 
-Welcome to your new app.
+<button class="btn btn-primary"
+        @onclick="GetAllMainPagesHandler">
+    Get All MainPages
+</button>
+@foreach (MainPageDTO mainPage in mainPages)
+{
+    <p>@mainPage.ID</p>
+}
+
+@code {
+
+    [Inject]
+    public IMainPageService Service { get; set; }
+
+    private List<MainPageDTO> mainPages = new List<MainPageDTO>();
+
+    private async Task GetAllMainPagesHandler()
+    {
+        mainPages = await Service.GetAllMainPages();
+    }
+}

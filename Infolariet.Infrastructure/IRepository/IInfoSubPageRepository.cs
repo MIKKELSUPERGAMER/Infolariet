@@ -9,6 +9,7 @@ namespace Infolariet.Infrastructure.IRepository
     {
         Task<List<InfoSubPage>> GetAllInfoSubPagesAsync();
         Task<InfoSubPage> GetInfoSubPageByIDAsync(Guid id);
+        Task<List<InfoSubPage>> GetInfoSubPagesByInfoPageIDAsync(Guid infoPageID);
         Task AddInfoSubPageAsync(InfoSubPage infoSubPage);
         Task UpdateInfoSubPageAsync(InfoSubPage infoSubPage);
         Task DeleteInfoSubPageAsync(Guid id);

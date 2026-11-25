@@ -8,6 +8,7 @@ namespace Infolariet.Shared.DTO
 {
     public record MainPageDTO(
         Guid ID,
+        string MainPageTitle,
         string MainPageText,
         string MainPageFilePath,
         Color MainPageColor,

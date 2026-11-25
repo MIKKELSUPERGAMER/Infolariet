@@ -12,8 +12,8 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace Infolariet.Infrastructure.Migrations
 {
     [DbContext(typeof(InfolarietDbContext))]
-    [Migration("20261123103158_InitialCreate")]
-    partial class InitialCreate
+    [Migration("20261125081635_RemoveHasDataSeed")]
+    partial class RemoveHasDataSeed
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -155,18 +155,13 @@ namespace Infolariet.Infrastructure.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<string>("MainPageTitle")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
                     b.HasKey("ID");
 
                     b.ToTable("MainPages");
-
-                    b.HasData(
-                        new
-                        {
-                            ID = new Guid("39008d8f-51f5-430b-8bae-1710416d7fea"),
-                            MainPageColor = -16744448,
-                            MainPageFilePath = "",
-                            MainPageText = ""
-                        });
                 });
 
             modelBuilder.Entity("Infolariet.Domain.Entity.Question", b =>

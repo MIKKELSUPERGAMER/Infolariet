@@ -12,8 +12,8 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace Infolariet.Infrastructure.Migrations
 {
     [DbContext(typeof(InfolarietDbContext))]
-    [Migration("20261125080910_RemoveHasDataSeed")]
-    partial class RemoveHasDataSeed
+    [Migration("20261124104404_InitialCreate")]
+    partial class InitialCreate
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -61,6 +61,15 @@ namespace Infolariet.Infrastructure.Migrations
                     b.HasIndex("QuestionID");
 
                     b.ToTable("AnswerOptions");
+
+                    b.HasData(
+                        new
+                        {
+                            ID = new Guid("0017bced-45d7-4104-98da-cb065722401d"),
+                            AnswerOptionText = "",
+                            Correct = false,
+                            QuestionID = new Guid("3a457fb8-29f2-46f7-88ad-797e6f59d51b")
+                        });
                 });
 
             modelBuilder.Entity("Infolariet.Domain.Entity.HiScoreEntry", b =>
@@ -88,6 +97,16 @@ namespace Infolariet.Infrastructure.Migrations
                     b.HasIndex("QuizID");
 
                     b.ToTable("HiScoreEntries");
+
+                    b.HasData(
+                        new
+                        {
+                            ID = new Guid("42516d07-0a3f-4223-a827-2c4566e21b49"),
+                            AvatarFilePath = "",
+                            Name = "",
+                            QuizID = new Guid("28b4fb8a-d1ef-4d70-88f9-0d1f31e61f35"),
+                            Score = 0
+                        });
                 });
 
             modelBuilder.Entity("Infolariet.Domain.Entity.InfoPage", b =>
@@ -112,6 +131,15 @@ namespace Infolariet.Infrastructure.Migrations
                     b.HasIndex("MainPageID");
 
                     b.ToTable("InfoPages");
+
+                    b.HasData(
+                        new
+                        {
+                            ID = new Guid("582ced67-7ff6-454b-871c-de79ddfdabc9"),
+                            InfoPageFilePath = "",
+                            InfoPageText = "",
+                            MainPageID = new Guid("731c86bd-679b-4b38-ab3a-b02baa2824b5")
+                        });
                 });
 
             modelBuilder.Entity("Infolariet.Domain.Entity.InfoSubPage", b =>
@@ -136,6 +164,15 @@ namespace Infolariet.Infrastructure.Migrations
                     b.HasIndex("InfoPageID");
 
                     b.ToTable("InfoSubPages");
+
+                    b.HasData(
+                        new
+                        {
+                            ID = new Guid("a5c4db78-3f2a-4204-a495-641ae973484f"),
+                            InfoPageID = new Guid("582ced67-7ff6-454b-871c-de79ddfdabc9"),
+                            InfoSubPageFilePath = "",
+                            InfoSubPageText = ""
+                        });
                 });
 
             modelBuilder.Entity("Infolariet.Domain.Entity.MainPage", b =>
@@ -155,9 +192,23 @@ namespace Infolariet.Infrastructure.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<string>("MainPageTitle")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
                     b.HasKey("ID");
 
                     b.ToTable("MainPages");
+
+                    b.HasData(
+                        new
+                        {
+                            ID = new Guid("731c86bd-679b-4b38-ab3a-b02baa2824b5"),
+                            MainPageColor = -16744448,
+                            MainPageFilePath = "",
+                            MainPageText = "",
+                            MainPageTitle = ""
+                        });
                 });
 
             modelBuilder.Entity("Infolariet.Domain.Entity.Question", b =>
@@ -191,6 +242,18 @@ namespace Infolariet.Infrastructure.Migrations
                     b.HasIndex("QuizID");
 
                     b.ToTable("Questions");
+
+                    b.HasData(
+                        new
+                        {
+                            ID = new Guid("3a457fb8-29f2-46f7-88ad-797e6f59d51b"),
+                            QuestionFilePath = "",
+                            QuestionOrder = 0,
+                            QuestionPointValue = 10,
+                            QuestionText = "",
+                            QuestionTimeSeconds = 30,
+                            QuizID = new Guid("28b4fb8a-d1ef-4d70-88f9-0d1f31e61f35")
+                        });
                 });
 
             modelBuilder.Entity("Infolariet.Domain.Entity.Quiz", b =>
@@ -215,6 +278,15 @@ namespace Infolariet.Infrastructure.Migrations
                     b.HasIndex("MainPageID");
 
                     b.ToTable("Quizzes");
+
+                    b.HasData(
+                        new
+                        {
+                            ID = new Guid("28b4fb8a-d1ef-4d70-88f9-0d1f31e61f35"),
+                            MainPageID = new Guid("731c86bd-679b-4b38-ab3a-b02baa2824b5"),
+                            QuizFilePath = "",
+                            QuizText = ""
+                        });
                 });
 
             modelBuilder.Entity("Infolariet.Domain.Entity.AnswerOption", b =>

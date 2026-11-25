@@ -33,6 +33,12 @@ namespace Infolariet.Infrastructure.Repository
         {
             return await _context.InfoSubPages.FindAsync(id);
         }
+        public async Task<List<InfoSubPage>> GetInfoSubPagesByInfoPageIDAsync(Guid infoPageID)
+        {
+            return await _context.InfoSubPages
+                .Where(isp => isp.InfoPageID == infoPageID)
+                .ToListAsync();
+        }
 
         //UPDATE
         public async Task UpdateInfoSubPageAsync(InfoSubPage infoSubPage)

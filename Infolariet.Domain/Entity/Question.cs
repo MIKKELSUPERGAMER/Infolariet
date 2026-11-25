@@ -18,17 +18,16 @@ namespace Infolariet.Domain.Entity
         public Guid QuizID { get; private set; }
         public virtual List<AnswerOption> AnswerOptions { get; private set; } = new List<AnswerOption>();
 
-        private Question(Guid QuizID)
+        private Question(Guid quizID)
         {
-            this.QuizID = QuizID;
-            AnswerOption.Create(ID);
+            QuizID = quizID;
             QuestionTimeSeconds = 30;
             QuestionPointValue = 10;
         }
 
-        public static Question Create(Guid QuizID)
+        public static Question Create(Guid quizID)
         {
-            return new Question(QuizID);
+            return new Question(quizID);
         }
     }
 }
