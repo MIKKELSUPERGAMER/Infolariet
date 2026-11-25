@@ -42,8 +42,9 @@ namespace Infolariet.Infrastructure.Repository
         }
 
         //DELETE
-        public async Task DeleteInfoPageAsync(InfoPage infoPage)
+        public async Task DeleteInfoPageAsync(Guid id)
         {
+            var infoPage = await GetInfoPageByIDAsync(id);
             _context.InfoPages.Remove(infoPage);
             await _context.SaveChangesAsync();
         }

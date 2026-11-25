@@ -12,7 +12,6 @@ namespace Infolariet.Infrastructure.EntityConfiguration
         public void Configure(EntityTypeBuilder<HiScoreEntry> builder)
         {
             builder.HasKey(hse => hse.ID);
-
         }
     }
 }

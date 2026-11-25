@@ -42,8 +42,9 @@ namespace Infolariet.Infrastructure.Repository
         }
 
         //DELETE
-        public async Task DeleteQuestionAsync(Question question)
+        public async Task DeleteQuestionAsync(Guid id)
         {
+            var question = await GetQuestionByIDAsync(id);
             _context.Questions.Remove(question);
             await _context.SaveChangesAsync();
         }

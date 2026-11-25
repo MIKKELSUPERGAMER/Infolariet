@@ -15,7 +15,8 @@ namespace Infolariet.Infrastructure.Migrations
                 name: "Admins",
                 columns: table => new
                 {
-                    ID = table.Column<Guid>(type: "uniqueidentifier", nullable: false)
+                    ID = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
+                    Password = table.Column<string>(type: "nvarchar(max)", nullable: false)
                 },
                 constraints: table =>
                 {
@@ -26,7 +27,10 @@ namespace Infolariet.Infrastructure.Migrations
                 name: "MainPages",
                 columns: table => new
                 {
-                    ID = table.Column<Guid>(type: "uniqueidentifier", nullable: false)
+                    ID = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
+                    MainPageText = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    MainPageFilePath = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    MainPageColor = table.Column<int>(type: "int", nullable: false)
                 },
                 constraints: table =>
                 {
@@ -38,6 +42,8 @@ namespace Infolariet.Infrastructure.Migrations
                 columns: table => new
                 {
                     ID = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
+                    InfoPageText = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    InfoPageFilePath = table.Column<string>(type: "nvarchar(max)", nullable: false),
                     MainPageID = table.Column<Guid>(type: "uniqueidentifier", nullable: false)
                 },
                 constraints: table =>
@@ -56,6 +62,8 @@ namespace Infolariet.Infrastructure.Migrations
                 columns: table => new
                 {
                     ID = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
+                    QuizText = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    QuizFilePath = table.Column<string>(type: "nvarchar(max)", nullable: false),
                     MainPageID = table.Column<Guid>(type: "uniqueidentifier", nullable: false)
                 },
                 constraints: table =>
@@ -74,6 +82,8 @@ namespace Infolariet.Infrastructure.Migrations
                 columns: table => new
                 {
                     ID = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
+                    InfoSubPageText = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    InfoSubPageFilePath = table.Column<string>(type: "nvarchar(max)", nullable: false),
                     InfoPageID = table.Column<Guid>(type: "uniqueidentifier", nullable: false)
                 },
                 constraints: table =>
@@ -92,6 +102,9 @@ namespace Infolariet.Infrastructure.Migrations
                 columns: table => new
                 {
                     ID = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
+                    Name = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    AvatarFilePath = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    Score = table.Column<int>(type: "int", nullable: false),
                     QuizID = table.Column<Guid>(type: "uniqueidentifier", nullable: false)
                 },
                 constraints: table =>
@@ -110,6 +123,11 @@ namespace Infolariet.Infrastructure.Migrations
                 columns: table => new
                 {
                     ID = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
+                    QuestionText = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    QuestionFilePath = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    QuestionTimeSeconds = table.Column<int>(type: "int", nullable: false),
+                    QuestionOrder = table.Column<int>(type: "int", nullable: false),
+                    QuestionPointValue = table.Column<int>(type: "int", nullable: false),
                     QuizID = table.Column<Guid>(type: "uniqueidentifier", nullable: false)
                 },
                 constraints: table =>
@@ -128,6 +146,8 @@ namespace Infolariet.Infrastructure.Migrations
                 columns: table => new
                 {
                     ID = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
+                    AnswerOptionText = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    Correct = table.Column<bool>(type: "bit", nullable: false),
                     QuestionID = table.Column<Guid>(type: "uniqueidentifier", nullable: false)
                 },
                 constraints: table =>
@@ -142,14 +162,9 @@ namespace Infolariet.Infrastructure.Migrations
                 });
 
             migrationBuilder.InsertData(
-                table: "Admins",
-                column: "ID",
-                value: new Guid("c56e70f0-cad9-4e95-adf6-240824f7cf59"));
-
-            migrationBuilder.InsertData(
                 table: "MainPages",
-                column: "ID",
-                value: new Guid("3482d321-16ec-4904-8983-057f82714095"));
+                columns: new[] { "ID", "MainPageColor", "MainPageFilePath", "MainPageText" },
+                values: new object[] { new Guid("39008d8f-51f5-430b-8bae-1710416d7fea"), -16744448, "", "" });
 
             migrationBuilder.CreateIndex(
                 name: "IX_AnswerOptions_QuestionID",

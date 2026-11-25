@@ -33,6 +33,12 @@ namespace Infolariet.Infrastructure.Repository
         {
             return await _context.AnswerOptions.FindAsync(id);
         }
+        public async Task<List<AnswerOption>> GetAnswerOptionsByQuestionIDAsync(Guid questionID)
+        {
+            return await _context.AnswerOptions
+                .Where(ao => ao.QuestionID == questionID)
+                .ToListAsync();
+        }
 
         //UPDATE
         public async Task UpdateAnswerOptionAsync(AnswerOption answerOption)
@@ -42,8 +48,9 @@ namespace Infolariet.Infrastructure.Repository
         }
 
         //DELETE
-        public async Task DeleteAnswerOptionAsync(AnswerOption answerOption)
+        public async Task DeleteAnswerOptionAsync(Guid id)
         {
+            var answerOption = await GetAnswerOptionByIDAsync(id);
             _context.AnswerOptions.Remove(answerOption);
             await _context.SaveChangesAsync();
         }

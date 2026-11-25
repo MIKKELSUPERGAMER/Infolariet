@@ -28,6 +28,10 @@ namespace Infolariet.Infrastructure.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uniqueidentifier");
 
+                    b.Property<string>("Password")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
                     b.HasKey("ID");
 
                     b.ToTable("Admins");
@@ -38,6 +42,13 @@ namespace Infolariet.Infrastructure.Migrations
                     b.Property<Guid>("ID")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("AnswerOptionText")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<bool>("Correct")
+                        .HasColumnType("bit");
 
                     b.Property<Guid>("QuestionID")
                         .HasColumnType("uniqueidentifier");
@@ -55,9 +66,9 @@ namespace Infolariet.Infrastructure.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uniqueidentifier");
 
-                    b.Property<byte[]>("AvatarFile")
+                    b.Property<string>("AvatarFilePath")
                         .IsRequired()
-                        .HasColumnType("varbinary(max)");
+                        .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("Name")
                         .IsRequired()
@@ -65,6 +76,9 @@ namespace Infolariet.Infrastructure.Migrations
 
                     b.Property<Guid>("QuizID")
                         .HasColumnType("uniqueidentifier");
+
+                    b.Property<int>("Score")
+                        .HasColumnType("int");
 
                     b.HasKey("ID");
 
@@ -78,6 +92,14 @@ namespace Infolariet.Infrastructure.Migrations
                     b.Property<Guid>("ID")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("InfoPageFilePath")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("InfoPageText")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
 
                     b.Property<Guid>("MainPageID")
                         .HasColumnType("uniqueidentifier");
@@ -98,6 +120,14 @@ namespace Infolariet.Infrastructure.Migrations
                     b.Property<Guid>("InfoPageID")
                         .HasColumnType("uniqueidentifier");
 
+                    b.Property<string>("InfoSubPageFilePath")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("InfoSubPageText")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
                     b.HasKey("ID");
 
                     b.HasIndex("InfoPageID");
@@ -111,6 +141,17 @@ namespace Infolariet.Infrastructure.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uniqueidentifier");
 
+                    b.Property<int>("MainPageColor")
+                        .HasColumnType("int");
+
+                    b.Property<string>("MainPageFilePath")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("MainPageText")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
                     b.HasKey("ID");
 
                     b.ToTable("MainPages");
@@ -121,6 +162,23 @@ namespace Infolariet.Infrastructure.Migrations
                     b.Property<Guid>("ID")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("QuestionFilePath")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int>("QuestionOrder")
+                        .HasColumnType("int");
+
+                    b.Property<int>("QuestionPointValue")
+                        .HasColumnType("int");
+
+                    b.Property<string>("QuestionText")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int>("QuestionTimeSeconds")
+                        .HasColumnType("int");
 
                     b.Property<Guid>("QuizID")
                         .HasColumnType("uniqueidentifier");
@@ -140,6 +198,14 @@ namespace Infolariet.Infrastructure.Migrations
 
                     b.Property<Guid>("MainPageID")
                         .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("QuizFilePath")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("QuizText")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
 
                     b.HasKey("ID");
 

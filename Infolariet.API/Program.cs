@@ -39,11 +39,11 @@ builder.Services.AddDbContext<InfolarietDbContext>
                 return;
 
             var mainPage = MainPage.Create();
-            var infoPage = InfoPage.Create();
-            var infoSubPage = InfoSubPage.Create();
-            var quiz = Quiz.Create();
-            var question = Question.Create();
-            var answer = AnswerOption.Create();
+            var infoPage = InfoPage.Create(mainPage.ID);
+            var infoSubPage = InfoSubPage.Create(infoPage.ID);
+            var quiz = Quiz.Create(mainPage.ID);
+            var question = Question.Create(quiz.ID);
+            var answer = AnswerOption.Create(question.ID);
 
             question.AnswerOptions.Add(answer);
             quiz.Questions.Add(question);

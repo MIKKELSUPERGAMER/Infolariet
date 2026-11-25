@@ -11,6 +11,6 @@ namespace Infolariet.Infrastructure.IRepository
         Task<HiScoreEntry> GetHiScoreEntryByIDAsync(Guid id);
         Task AddHiScoreEntryAsync(HiScoreEntry hiScoreEntry);
         Task UpdateHiScoreEntryAsync(HiScoreEntry hiScoreEntry);
-        Task DeleteHiScoreEntryAsync(HiScoreEntry hiScoreEntry);
+        Task DeleteHiScoreEntryAsync(Guid id);
     }
 }

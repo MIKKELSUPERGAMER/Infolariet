@@ -12,7 +12,6 @@ namespace Infolariet.Infrastructure.EntityConfiguration
         public void Configure(EntityTypeBuilder<Quiz> builder)
         {
             builder.HasKey(qz => qz.ID);
-
         }
     }
 }

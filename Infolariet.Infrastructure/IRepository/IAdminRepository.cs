@@ -11,6 +11,6 @@ namespace Infolariet.Infrastructure.IRepository
         Task<Admin> GetAdminByIDAsync(Guid id);
         Task AddAdminAsync(Admin admin);
         Task UpdateAdminAsync(Admin admin);
-        Task DeleteAdminAsync(Admin admin);
+        Task DeleteAdminAsync(Guid id);
     }
 }
