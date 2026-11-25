@@ -155,15 +155,6 @@ namespace Infolariet.Infrastructure.Migrations
                     b.HasKey("ID");
 
                     b.ToTable("MainPages");
-
-                    b.HasData(
-                        new
-                        {
-                            ID = new Guid("39008d8f-51f5-430b-8bae-1710416d7fea"),
-                            MainPageColor = -16744448,
-                            MainPageFilePath = "",
-                            MainPageText = ""
-                        });
                 });
 
             modelBuilder.Entity("Infolariet.Domain.Entity.Question", b =>
