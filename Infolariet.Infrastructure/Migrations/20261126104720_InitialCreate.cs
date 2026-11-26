@@ -168,37 +168,37 @@ namespace Infolariet.Infrastructure.Migrations
             migrationBuilder.InsertData(
                 table: "MainPages",
                 columns: new[] { "ID", "MainPageColor", "MainPageFilePath", "MainPageText", "MainPageTitle" },
-                values: new object[] { new Guid("5ce7ef23-2c16-4d88-bfbc-d84ea204eef5"), "forestgreen", "", "", "" });
+                values: new object[] { new Guid("94142eb5-1e2a-47a6-8264-3717e0a00201"), "forestgreen", "images/jotchua.jpg", "Placeholder Text", "Placeholder Title" });
 
             migrationBuilder.InsertData(
                 table: "InfoPages",
                 columns: new[] { "ID", "InfoPageFilePath", "InfoPageText", "InfoPageTitle", "MainPageID" },
-                values: new object[] { new Guid("b39e0ca4-3b3b-446c-8702-179add052021"), "", "", "", new Guid("5ce7ef23-2c16-4d88-bfbc-d84ea204eef5") });
+                values: new object[] { new Guid("4f2ba332-d737-4fe3-b517-1f8e49e1bcd5"), "images/jotchua.jpg", "Placeholder Text", "Placeholder Title", new Guid("94142eb5-1e2a-47a6-8264-3717e0a00201") });
 
             migrationBuilder.InsertData(
                 table: "Quizzes",
                 columns: new[] { "ID", "MainPageID", "QuizFilePath", "QuizText", "QuizTitle" },
-                values: new object[] { new Guid("045a8f4b-4e3f-41ce-9cac-16618fca2740"), new Guid("5ce7ef23-2c16-4d88-bfbc-d84ea204eef5"), "", "", "" });
+                values: new object[] { new Guid("b11fe97e-0779-453b-9520-0dc45a03a4da"), new Guid("94142eb5-1e2a-47a6-8264-3717e0a00201"), "images/jotchua.jpg", "Placeholder Text", "Placeholder Title" });
 
             migrationBuilder.InsertData(
                 table: "HiScoreEntries",
                 columns: new[] { "ID", "AvatarFilePath", "Name", "QuizID", "Score" },
-                values: new object[] { new Guid("b6dd2610-d1f5-40e8-a068-fadf2aab2285"), "", "", new Guid("045a8f4b-4e3f-41ce-9cac-16618fca2740"), 0 });
+                values: new object[] { new Guid("0ff7d8de-041f-42f1-a252-e853218acbc5"), "images/jotchua.jpg", "Placeholder Name", new Guid("b11fe97e-0779-453b-9520-0dc45a03a4da"), 0 });
 
             migrationBuilder.InsertData(
                 table: "InfoSubPages",
                 columns: new[] { "ID", "InfoPageID", "InfoSubPageFilePath", "InfoSubPageText", "InfoSubPageTitle" },
-                values: new object[] { new Guid("c09ac25d-853f-4891-ae52-46da1c5fc8da"), new Guid("b39e0ca4-3b3b-446c-8702-179add052021"), "", "", "" });
+                values: new object[] { new Guid("c07ef8fd-5542-4973-8d12-065c3163cb67"), new Guid("4f2ba332-d737-4fe3-b517-1f8e49e1bcd5"), "images/jotchua.jpg", "Placeholder Text", "Placeholder Title" });
 
             migrationBuilder.InsertData(
                 table: "Questions",
                 columns: new[] { "ID", "QuestionFilePath", "QuestionOrder", "QuestionPointValue", "QuestionText", "QuestionTimeSeconds", "QuizID" },
-                values: new object[] { new Guid("378cb1e6-0874-43d6-aeed-fc9b5021628d"), "", 0, 10, "", 30, new Guid("045a8f4b-4e3f-41ce-9cac-16618fca2740") });
+                values: new object[] { new Guid("6bf31ff1-c846-467a-880b-135287bb02a3"), "images/jotchua.jpg", 0, 10, "Placeholder Question", 30, new Guid("b11fe97e-0779-453b-9520-0dc45a03a4da") });
 
             migrationBuilder.InsertData(
                 table: "AnswerOptions",
                 columns: new[] { "ID", "AnswerOptionText", "Correct", "QuestionID" },
-                values: new object[] { new Guid("47832bed-5deb-4232-845b-2cda6e407054"), "", false, new Guid("378cb1e6-0874-43d6-aeed-fc9b5021628d") });
+                values: new object[] { new Guid("f4008253-22be-4089-b4f1-d8b7de7084ba"), "Placeholder Answer Option", false, new Guid("6bf31ff1-c846-467a-880b-135287bb02a3") });
 
             migrationBuilder.CreateIndex(
                 name: "IX_AnswerOptions_QuestionID",

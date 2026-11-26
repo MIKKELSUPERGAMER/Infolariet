@@ -12,7 +12,7 @@ namespace Infolariet.Infrastructure.EntityConfiguration
         public static InfoSubPage infoSubPage = InfoSubPage.Create(infoPage.ID);
         public static Quiz quiz = Quiz.Create(mainPage.ID);
         public static Question question = Question.Create(quiz.ID);
-        public static HiScoreEntry hiScoreEntry = HiScoreEntry.Create(quiz.ID);
+        public static HiScoreEntry hiScoreEntry = HiScoreEntry.Create("Placeholder Name", "images/jotchua.jpg", 0, quiz.ID);
         public static AnswerOption answerOption = AnswerOption.Create(question.ID);
     }
 }

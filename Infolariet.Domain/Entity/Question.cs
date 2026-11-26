@@ -20,9 +20,12 @@ namespace Infolariet.Domain.Entity
 
         private Question(Guid quizID)
         {
-            QuizID = quizID;
+            QuestionText = "Placeholder Question";
+            QuestionFilePath = "images/jotchua.jpg";
             QuestionTimeSeconds = 30;
             QuestionPointValue = 10;
+
+            QuizID = quizID;
         }
 
         public static Question Create(Guid quizID)

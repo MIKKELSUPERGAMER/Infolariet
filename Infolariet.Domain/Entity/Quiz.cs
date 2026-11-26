@@ -18,6 +18,10 @@ namespace Infolariet.Domain.Entity
 
         private Quiz(Guid mainPageID)
         {
+            QuizTitle = "Placeholder Title";
+            QuizText = "Placeholder Text";
+            QuizFilePath = "images/jotchua.jpg";
+
             MainPageID = mainPageID;
         }
 

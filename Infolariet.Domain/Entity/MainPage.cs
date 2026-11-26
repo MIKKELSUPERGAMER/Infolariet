@@ -18,6 +18,9 @@ namespace Infolariet.Domain.Entity
 
         private MainPage()
         {
+            MainPageTitle = "Placeholder Title";
+            MainPageText = "Placeholder Text";
+            MainPageFilePath = "images/jotchua.jpg";
             MainPageColor = "forestgreen"; //default værdi er grøn!
         }
 

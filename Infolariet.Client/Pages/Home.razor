@@ -1,23 +1,18 @@
 ﻿@page "/"
 @using Client.IServices
-@using Client.Services
 @inject NavigationManager Navigation
 
 <PageTitle>Home</PageTitle>
 
-<article style="background-color: @colorTheme"></article>
-
-<img src="images/jotchua.jpg" />
-<p>DETTE ER BARE TEST BILLEDE</p>
-<h1>Hello, world!</h1>
-
-<button style="background-color: @colorTheme" class="btn btn-primary"
+<button class="btn btn-primary"
         @onclick="GetAllMainPagesHandler">
     Get All MainPages
 </button>
+
 @foreach (MainPageDTO mainPage in mainPages)
 {
-    <button style="background-color: @mainPage.MainPageColor" class="btn btn-primary" @onclick="() => NavigateToMainPage(mainPage.ID)">mainPage.MainPageTitle</button>
+    <p>@mainPage.MainPageTitle</p>
+    <button style="@($"background-color: {mainPage.MainPageColor}")" class="btn btn-primary" @onclick="() => NavigateToMainPage(mainPage.ID)">@mainPage.MainPageTitle</button>
 }   
 
 @code {
@@ -25,8 +20,6 @@
     public IMainPageService mainPageService { get; set; }
 
     string mainPageIDString = string.Empty;
-
-    string colorTheme = "green";
 
     private List<MainPageDTO> mainPages = new List<MainPageDTO>();
 

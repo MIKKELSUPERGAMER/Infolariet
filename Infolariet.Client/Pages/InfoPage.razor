@@ -1,5 +1,39 @@
-﻿<h3>InfoPage</h3>
+﻿@page "/infopage/{InfoPageID}"
+@using Client.IServices
+@inject NavigationManager Navigation
+
+<h3>@infoPage.InfoPageTitle</h3>
+<img src="@infoPage.InfoPageFilePath"/>
+
+@foreach (InfoSubPageDTO infoSubPage in infoSubPages)
+{
+    <button class="btn btn-primary" @onclick="() => NavigateToInfoSubPage(infoSubPage.ID)">@infoSubPage.InfoSubPageTitle</button>
+}
 
 @code {
+    [Inject]
+    public IInfoPageService infoPageService { get; set; }
+    [Inject]
+    public IInfoSubPageService infoSubPageService { get; set; }
 
+    [Parameter]
+    public string InfoPageID { get; set; }
+
+    InfoPageDTO infoPage { get; set; }
+    IReadOnlyList<InfoSubPageDTO> infoSubPages = new List<InfoSubPageDTO>();
+
+    private void NavigateToInfoSubPage(Guid infoSubPageID)
+    {
+        Navigation.NavigateTo("/infosubpage/" + infoSubPageID.ToString());
+    }
+
+    async Task GetInfoPageHandler()
+    {
+        infoPage = await infoPageService.GetInfoPageByID(Guid.Parse(InfoPageID));
+    }
+
+    async Task GetInfoSubPagesHandler()
+    {
+        infoSubPages = await infoSubPageService.GetInfoSubPagesByInfoPageID(Guid.Parse(InfoPageID));
+    }
 }

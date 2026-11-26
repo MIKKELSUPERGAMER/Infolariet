@@ -1,5 +1,7 @@
-﻿<h3>Quiz</h3>
+﻿@page "/quiz/{QuizID}"
+<h3>@QuizID</h3>
 
 @code {
-
+    [Parameter]
+    public string QuizID { get; set; }
 }

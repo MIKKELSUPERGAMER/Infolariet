@@ -15,6 +15,9 @@ namespace Infolariet.Domain.Entity
 
         private AnswerOption(Guid questionID)
         {
+            AnswerOptionText = "Placeholder Answer Option";
+            Correct = false;
+
             QuestionID = questionID;
         }
 

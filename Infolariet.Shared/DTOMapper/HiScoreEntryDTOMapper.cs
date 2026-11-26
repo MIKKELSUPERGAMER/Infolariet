@@ -22,6 +22,9 @@ namespace Infolariet.Shared.DTOMapper
         public static HiScoreEntry DTOToHiScoreEntry(HiScoreEntryDTO hiScoreEntryDTO)
         {
             return HiScoreEntry.Create(
+                hiScoreEntryDTO.Name,
+                hiScoreEntryDTO.AvatarFilePath,
+                hiScoreEntryDTO.Score,
                 hiScoreEntryDTO.QuizID
                 );
         }
