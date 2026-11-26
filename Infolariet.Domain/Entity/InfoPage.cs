@@ -6,6 +6,7 @@ namespace Infolariet.Domain.Entity
 {
     public class InfoPage : AggregateRoot
     {
+        public string InfoPageTitle { get; private set; } = string.Empty;
         public string InfoPageText { get; private set; } = string.Empty;
         public string InfoPageFilePath { get; private set; } = string.Empty;
 

@@ -10,7 +10,7 @@ namespace Infolariet.Domain.Entity
         public string MainPageTitle { get; private set; } = string.Empty;
         public string MainPageText { get; private set; } = string.Empty;
         public string MainPageFilePath { get; private set; } = string.Empty;
-        public Color MainPageColor { get; private set; }
+        public string MainPageColor { get; private set; }
 
         //EF
         public virtual List<InfoPage> InfoPages { get; private set; } = new List<InfoPage>();
@@ -18,7 +18,7 @@ namespace Infolariet.Domain.Entity
 
         private MainPage()
         {
-            MainPageColor = Color.Green; //default værdi er grøn!
+            MainPageColor = "forestgreen"; //default værdi er grøn!
         }
 
         public static MainPage Create()

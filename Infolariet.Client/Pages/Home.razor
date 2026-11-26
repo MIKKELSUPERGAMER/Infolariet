@@ -1,31 +1,47 @@
 ﻿@page "/"
 @using Client.IServices
 @using Client.Services
+@inject NavigationManager Navigation
 
 <PageTitle>Home</PageTitle>
+
+<article style="background-color: @colorTheme"></article>
 
 <img src="images/jotchua.jpg" />
 <p>DETTE ER BARE TEST BILLEDE</p>
 <h1>Hello, world!</h1>
 
-<button class="btn btn-primary"
+<button style="background-color: @colorTheme" class="btn btn-primary"
         @onclick="GetAllMainPagesHandler">
     Get All MainPages
 </button>
 @foreach (MainPageDTO mainPage in mainPages)
 {
-    <p>@mainPage.ID</p>
-}
+    <button style="background-color: @mainPage.MainPageColor" class="btn btn-primary" @onclick="() => NavigateToMainPage(mainPage.ID)">mainPage.MainPageTitle</button>
+}   
 
 @code {
-
     [Inject]
-    public IMainPageService Service { get; set; }
+    public IMainPageService mainPageService { get; set; }
+
+    string mainPageIDString = string.Empty;
+
+    string colorTheme = "green";
 
     private List<MainPageDTO> mainPages = new List<MainPageDTO>();
 
+    protected override async Task OnInitializedAsync()
+    {
+        await GetAllMainPagesHandler();
+    }
+
     private async Task GetAllMainPagesHandler()
     {
-        mainPages = await Service.GetAllMainPages();
+        mainPages = await mainPageService.GetAllMainPages();
+    }
+
+    private async Task NavigateToMainPage(Guid mainPageID)
+    {
+        Navigation.NavigateTo("/mainpage/" + mainPageID.ToString());
     }
 }

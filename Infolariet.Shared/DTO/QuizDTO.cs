@@ -7,6 +7,7 @@ namespace Infolariet.Shared.DTO
 {
     public record QuizDTO(
         Guid ID,
+        string QuizTitle,
         string QuizText,
         string QuizFilePath,
         Guid MainPageID,

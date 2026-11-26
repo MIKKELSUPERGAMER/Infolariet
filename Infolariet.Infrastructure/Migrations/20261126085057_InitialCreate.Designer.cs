@@ -12,7 +12,7 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace Infolariet.Infrastructure.Migrations
 {
     [DbContext(typeof(InfolarietDbContext))]
-    [Migration("20261124104404_InitialCreate")]
+    [Migration("20261126085057_InitialCreate")]
     partial class InitialCreate
     {
         /// <inheritdoc />
@@ -65,10 +65,10 @@ namespace Infolariet.Infrastructure.Migrations
                     b.HasData(
                         new
                         {
-                            ID = new Guid("0017bced-45d7-4104-98da-cb065722401d"),
+                            ID = new Guid("47832bed-5deb-4232-845b-2cda6e407054"),
                             AnswerOptionText = "",
                             Correct = false,
-                            QuestionID = new Guid("3a457fb8-29f2-46f7-88ad-797e6f59d51b")
+                            QuestionID = new Guid("378cb1e6-0874-43d6-aeed-fc9b5021628d")
                         });
                 });
 
@@ -101,10 +101,10 @@ namespace Infolariet.Infrastructure.Migrations
                     b.HasData(
                         new
                         {
-                            ID = new Guid("42516d07-0a3f-4223-a827-2c4566e21b49"),
+                            ID = new Guid("b6dd2610-d1f5-40e8-a068-fadf2aab2285"),
                             AvatarFilePath = "",
                             Name = "",
-                            QuizID = new Guid("28b4fb8a-d1ef-4d70-88f9-0d1f31e61f35"),
+                            QuizID = new Guid("045a8f4b-4e3f-41ce-9cac-16618fca2740"),
                             Score = 0
                         });
                 });
@@ -123,6 +123,10 @@ namespace Infolariet.Infrastructure.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<string>("InfoPageTitle")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<Guid>("MainPageID")
                         .HasColumnType("uniqueidentifier");
 
@@ -135,10 +139,11 @@ namespace Infolariet.Infrastructure.Migrations
                     b.HasData(
                         new
                         {
-                            ID = new Guid("582ced67-7ff6-454b-871c-de79ddfdabc9"),
+                            ID = new Guid("b39e0ca4-3b3b-446c-8702-179add052021"),
                             InfoPageFilePath = "",
                             InfoPageText = "",
-                            MainPageID = new Guid("731c86bd-679b-4b38-ab3a-b02baa2824b5")
+                            InfoPageTitle = "",
+                            MainPageID = new Guid("5ce7ef23-2c16-4d88-bfbc-d84ea204eef5")
                         });
                 });
 
@@ -159,6 +164,10 @@ namespace Infolariet.Infrastructure.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<string>("InfoSubPageTitle")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
                     b.HasKey("ID");
 
                     b.HasIndex("InfoPageID");
@@ -168,10 +177,11 @@ namespace Infolariet.Infrastructure.Migrations
                     b.HasData(
                         new
                         {
-                            ID = new Guid("a5c4db78-3f2a-4204-a495-641ae973484f"),
-                            InfoPageID = new Guid("582ced67-7ff6-454b-871c-de79ddfdabc9"),
+                            ID = new Guid("c09ac25d-853f-4891-ae52-46da1c5fc8da"),
+                            InfoPageID = new Guid("b39e0ca4-3b3b-446c-8702-179add052021"),
                             InfoSubPageFilePath = "",
-                            InfoSubPageText = ""
+                            InfoSubPageText = "",
+                            InfoSubPageTitle = ""
                         });
                 });
 
@@ -181,8 +191,9 @@ namespace Infolariet.Infrastructure.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uniqueidentifier");
 
-                    b.Property<int>("MainPageColor")
-                        .HasColumnType("int");
+                    b.Property<string>("MainPageColor")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("MainPageFilePath")
                         .IsRequired()
@@ -203,8 +214,8 @@ namespace Infolariet.Infrastructure.Migrations
                     b.HasData(
                         new
                         {
-                            ID = new Guid("731c86bd-679b-4b38-ab3a-b02baa2824b5"),
-                            MainPageColor = -16744448,
+                            ID = new Guid("5ce7ef23-2c16-4d88-bfbc-d84ea204eef5"),
+                            MainPageColor = "forestgreen",
                             MainPageFilePath = "",
                             MainPageText = "",
                             MainPageTitle = ""
@@ -246,13 +257,13 @@ namespace Infolariet.Infrastructure.Migrations
                     b.HasData(
                         new
                         {
-                            ID = new Guid("3a457fb8-29f2-46f7-88ad-797e6f59d51b"),
+                            ID = new Guid("378cb1e6-0874-43d6-aeed-fc9b5021628d"),
                             QuestionFilePath = "",
                             QuestionOrder = 0,
                             QuestionPointValue = 10,
                             QuestionText = "",
                             QuestionTimeSeconds = 30,
-                            QuizID = new Guid("28b4fb8a-d1ef-4d70-88f9-0d1f31e61f35")
+                            QuizID = new Guid("045a8f4b-4e3f-41ce-9cac-16618fca2740")
                         });
                 });
 
@@ -273,6 +284,10 @@ namespace Infolariet.Infrastructure.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<string>("QuizTitle")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
                     b.HasKey("ID");
 
                     b.HasIndex("MainPageID");
@@ -282,10 +297,11 @@ namespace Infolariet.Infrastructure.Migrations
                     b.HasData(
                         new
                         {
-                            ID = new Guid("28b4fb8a-d1ef-4d70-88f9-0d1f31e61f35"),
-                            MainPageID = new Guid("731c86bd-679b-4b38-ab3a-b02baa2824b5"),
+                            ID = new Guid("045a8f4b-4e3f-41ce-9cac-16618fca2740"),
+                            MainPageID = new Guid("5ce7ef23-2c16-4d88-bfbc-d84ea204eef5"),
                             QuizFilePath = "",
-                            QuizText = ""
+                            QuizText = "",
+                            QuizTitle = ""
                         });
                 });
 

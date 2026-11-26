@@ -12,6 +12,7 @@ namespace Infolariet.Shared.DTOMapper
         {
             return new InfoSubPageDTO(
                 infoSubPage.ID,
+                infoSubPage.InfoSubPageTitle,
                 infoSubPage.InfoSubPageText,
                 infoSubPage.InfoSubPageFilePath,
                 infoSubPage.InfoPageID

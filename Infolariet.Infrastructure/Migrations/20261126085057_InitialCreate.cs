@@ -31,7 +31,7 @@ namespace Infolariet.Infrastructure.Migrations
                     MainPageTitle = table.Column<string>(type: "nvarchar(max)", nullable: false),
                     MainPageText = table.Column<string>(type: "nvarchar(max)", nullable: false),
                     MainPageFilePath = table.Column<string>(type: "nvarchar(max)", nullable: false),
-                    MainPageColor = table.Column<int>(type: "int", nullable: false)
+                    MainPageColor = table.Column<string>(type: "nvarchar(max)", nullable: false)
                 },
                 constraints: table =>
                 {
@@ -43,6 +43,7 @@ namespace Infolariet.Infrastructure.Migrations
                 columns: table => new
                 {
                     ID = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
+                    InfoPageTitle = table.Column<string>(type: "nvarchar(max)", nullable: false),
                     InfoPageText = table.Column<string>(type: "nvarchar(max)", nullable: false),
                     InfoPageFilePath = table.Column<string>(type: "nvarchar(max)", nullable: false),
                     MainPageID = table.Column<Guid>(type: "uniqueidentifier", nullable: false)
@@ -63,6 +64,7 @@ namespace Infolariet.Infrastructure.Migrations
                 columns: table => new
                 {
                     ID = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
+                    QuizTitle = table.Column<string>(type: "nvarchar(max)", nullable: false),
                     QuizText = table.Column<string>(type: "nvarchar(max)", nullable: false),
                     QuizFilePath = table.Column<string>(type: "nvarchar(max)", nullable: false),
                     MainPageID = table.Column<Guid>(type: "uniqueidentifier", nullable: false)
@@ -83,6 +85,7 @@ namespace Infolariet.Infrastructure.Migrations
                 columns: table => new
                 {
                     ID = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
+                    InfoSubPageTitle = table.Column<string>(type: "nvarchar(max)", nullable: false),
                     InfoSubPageText = table.Column<string>(type: "nvarchar(max)", nullable: false),
                     InfoSubPageFilePath = table.Column<string>(type: "nvarchar(max)", nullable: false),
                     InfoPageID = table.Column<Guid>(type: "uniqueidentifier", nullable: false)
@@ -165,37 +168,37 @@ namespace Infolariet.Infrastructure.Migrations
             migrationBuilder.InsertData(
                 table: "MainPages",
                 columns: new[] { "ID", "MainPageColor", "MainPageFilePath", "MainPageText", "MainPageTitle" },
-                values: new object[] { new Guid("731c86bd-679b-4b38-ab3a-b02baa2824b5"), -16744448, "", "", "" });
+                values: new object[] { new Guid("5ce7ef23-2c16-4d88-bfbc-d84ea204eef5"), "forestgreen", "", "", "" });
 
             migrationBuilder.InsertData(
                 table: "InfoPages",
-                columns: new[] { "ID", "InfoPageFilePath", "InfoPageText", "MainPageID" },
-                values: new object[] { new Guid("582ced67-7ff6-454b-871c-de79ddfdabc9"), "", "", new Guid("731c86bd-679b-4b38-ab3a-b02baa2824b5") });
+                columns: new[] { "ID", "InfoPageFilePath", "InfoPageText", "InfoPageTitle", "MainPageID" },
+                values: new object[] { new Guid("b39e0ca4-3b3b-446c-8702-179add052021"), "", "", "", new Guid("5ce7ef23-2c16-4d88-bfbc-d84ea204eef5") });
 
             migrationBuilder.InsertData(
                 table: "Quizzes",
-                columns: new[] { "ID", "MainPageID", "QuizFilePath", "QuizText" },
-                values: new object[] { new Guid("28b4fb8a-d1ef-4d70-88f9-0d1f31e61f35"), new Guid("731c86bd-679b-4b38-ab3a-b02baa2824b5"), "", "" });
+                columns: new[] { "ID", "MainPageID", "QuizFilePath", "QuizText", "QuizTitle" },
+                values: new object[] { new Guid("045a8f4b-4e3f-41ce-9cac-16618fca2740"), new Guid("5ce7ef23-2c16-4d88-bfbc-d84ea204eef5"), "", "", "" });
 
             migrationBuilder.InsertData(
                 table: "HiScoreEntries",
                 columns: new[] { "ID", "AvatarFilePath", "Name", "QuizID", "Score" },
-                values: new object[] { new Guid("42516d07-0a3f-4223-a827-2c4566e21b49"), "", "", new Guid("28b4fb8a-d1ef-4d70-88f9-0d1f31e61f35"), 0 });
+                values: new object[] { new Guid("b6dd2610-d1f5-40e8-a068-fadf2aab2285"), "", "", new Guid("045a8f4b-4e3f-41ce-9cac-16618fca2740"), 0 });
 
             migrationBuilder.InsertData(
                 table: "InfoSubPages",
-                columns: new[] { "ID", "InfoPageID", "InfoSubPageFilePath", "InfoSubPageText" },
-                values: new object[] { new Guid("a5c4db78-3f2a-4204-a495-641ae973484f"), new Guid("582ced67-7ff6-454b-871c-de79ddfdabc9"), "", "" });
+                columns: new[] { "ID", "InfoPageID", "InfoSubPageFilePath", "InfoSubPageText", "InfoSubPageTitle" },
+                values: new object[] { new Guid("c09ac25d-853f-4891-ae52-46da1c5fc8da"), new Guid("b39e0ca4-3b3b-446c-8702-179add052021"), "", "", "" });
 
             migrationBuilder.InsertData(
                 table: "Questions",
                 columns: new[] { "ID", "QuestionFilePath", "QuestionOrder", "QuestionPointValue", "QuestionText", "QuestionTimeSeconds", "QuizID" },
-                values: new object[] { new Guid("3a457fb8-29f2-46f7-88ad-797e6f59d51b"), "", 0, 10, "", 30, new Guid("28b4fb8a-d1ef-4d70-88f9-0d1f31e61f35") });
+                values: new object[] { new Guid("378cb1e6-0874-43d6-aeed-fc9b5021628d"), "", 0, 10, "", 30, new Guid("045a8f4b-4e3f-41ce-9cac-16618fca2740") });
 
             migrationBuilder.InsertData(
                 table: "AnswerOptions",
                 columns: new[] { "ID", "AnswerOptionText", "Correct", "QuestionID" },
-                values: new object[] { new Guid("0017bced-45d7-4104-98da-cb065722401d"), "", false, new Guid("3a457fb8-29f2-46f7-88ad-797e6f59d51b") });
+                values: new object[] { new Guid("47832bed-5deb-4232-845b-2cda6e407054"), "", false, new Guid("378cb1e6-0874-43d6-aeed-fc9b5021628d") });
 
             migrationBuilder.CreateIndex(
                 name: "IX_AnswerOptions_QuestionID",

@@ -12,6 +12,7 @@ namespace Infolariet.Shared.DTOMapper
         {
             return new QuizDTO(
                 quiz.ID,
+                quiz.QuizTitle,
                 quiz.QuizText,
                 quiz.QuizFilePath,
                 quiz.MainPageID,

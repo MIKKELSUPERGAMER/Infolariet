@@ -1,0 +1,51 @@
+﻿@page "/mainpage/{MainPageID}"
+@using Client.IServices
+@using Client.Services
+
+<h3>MainPage</h3>
+@foreach (InfoPageDTO infoPage in infoPages)
+{
+    <button>@infoPage.InfoPageTitle</button>
+}
+@foreach (QuizDTO quiz in quizzes)
+{
+    <button>@quiz.QuizTitle</button>
+}
+
+@code {
+    [Inject]
+    public IInfoPageService infoPageService { get; set; }
+    [Inject]
+    public IQuizService quizService { get; set; }
+    [Inject]
+    public IMainPageService mainPageService { get; set; } //bruger ikke lige mainpage nu, men den har color theme!!
+
+    [Parameter]
+    public string MainPageID { get; set; }
+
+    MainPageDTO mainPage { get; set; }
+    IReadOnlyList<InfoPageDTO> infoPages = new List<InfoPageDTO>();
+    IReadOnlyList<QuizDTO> quizzes = new List<QuizDTO>();
+
+    protected override async Task OnInitializedAsync()
+    {
+        await GetInfoPagesHandler();
+        await GetQuizzesHandler();
+    }
+
+    async Task GetMainPageHandler()
+    {
+        mainPage = await mainPageService.GetMainPageByID(Guid.Parse(MainPageID));
+    }
+
+    async Task GetInfoPagesHandler()
+    {
+        infoPages = await infoPageService.GetInfoPagesByMainPageID(Guid.Parse(MainPageID));
+    }
+
+    async Task GetQuizzesHandler()
+    {
+        quizzes = await quizService.GetQuizzesByMainPageID(Guid.Parse(MainPageID));
+    }
+
+}

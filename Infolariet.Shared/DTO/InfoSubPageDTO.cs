@@ -7,6 +7,7 @@ namespace Infolariet.Shared.DTO
 {
     public record InfoSubPageDTO(
         Guid ID,
+        string InfoSubPageTitle,
         string InfoSubPageText,
         string InfoSubPageFilePath,
         Guid InfoPageID

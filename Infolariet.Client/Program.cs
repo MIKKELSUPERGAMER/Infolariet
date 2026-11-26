@@ -10,12 +10,12 @@ builder.RootComponents.Add<HeadOutlet>("head::after");
 
 builder.Services.AddScoped(sp => new HttpClient { BaseAddress = new Uri(builder.HostEnvironment.BaseAddress) });
 
-//builder.Services.AddScoped<IAnswerOptionService, AnswerOptionService>();
-//builder.Services.AddScoped<IHiScoreEntryService, HiScoreEntryService>();
-//builder.Services.AddScoped<IInfoPageService, InfoPageService>();
-//builder.Services.AddScoped<IInfoSubPageService, InfoSubPageService>();
+builder.Services.AddScoped<IAnswerOptionService, AnswerOptionService>();
+builder.Services.AddScoped<IHiScoreEntryService, HiScoreEntryService>();
+builder.Services.AddScoped<IInfoPageService, InfoPageService>();
+builder.Services.AddScoped<IInfoSubPageService, InfoSubPageService>();
 builder.Services.AddScoped<IMainPageService, MainPageService>();
-//builder.Services.AddScoped<IQuestionService, QuestionService>();
-//builder.Services.AddScoped<IQuizService, QuizService>();
+builder.Services.AddScoped<IQuestionService, QuestionService>();
+builder.Services.AddScoped<IQuizService, QuizService>();
 
 await builder.Build().RunAsync();

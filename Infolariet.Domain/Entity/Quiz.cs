@@ -6,6 +6,7 @@ namespace Infolariet.Domain.Entity
 {
     public class Quiz : Entity
     {
+        public string QuizTitle { get; private set; } = string.Empty;
         public string QuizText { get; private set; } = string.Empty;
         public string QuizFilePath { get; private set; } = string.Empty;
 

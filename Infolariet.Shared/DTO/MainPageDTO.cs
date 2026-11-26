@@ -11,7 +11,7 @@ namespace Infolariet.Shared.DTO
         string MainPageTitle,
         string MainPageText,
         string MainPageFilePath,
-        Color MainPageColor,
+        string MainPageColor,
         List<InfoPage> InfoPages,
         List<Quiz> Quizzes
     );

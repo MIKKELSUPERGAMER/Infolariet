@@ -13,11 +13,6 @@ namespace Infolariet.Infrastructure.EntityConfiguration
         public void Configure(EntityTypeBuilder<MainPage> builder)
         {
             builder.HasKey(mp => mp.ID);
-            builder.Property(mp => mp.MainPageColor)
-                .HasConversion(
-                color => color.ToArgb(),
-                argb => Color.FromArgb(argb)
-                );
 
             builder.HasData(SeedData.mainPage);
         }

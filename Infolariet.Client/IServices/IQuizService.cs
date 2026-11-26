@@ -6,6 +6,7 @@ namespace Infolariet.Client.IServices
     {
         Task<List<QuizDTO>> GetAllQuizzes();
         Task<QuizDTO> GetQuizByID(Guid id);
+        Task<List<QuizDTO>> GetQuizzesByMainPageID(Guid mainPageID);
         Task<int> AddQuiz(QuizDTO quiz);
         Task<int> UpdateQuiz(QuizDTO quiz);
         Task<int> DeleteQuiz(Guid id);
