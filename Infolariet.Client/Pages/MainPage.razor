@@ -2,8 +2,18 @@
 @using Client.IServices
 @inject NavigationManager Navigation
 
-<h3>@mainPage.MainPageTitle</h3>
-<img src="@mainPage.MainPageFilePath"/>
+@if (mainPage != null) //giver den en Loading "ting", fordi den loader denne side før at den før hentet mainPage data, hvilket giver en error...
+{
+    <div style="@($"background-color: {mainPage.MainPageColor}")">
+        <h3>@mainPage.MainPageTitle</h3>
+        <img src="@mainPage.MainPageFilePath"/>
+        <p>@mainPage.MainPageText</p>
+    </div>
+}
+else
+{
+    <p>Loading...</p>
+}
 
 @foreach (InfoPageDTO infoPage in infoPages)
 {
@@ -25,14 +35,19 @@
     [Parameter]
     public string MainPageID { get; set; }
 
+    public string ColorTheme { get; set; } = "green";
+
     MainPageDTO mainPage { get; set; }
     IReadOnlyList<InfoPageDTO> infoPages = new List<InfoPageDTO>();
     IReadOnlyList<QuizDTO> quizzes = new List<QuizDTO>();
 
     protected override async Task OnInitializedAsync()
     {
+        await GetMainPageHandler();
         await GetInfoPagesHandler();
         await GetQuizzesHandler();
+
+        ColorTheme = mainPage.MainPageColor;
     }
 
     private void NavigateToInfoPage(Guid infoPageID)

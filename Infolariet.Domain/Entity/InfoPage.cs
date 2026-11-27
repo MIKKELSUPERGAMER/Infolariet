@@ -17,8 +17,8 @@ namespace Infolariet.Domain.Entity
         
         private InfoPage(Guid mainPageID)
         {
-            InfoPageTitle = "Placeholder Title";
-            InfoPageText = "Placeholder Text";
+            InfoPageTitle = "Placeholder InfoPage Title";
+            InfoPageText = "Placeholder InfoPage Text";
             InfoPageFilePath = "images/jotchua.jpg";
 
             MainPageID = mainPageID;

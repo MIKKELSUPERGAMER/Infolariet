@@ -4,16 +4,23 @@
 
 <PageTitle>Home</PageTitle>
 
-<button class="btn btn-primary"
-        @onclick="GetAllMainPagesHandler">
-    Get All MainPages
-</button>
-
-@foreach (MainPageDTO mainPage in mainPages)
+@if (mainPages != null)
 {
-    <p>@mainPage.MainPageTitle</p>
-    <button style="@($"background-color: {mainPage.MainPageColor}")" class="btn btn-primary" @onclick="() => NavigateToMainPage(mainPage.ID)">@mainPage.MainPageTitle</button>
-}   
+    @foreach (MainPageDTO mainPage in mainPages)
+    {
+        <div style="@($"background-color: {mainPage.MainPageColor}")">
+            <p>@mainPage.MainPageTitle</p>
+            <button class="btn btn-primary" @onclick="() => NavigateToMainPage(mainPage.ID)">Vælg</button>
+            <button class="btn btn-primary">Rediger</button>
+        </div>
+    }
+}
+else
+{
+    <p>Loading...</p>
+}
+
+<button class="btn btn-primary" @onclick="() => NavigateToMainPage(mainPage.ID)">Vælg</button>
 
 @code {
     [Inject]
