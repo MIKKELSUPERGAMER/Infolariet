@@ -12,8 +12,6 @@ namespace Infolariet.Infrastructure.EntityConfiguration
         public void Configure(EntityTypeBuilder<Question> builder)
         {
             builder.HasKey(q => q.ID);
-
-            builder.HasData(SeedData.question);
         }
     }
 }
