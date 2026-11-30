@@ -2,10 +2,35 @@
 @using Client.IServices
 @inject NavigationManager Navigation
 
-<h3>HiScoreEntryForm</h3>
+<h3>Din Score: @Score</h3>
+<InputTextArea @bind-Value="Name"></InputTextArea>
+
+<button class="btn btn-primary" @onclick="() => NavigateToHiScores()">Submit din score!</button>
 
 @code {
     [Inject]
     public IHiScoreEntryService hiScoreEntryService { get; set; } = default!;
 
+    [CascadingParameter]
+    public int Score { get; set; }
+    [CascadingParameter]
+    public string QuizID { get; set; }
+
+    public string Name { get; set; }
+    public string AvatarFilePath { get; set; } = "images/jotchua.jpg";
+
+    protected override async Task OnInitializedAsync()
+    {
+    }
+
+    private void NavigateToHiScores()
+    {
+        Navigation.NavigateTo("/hiscores/");
+    }
+
+    async Task<int> AddHiScoreEntryHandler(string name, string avatarFilePath, int Score)
+    {
+        HiScoreEntryDTO hiScoreEntry = new HiScoreEntryDTO(Guid.NewGuid(), Name, AvatarFilePath, Score, Guid.Parse(QuizID));
+        return await hiScoreEntryService.AddHiScoreEntry(hiScoreEntry);
+    }
 }

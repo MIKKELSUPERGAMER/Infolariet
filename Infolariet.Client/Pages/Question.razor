@@ -16,8 +16,7 @@ else
 @if (question != null)
 {
     <div style="@($"background-color: {ColorTheme}")">
-        <p>@question.QuestionOrder</p>
-        <p>@questions.Count</p>
+        <p>Spørgsmål @question.QuestionOrder ud af @questions.Count</p>
         <h3>@question.QuestionText</h3>
         <img src="@question.QuestionFilePath" />
     </div>
@@ -102,7 +101,7 @@ else
         }
         else
         {
-            Navigation.NavigateTo("/hiscoreentryform");
+            Navigation.NavigateTo("/hiscoreentryform/");
         }
     }
 
