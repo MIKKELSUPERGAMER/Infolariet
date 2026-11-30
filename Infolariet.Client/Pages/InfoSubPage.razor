@@ -1,0 +1,70 @@
+﻿@page "/infosubpage/{InfoSubPageID}"
+@using Client.IServices
+@inject NavigationManager Navigation
+
+@if (infoPage != null)
+{
+    <button class="btn btn-primary" @onclick="() => NavigateToInfoPage(infoPage.ID)">Tilbage</button>
+}
+else
+{
+    <p> Loading...</p>
+}
+
+@if (infoSubPage != null)
+{
+    <div style="@($"background-color: {ColorTheme}")">
+        <h3>@infoSubPage.InfoSubPageTitle</h3>
+        <img src="@infoSubPage.InfoSubPageFilePath" />
+        <p>@infoSubPage.InfoSubPageText</p>
+    </div>
+}
+else
+{
+    <p> Loading...</p>
+}
+
+
+@code {
+    [Inject]
+    public IInfoSubPageService infoSubPageService { get; set; }
+    [Inject]
+    public IInfoPageService infoPageService { get; set; }
+    [Inject]
+    public IMainPageService mainPageService { get; set; }
+
+    [Parameter]
+    public string InfoSubPageID { get; set; }
+
+    public string ColorTheme = "blue";
+
+    InfoSubPageDTO infoSubPage { get; set; }
+    InfoPageDTO infoPage { get; set; }
+
+    protected override async Task OnInitializedAsync()
+    {
+        await GetInfoSubPageHandler();
+        await GetInfoPageHandler();
+        await GetColorThemeHandler();
+    }
+
+    private void NavigateToInfoPage(Guid infoPageID)
+    {
+        Navigation.NavigateTo("/infopage/" + infoPageID.ToString());
+    }
+
+    async Task GetInfoSubPageHandler()
+    {
+        infoSubPage = await infoSubPageService.GetInfoSubPageByID(Guid.Parse(InfoSubPageID));
+    }
+
+    async Task GetInfoPageHandler()
+    {
+        infoPage = await infoPageService.GetInfoPageByID((await infoSubPageService.GetInfoSubPageByID(Guid.Parse(InfoSubPageID))).InfoPageID);
+    }
+
+    async Task GetColorThemeHandler()
+    {
+        ColorTheme = (await mainPageService.GetMainPageByID((await infoPageService.GetInfoPageByID((await infoSubPageService.GetInfoSubPageByID(Guid.Parse(InfoSubPageID))).InfoPageID)).MainPageID)).MainPageColor;
+    }
+}

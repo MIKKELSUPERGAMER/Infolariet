@@ -1,0 +1,84 @@
+﻿@page "/quiz/{QuizID}"
+@using Client.IServices
+@inject NavigationManager Navigation
+
+@if (mainPage != null)
+{
+    <button class="btn btn-primary" @onclick="() => NavigateToMainPage(mainPage.ID)">Tilbage</button>
+}
+else
+{
+    <p> Loading...</p>
+}
+@if (quiz != null)
+{
+    <div style="@($"background-color: {ColorTheme}")">
+        <h3>@quiz.QuizTitle</h3>
+        <img src="@quiz.QuizFilePath" />
+        <p>@quiz.QuizText</p>
+    </div>
+}
+else
+{
+    <p> Loading...</p>
+}
+
+<button class="btn btn-primary" @onclick="() => NavigateToQuestion(question.ID)">Start Quiz!</button>
+
+@code {
+    [Inject]
+    public IQuizService quizService { get; set; }
+    [Inject]
+    public IQuestionService questionService { get; set; }
+    [Inject]
+    public IMainPageService mainPageService { get; set; }
+
+    [Parameter]
+    public string QuizID { get; set; }
+
+    public string ColorTheme { get; set; } = "cyan";
+
+    QuizDTO quiz { get; set; }
+    IReadOnlyList<QuestionDTO> questions = new List<QuestionDTO>();
+    QuestionDTO question { get; set; }
+    MainPageDTO mainPage { get; set; }
+
+    protected override async Task OnInitializedAsync()
+    {
+        await GetQuizHandler();
+        await GetQuestionsHandler();
+        await GetMainPageHandler();
+        await GetColorThemeHandler();
+    }
+
+    private void NavigateToMainPage(Guid mainPageID)
+    {
+        Navigation.NavigateTo("/mainpage/" + mainPageID.ToString());
+    }
+
+    private void NavigateToQuestion(Guid questionID)
+    {
+        Navigation.NavigateTo("/question/" + questionID.ToString());
+    }
+
+    async Task GetQuizHandler()
+    {
+        quiz = await quizService.GetQuizByID(Guid.Parse(QuizID));
+    }
+
+    async Task GetQuestionsHandler()
+    {
+        questions = await questionService.GetQuestionsByQuizID(Guid.Parse(QuizID));
+        question = questions.First();
+    }
+
+    async Task GetMainPageHandler()
+    {
+        mainPage = await mainPageService.GetMainPageByID((await quizService.GetQuizByID(Guid.Parse(QuizID))).MainPageID);
+    }
+
+    async Task GetColorThemeHandler()
+    {
+        ColorTheme = (await mainPageService.GetMainPageByID((await quizService.GetQuizByID(Guid.Parse(QuizID))).MainPageID)).MainPageColor;
+    }
+}

@@ -1,0 +1,85 @@
+﻿@page "/infopage/{InfoPageID}"
+@using Client.IServices
+@inject NavigationManager Navigation
+
+@if (mainPage != null)
+{
+    <button class="btn btn-primary" @onclick="() => NavigateToMainPage(mainPage.ID)">Tilbage</button>
+}
+else
+{
+    <p> Loading...</p>
+}
+@if (infoPage != null)
+{
+    <div style="@($"background-color: {ColorTheme}")">
+        <h3>@infoPage.InfoPageTitle</h3>
+        <img src="@infoPage.InfoPageFilePath"/>
+        <p>@infoPage.InfoPageText</p>
+    </div>
+}
+else
+{
+    <p> Loading...</p>
+}
+
+@foreach (InfoSubPageDTO infoSubPage in infoSubPages)
+{
+    <button class="btn btn-primary" @onclick="() => NavigateToInfoSubPage(infoSubPage.ID)">@infoSubPage.InfoSubPageTitle</button>
+}
+
+@code {
+    [Inject]
+    public IInfoPageService infoPageService { get; set; }
+    [Inject]
+    public IInfoSubPageService infoSubPageService { get; set; }
+    [Inject]
+    public IMainPageService mainPageService { get; set; }
+
+    [Parameter]
+    public string InfoPageID { get; set; }
+
+    public string ColorTheme { get; set; } = "yellow";
+
+    InfoPageDTO infoPage { get; set; }
+    IReadOnlyList<InfoSubPageDTO> infoSubPages = new List<InfoSubPageDTO>();
+    MainPageDTO mainPage { get; set; }
+
+    protected override async Task OnInitializedAsync()
+    {
+        await GetInfoPageHandler();
+        await GetInfoSubPagesHandler();
+        await GetMainPageHandler();
+        await GetColorThemeHandler();
+    }
+
+    private void NavigateToMainPage(Guid mainPageID)
+    {
+        Navigation.NavigateTo("/mainpage/" + mainPageID.ToString());
+    }
+
+    private void NavigateToInfoSubPage(Guid infoSubPageID)
+    {
+        Navigation.NavigateTo("/infosubpage/" + infoSubPageID.ToString());
+    }
+
+    async Task GetInfoPageHandler()
+    {
+        infoPage = await infoPageService.GetInfoPageByID(Guid.Parse(InfoPageID));
+    }
+
+    async Task GetInfoSubPagesHandler()
+    {
+        infoSubPages = await infoSubPageService.GetInfoSubPagesByInfoPageID(Guid.Parse(InfoPageID));
+    }
+
+    async Task GetMainPageHandler()
+    {
+        mainPage = await mainPageService.GetMainPageByID((await infoPageService.GetInfoPageByID(Guid.Parse(InfoPageID))).MainPageID);
+    }
+
+    async Task GetColorThemeHandler()
+    {
+        ColorTheme = (await mainPageService.GetMainPageByID((await infoPageService.GetInfoPageByID(Guid.Parse(InfoPageID))).MainPageID)).MainPageColor;
+    }
+}

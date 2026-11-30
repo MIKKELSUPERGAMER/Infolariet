@@ -9,7 +9,8 @@ services:
       - backend
       - frontend #backend til at connecte til databasen, frontend er så man kan tilgå uden fra compose netværket
     ports:
-      - 9900:8081
+      - 9900:8080
+      - 9901:8081
     depends_on:
       - infolariet.db #denne docker container starter kun når db kører
 

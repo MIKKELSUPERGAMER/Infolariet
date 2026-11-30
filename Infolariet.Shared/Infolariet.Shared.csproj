@@ -6,4 +6,8 @@
     <Nullable>enable</Nullable>
   </PropertyGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="..\Infolariet.Domain\Infolariet.Domain.csproj" />
+  </ItemGroup>
+
 </Project>

@@ -1,0 +1,77 @@
+﻿@page "/mainpage/{MainPageID}"
+@using Client.IServices
+@inject NavigationManager Navigation
+
+@if (mainPage != null) //giver den en Loading "ting", fordi den loader denne side før at den før hentet mainPage data, hvilket giver en error...
+{
+    <div style="@($"background-color: {mainPage.MainPageColor}")">
+        <h3>@mainPage.MainPageTitle</h3>
+        <img src="@mainPage.MainPageFilePath"/>
+        <p>@mainPage.MainPageText</p>
+    </div>
+}
+else
+{
+    <p>Loading...</p>
+}
+
+@foreach (InfoPageDTO infoPage in infoPages)
+{
+    <button class="btn btn-primary" @onclick="() => NavigateToInfoPage(infoPage.ID)">@infoPage.InfoPageTitle</button>
+}
+@foreach (QuizDTO quiz in quizzes)
+{
+    <button class="btn btn-primary" @onclick="() => NavigateToQuiz(quiz.ID)">@quiz.QuizTitle</button>
+}
+
+@code {
+    [Inject]
+    public IInfoPageService infoPageService { get; set; }
+    [Inject]
+    public IQuizService quizService { get; set; }
+    [Inject]
+    public IMainPageService mainPageService { get; set; } //bruger ikke lige mainpage nu, men den har color theme!!
+
+    [Parameter]
+    public string MainPageID { get; set; }
+
+    public string ColorTheme { get; set; } = "green";
+
+    MainPageDTO mainPage { get; set; }
+    IReadOnlyList<InfoPageDTO> infoPages = new List<InfoPageDTO>();
+    IReadOnlyList<QuizDTO> quizzes = new List<QuizDTO>();
+
+    protected override async Task OnInitializedAsync()
+    {
+        await GetMainPageHandler();
+        await GetInfoPagesHandler();
+        await GetQuizzesHandler();
+
+        ColorTheme = mainPage.MainPageColor;
+    }
+
+    private void NavigateToInfoPage(Guid infoPageID)
+    {
+        Navigation.NavigateTo("/infopage/" + infoPageID.ToString());
+    }
+
+    private void NavigateToQuiz(Guid quizID)
+    {
+        Navigation.NavigateTo("/quiz/" + quizID.ToString());
+    }
+
+    async Task GetMainPageHandler()
+    {
+        mainPage = await mainPageService.GetMainPageByID(Guid.Parse(MainPageID));
+    }
+
+    async Task GetInfoPagesHandler()
+    {
+        infoPages = await infoPageService.GetInfoPagesByMainPageID(Guid.Parse(MainPageID));
+    }
+
+    async Task GetQuizzesHandler()
+    {
+        quizzes = await quizService.GetQuizzesByMainPageID(Guid.Parse(MainPageID));
+    }
+}

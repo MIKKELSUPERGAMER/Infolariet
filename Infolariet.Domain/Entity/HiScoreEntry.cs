@@ -1,0 +1,30 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Text;
+
+namespace Infolariet.Domain.Entity
+{
+    public class HiScoreEntry : Entity
+    {
+        public string Name { get; private set; } = string.Empty;
+        public string AvatarFilePath { get; private set; } = string.Empty;
+        public int Score { get; private set; }
+
+        //EF
+        public virtual Quiz Quiz { get; private set; }
+        public Guid QuizID { get; private set; }
+
+        private HiScoreEntry(string name, string avatarFilePath, int score, Guid quizID)
+        {
+            Name = name;
+            AvatarFilePath = avatarFilePath;
+            Score = score;
+            QuizID = quizID;
+        }
+
+        public static HiScoreEntry Create(string Name, string AvatarFilePath, int Score, Guid quizID)
+        {
+            return new HiScoreEntry(Name, AvatarFilePath, Score, quizID);
+        }
+    }
+}

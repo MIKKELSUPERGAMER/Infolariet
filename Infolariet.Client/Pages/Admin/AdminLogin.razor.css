@@ -1,0 +1,113 @@
+/* Målene er Figma-designet (2560x1440) halveret */
+
+.login-page {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    overflow: hidden;
+    background-color: #f7f5ec;
+    font-family: 'Inter', sans-serif;
+}
+
+/* Blade: placeret i procent af skærmen, som i designet */
+.bg-leaf {
+    position: absolute;
+    pointer-events: none;
+}
+
+.bg-leaf-1 {
+    left: 5.7%;
+    top: 76.4%;
+    width: 80px;
+    height: 80px;
+    transform: rotate(20deg);
+}
+
+.bg-leaf-2 {
+    left: 87.9%;
+    top: 10.6%;
+    width: 70px;
+    height: 70px;
+    transform: rotate(-20deg);
+}
+
+.bg-leaf-3 {
+    left: 82%;
+    top: 68%;
+    width: 55px;
+    height: 55px;
+    transform: rotate(-40deg);
+}
+
+.login-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    width: 400px;
+    padding: 35px 40px;
+    border-radius: 16px;
+    background-color: #ffffff;
+}
+
+.login-icon {
+    width: 36px;
+    height: 36px;
+}
+
+.login-title {
+    margin: 14px 0 0;
+    font-size: 32px;
+    font-weight: 700;
+    color: #1f1f1f;
+}
+
+.login-subtitle {
+    margin: 6px 0 0;
+    font-size: 17px;
+    color: #808078;
+}
+
+.login-label {
+    margin: 24px 0 4px;
+    font-size: 16px;
+    color: #808078;
+}
+
+/* Andet felt ("Kode") står tættere på feltet over */
+.login-input + .login-label {
+    margin-top: 17px;
+}
+
+.login-input {
+    height: 50px;
+    padding: 0 16px;
+    border: none;
+    border-radius: 8px;
+    background-color: #f4f2ea;
+    font-family: inherit;
+    font-size: 18px;
+    color: #1f1f1f;
+}
+
+.login-input:focus {
+    outline: 2px solid #008c09;
+}
+
+.login-button {
+    height: 50px;
+    margin-top: 27px;
+    border: none;
+    border-radius: 8px;
+    background-color: #008c09;
+    font-family: inherit;
+    font-size: 20px;
+    font-weight: 600;
+    color: #ffffff;
+    cursor: pointer;
+}
+
+.login-button:hover {
+    background-color: #007a08;
+}
