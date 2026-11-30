@@ -1,0 +1,133 @@
+/* Målene er Figma-designet (2560x1440) halveret */
+
+.stations-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 24px;
+    max-width: 940px;
+}
+
+.stations-title {
+    margin: 0;
+    font-size: 36px;
+    font-weight: 700;
+    color: #1f1f1f;
+}
+
+.stations-subtitle {
+    margin: 6px 0 0;
+    font-size: 18px;
+    color: #808078;
+}
+
+.new-station-button {
+    flex-shrink: 0;
+    width: 170px;
+    height: 50px;
+    margin-top: 4px;
+    border: none;
+    border-radius: 8px;
+    background-color: #008c09;
+    font-family: inherit;
+    font-size: 19px;
+    font-weight: 600;
+    color: #ffffff;
+    cursor: pointer;
+}
+
+.new-station-button:hover {
+    background-color: #007a08;
+}
+
+.stations-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    max-width: 940px;
+    margin-top: 28px;
+}
+
+.station-card {
+    display: flex;
+    align-items: stretch;
+    height: 130px;
+    overflow: hidden;
+    border-radius: 14px;
+    background-color: #ffffff;
+}
+
+.station-color {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 110px;
+}
+
+.station-icon {
+    width: 55px;
+    height: 55px;
+}
+
+.station-info {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: flex-start;
+    min-width: 0;
+    padding: 24px 0 0 25px;
+}
+
+.station-name {
+    margin: 0;
+    font-size: 25px;
+    font-weight: 700;
+    color: #1f1f1f;
+    white-space: nowrap;
+}
+
+.station-meta {
+    margin: 4px 0 0;
+    font-size: 17px;
+    color: #808078;
+    white-space: nowrap;
+}
+
+.station-status {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 26px;
+    margin-top: 10px;
+    padding: 0 18px;
+    border-radius: 13px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.status-active {
+    background-color: #e5f3e6;
+    color: #008c09;
+}
+
+.status-draft {
+    background-color: #e2dfd4;
+    color: #808078;
+}
+
+.station-edit {
+    align-self: center;
+    margin-right: 20px;
+    border: none;
+    background: none;
+    font-family: inherit;
+    font-size: 18px;
+    font-weight: 600;
+    color: #008c09;
+    cursor: pointer;
+}
+
+.station-edit:hover {
+    text-decoration: underline;
+}

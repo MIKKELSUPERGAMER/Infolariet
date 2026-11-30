@@ -20,8 +20,6 @@ else
     <p>Loading...</p>
 }
 
-<button class="btn btn-primary" @onclick="() => NavigateToMainPage(mainPage.ID)">Vælg</button>
-
 @code {
     [Inject]
     public IMainPageService mainPageService { get; set; }

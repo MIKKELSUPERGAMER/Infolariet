@@ -1,0 +1,59 @@
+@page "/admin/stationer"
+@layout AdminLayout
+
+<PageTitle>Stationer</PageTitle>
+
+<div class="stations-header">
+    <div>
+        <h1 class="stations-title">Stationer</h1>
+        <p class="stations-subtitle">Hver station i udstillingen har sine egne spørgsmål og sit eget tema</p>
+    </div>
+    <button type="button" class="new-station-button" @onclick="NewStation">+ Ny station</button>
+</div>
+
+<div class="stations-grid">
+    @foreach (var station in stations)
+    {
+        <div class="station-card">
+            <div class="station-color" style="background-color: @station.Color">
+                <img src="images/icons/@(station.Icon).svg" alt="" class="station-icon" />
+            </div>
+
+            <div class="station-info">
+                <h2 class="station-name">@station.Name</h2>
+                <p class="station-meta">@station.QuestionCount spørgsmål · @station.Screen</p>
+                <span class="station-status @(station.IsActive ? "status-active" : "status-draft")">
+                    @(station.IsActive ? "Aktiv" : "Kladde")
+                </span>
+            </div>
+
+            <button type="button" class="station-edit" @onclick="() => EditStation(station)">Ret ›</button>
+        </div>
+    }
+</div>
+
+@code {
+    // Kun et kort over hvad hvert station-kort viser.
+    // TODO: hent stationerne fra API'en (IMainPageService) i stedet for testdata.
+    private record StationCard(string Name, int QuestionCount, string Screen, bool IsActive, string Color, string Icon);
+
+    private List<StationCard> stations = new()
+    {
+        new("Skoven og ådalen", 7, "Skærm 3", true, "#3e8e41", "tree"),
+        new("Fjord & Hav", 6, "Skærm 1", true, "#1e88e5", "fish"),
+        new("Genbrugsbyen", 7, "Skærm 5", true, "#ef6c2e", "recycle"),
+        new("Drikkevand", 5, "Skærm 2", true, "#00acc1", "drop"),
+        new("Plast i havet", 2, "Ingen skærm", false, "#28508c", "wave"),
+        new("Kloakken", 0, "Ingen skærm", false, "#786450", "drop"),
+    };
+
+    private void NewStation()
+    {
+        // TODO: opret ny station
+    }
+
+    private void EditStation(StationCard station)
+    {
+        // TODO: gå til siden hvor stationens spørgsmål redigeres
+    }
+}
