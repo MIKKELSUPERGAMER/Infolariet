@@ -1,7 +1,11 @@
 ﻿@page "/hiscoreentryform"
+@using Client.IServices
+@inject NavigationManager Navigation
 
 <h3>HiScoreEntryForm</h3>
 
 @code {
+    [Inject]
+    public IHiScoreEntryService hiScoreEntryService { get; set; } = default!;
 
 }
