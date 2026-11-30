@@ -62,10 +62,17 @@ namespace Infolariet.Infrastructure.Migrations
                     b.HasData(
                         new
                         {
-                            ID = new Guid("d716aadc-75a6-4c8c-a292-19734dc09311"),
+                            ID = new Guid("2a523e8b-084f-4db0-b4e0-0c4786462cb8"),
                             AnswerOptionText = "Placeholder Answer Option",
                             Correct = false,
-                            QuestionID = new Guid("eea265c5-8aea-4a7a-91a3-f03eb977d4df")
+                            QuestionID = new Guid("b169dfe0-eb09-4770-8108-b647e0551fc9")
+                        },
+                        new
+                        {
+                            ID = new Guid("d3107175-5154-47a3-a8ba-73e38e0e0906"),
+                            AnswerOptionText = "Placeholder Answer Option",
+                            Correct = false,
+                            QuestionID = new Guid("32df3779-cb61-4bf0-86b8-3ccef1749f4b")
                         });
                 });
 
@@ -98,10 +105,10 @@ namespace Infolariet.Infrastructure.Migrations
                     b.HasData(
                         new
                         {
-                            ID = new Guid("cd7d4d8c-6401-4a48-9b87-b5dc1d18e66d"),
+                            ID = new Guid("ca613869-6543-4b78-bee9-d6ae98a865d8"),
                             AvatarFilePath = "images/jotchua.jpg",
                             Name = "Placeholder Name",
-                            QuizID = new Guid("915dad56-ad8d-45a7-949d-3b323b93b5ba"),
+                            QuizID = new Guid("a96a44ef-6c1d-41b8-9131-00c621c6e04e"),
                             Score = 0
                         });
                 });
@@ -136,11 +143,11 @@ namespace Infolariet.Infrastructure.Migrations
                     b.HasData(
                         new
                         {
-                            ID = new Guid("4d36f76d-7dbe-4898-b875-a7525b652f5d"),
+                            ID = new Guid("74fcf892-14ca-463e-b5b3-19c50b5ff289"),
                             InfoPageFilePath = "images/jotchua.jpg",
                             InfoPageText = "Placeholder InfoPage Text",
                             InfoPageTitle = "Placeholder InfoPage Title",
-                            MainPageID = new Guid("6e066270-d101-4c86-b3ba-72575b62a0c1")
+                            MainPageID = new Guid("6137db8f-8637-4571-963f-3413d1fae26f")
                         });
                 });
 
@@ -174,8 +181,8 @@ namespace Infolariet.Infrastructure.Migrations
                     b.HasData(
                         new
                         {
-                            ID = new Guid("7c68e76c-800e-4410-9500-581b8998cdeb"),
-                            InfoPageID = new Guid("4d36f76d-7dbe-4898-b875-a7525b652f5d"),
+                            ID = new Guid("a390961a-cf91-4eee-a9d2-8fa789c76aa3"),
+                            InfoPageID = new Guid("74fcf892-14ca-463e-b5b3-19c50b5ff289"),
                             InfoSubPageFilePath = "images/jotchua.jpg",
                             InfoSubPageText = "Placeholder InfoSubPage Text",
                             InfoSubPageTitle = "Placeholder InfoSubPage Title"
@@ -211,7 +218,7 @@ namespace Infolariet.Infrastructure.Migrations
                     b.HasData(
                         new
                         {
-                            ID = new Guid("6e066270-d101-4c86-b3ba-72575b62a0c1"),
+                            ID = new Guid("6137db8f-8637-4571-963f-3413d1fae26f"),
                             MainPageColor = "forestgreen",
                             MainPageFilePath = "images/jotchua.jpg",
                             MainPageText = "Placeholder MainPage Text",
@@ -254,13 +261,23 @@ namespace Infolariet.Infrastructure.Migrations
                     b.HasData(
                         new
                         {
-                            ID = new Guid("eea265c5-8aea-4a7a-91a3-f03eb977d4df"),
+                            ID = new Guid("b169dfe0-eb09-4770-8108-b647e0551fc9"),
                             QuestionFilePath = "images/jotchua.jpg",
-                            QuestionOrder = 0,
+                            QuestionOrder = 1,
                             QuestionPointValue = 10,
                             QuestionText = "Placeholder Question",
                             QuestionTimeSeconds = 30,
-                            QuizID = new Guid("915dad56-ad8d-45a7-949d-3b323b93b5ba")
+                            QuizID = new Guid("a96a44ef-6c1d-41b8-9131-00c621c6e04e")
+                        },
+                        new
+                        {
+                            ID = new Guid("32df3779-cb61-4bf0-86b8-3ccef1749f4b"),
+                            QuestionFilePath = "images/jotchua.jpg",
+                            QuestionOrder = 2,
+                            QuestionPointValue = 10,
+                            QuestionText = "Placeholder Question",
+                            QuestionTimeSeconds = 30,
+                            QuizID = new Guid("a96a44ef-6c1d-41b8-9131-00c621c6e04e")
                         });
                 });
 
@@ -294,8 +311,8 @@ namespace Infolariet.Infrastructure.Migrations
                     b.HasData(
                         new
                         {
-                            ID = new Guid("915dad56-ad8d-45a7-949d-3b323b93b5ba"),
-                            MainPageID = new Guid("6e066270-d101-4c86-b3ba-72575b62a0c1"),
+                            ID = new Guid("a96a44ef-6c1d-41b8-9131-00c621c6e04e"),
+                            MainPageID = new Guid("6137db8f-8637-4571-963f-3413d1fae26f"),
                             QuizFilePath = "images/jotchua.jpg",
                             QuizText = "Placeholder Quiz Text",
                             QuizTitle = "Placeholder Quiz Title"

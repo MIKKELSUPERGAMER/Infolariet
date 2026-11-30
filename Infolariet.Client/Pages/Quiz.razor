@@ -23,7 +23,14 @@ else
     <p> Loading...</p>
 }
 
-<button class="btn btn-primary" @onclick="() => NavigateToQuestion(question.ID)">Start Quiz!</button>
+@if (question != null)
+{
+    <button class="btn btn-primary" @onclick="() => NavigateToQuestion(question.ID)">Start Quiz!</button>
+}
+else
+{
+    <p> Loading...</p>
+}
 
 @code {
     [Inject]
@@ -69,7 +76,8 @@ else
     async Task GetQuestionsHandler()
     {
         questions = await questionService.GetQuestionsByQuizID(Guid.Parse(QuizID));
-        question = questions.First();
+        List<QuestionDTO> questionsInOrder = questions.OrderBy(q => q.QuestionOrder).ToList();
+        question = questionsInOrder.FirstOrDefault();
     }
 
     async Task GetMainPageHandler()
