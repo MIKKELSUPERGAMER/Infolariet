@@ -5,9 +5,10 @@ services:
     build:
       context: .
       dockerfile: Infolariet.API/Dockerfile
-    networks:
-      - backend
-      - frontend #backend til at connecte til databasen, frontend er så man kan tilgå uden fra compose netværket
+    networks: #backend til at connecte til databasen, frontend er så man kan tilgå uden fra compose netværket
+      frontend:
+        gw_priority: 1 #frontend skal være hovednetværket, ellers vælger docker "backend" (internal) og så virker port 9900/9901 ikke udefra
+      backend: {}
     ports:
       - 9900:8080
       - 9901:8081
