@@ -12,7 +12,7 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace Infolariet.Infrastructure.Migrations
 {
     [DbContext(typeof(InfolarietDbContext))]
-    [Migration("20261130101039_InitialCreate")]
+    [Migration("20261201085820_InitialCreate")]
     partial class InitialCreate
     {
         /// <inheritdoc />
@@ -61,22 +61,6 @@ namespace Infolariet.Infrastructure.Migrations
                     b.HasIndex("QuestionID");
 
                     b.ToTable("AnswerOptions");
-
-                    b.HasData(
-                        new
-                        {
-                            ID = new Guid("52519c99-68b2-4261-90a2-85f9077e09c7"),
-                            AnswerOptionText = "Placeholder Answer Option",
-                            Correct = false,
-                            QuestionID = new Guid("951fdd74-cf27-4e3a-afe5-8de2905b6ed8")
-                        },
-                        new
-                        {
-                            ID = new Guid("9e19d37d-8de6-4141-af43-c73b03ecb7fd"),
-                            AnswerOptionText = "Placeholder Answer Option",
-                            Correct = false,
-                            QuestionID = new Guid("d2ee12b1-589f-49cc-b678-b05a4f5e4ea9")
-                        });
                 });
 
             modelBuilder.Entity("Infolariet.Domain.Entity.HiScoreEntry", b =>
@@ -104,16 +88,6 @@ namespace Infolariet.Infrastructure.Migrations
                     b.HasIndex("QuizID");
 
                     b.ToTable("HiScoreEntries");
-
-                    b.HasData(
-                        new
-                        {
-                            ID = new Guid("f1ea57e8-e660-462d-8294-eeb2011e14f0"),
-                            AvatarFilePath = "images/jotchua.jpg",
-                            Name = "Placeholder Name",
-                            QuizID = new Guid("35ac8688-f86f-49a3-835b-2753f230a049"),
-                            Score = 0
-                        });
                 });
 
             modelBuilder.Entity("Infolariet.Domain.Entity.InfoPage", b =>
@@ -142,16 +116,6 @@ namespace Infolariet.Infrastructure.Migrations
                     b.HasIndex("MainPageID");
 
                     b.ToTable("InfoPages");
-
-                    b.HasData(
-                        new
-                        {
-                            ID = new Guid("aa9517b9-df0d-43d7-b9bc-494bdc1c29a3"),
-                            InfoPageFilePath = "images/jotchua.jpg",
-                            InfoPageText = "Placeholder InfoPage Text",
-                            InfoPageTitle = "Placeholder InfoPage Title",
-                            MainPageID = new Guid("89ebd070-e54b-416d-8705-a49251b19a94")
-                        });
                 });
 
             modelBuilder.Entity("Infolariet.Domain.Entity.InfoSubPage", b =>
@@ -180,16 +144,6 @@ namespace Infolariet.Infrastructure.Migrations
                     b.HasIndex("InfoPageID");
 
                     b.ToTable("InfoSubPages");
-
-                    b.HasData(
-                        new
-                        {
-                            ID = new Guid("e32c95be-3996-443e-b5ba-f3f91e92a515"),
-                            InfoPageID = new Guid("aa9517b9-df0d-43d7-b9bc-494bdc1c29a3"),
-                            InfoSubPageFilePath = "images/jotchua.jpg",
-                            InfoSubPageText = "Placeholder InfoSubPage Text",
-                            InfoSubPageTitle = "Placeholder InfoSubPage Title"
-                        });
                 });
 
             modelBuilder.Entity("Infolariet.Domain.Entity.MainPage", b =>
@@ -217,16 +171,6 @@ namespace Infolariet.Infrastructure.Migrations
                     b.HasKey("ID");
 
                     b.ToTable("MainPages");
-
-                    b.HasData(
-                        new
-                        {
-                            ID = new Guid("89ebd070-e54b-416d-8705-a49251b19a94"),
-                            MainPageColor = "forestgreen",
-                            MainPageFilePath = "images/jotchua.jpg",
-                            MainPageText = "Placeholder MainPage Text",
-                            MainPageTitle = "Placeholder MainPage Title"
-                        });
                 });
 
             modelBuilder.Entity("Infolariet.Domain.Entity.Question", b =>
@@ -260,28 +204,6 @@ namespace Infolariet.Infrastructure.Migrations
                     b.HasIndex("QuizID");
 
                     b.ToTable("Questions");
-
-                    b.HasData(
-                        new
-                        {
-                            ID = new Guid("951fdd74-cf27-4e3a-afe5-8de2905b6ed8"),
-                            QuestionFilePath = "images/jotchua.jpg",
-                            QuestionOrder = 1,
-                            QuestionPointValue = 10,
-                            QuestionText = "Placeholder Question",
-                            QuestionTimeSeconds = 30,
-                            QuizID = new Guid("35ac8688-f86f-49a3-835b-2753f230a049")
-                        },
-                        new
-                        {
-                            ID = new Guid("d2ee12b1-589f-49cc-b678-b05a4f5e4ea9"),
-                            QuestionFilePath = "images/jotchua.jpg",
-                            QuestionOrder = 2,
-                            QuestionPointValue = 10,
-                            QuestionText = "Placeholder Question",
-                            QuestionTimeSeconds = 30,
-                            QuizID = new Guid("35ac8688-f86f-49a3-835b-2753f230a049")
-                        });
                 });
 
             modelBuilder.Entity("Infolariet.Domain.Entity.Quiz", b =>
@@ -310,16 +232,6 @@ namespace Infolariet.Infrastructure.Migrations
                     b.HasIndex("MainPageID");
 
                     b.ToTable("Quizzes");
-
-                    b.HasData(
-                        new
-                        {
-                            ID = new Guid("35ac8688-f86f-49a3-835b-2753f230a049"),
-                            MainPageID = new Guid("89ebd070-e54b-416d-8705-a49251b19a94"),
-                            QuizFilePath = "images/jotchua.jpg",
-                            QuizText = "Placeholder Quiz Text",
-                            QuizTitle = "Placeholder Quiz Title"
-                        });
                 });
 
             modelBuilder.Entity("Infolariet.Domain.Entity.AnswerOption", b =>
