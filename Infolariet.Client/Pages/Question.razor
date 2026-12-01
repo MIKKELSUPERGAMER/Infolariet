@@ -65,8 +65,8 @@ else
     [Parameter]
     public string QuestionID { get; set; }
 
-    [CascadingParameter]
-    public int Score { get; set; }
+    [SupplyParameterFromQuery]
+    public int Score { get; set; } //scoren sendes videre i URL'en (?score=), da siden genindlæses (forceLoad) mellem spørgsmålene
 
     public string ColorTheme = "blue";
 
@@ -97,11 +97,11 @@ else
     {
         if (nextQuestion != null)
         { //måske ikke den bedste løsning!!
-            Navigation.NavigateTo("/question/" + nextQuestion.ID.ToString(), forceLoad: true); //forceload, ellers så opdaterer den ikke siden da den navigater til "samme" side, men med en ny parameter
+            Navigation.NavigateTo("/question/" + nextQuestion.ID.ToString() + "?score=" + Score, forceLoad: true); //forceload, ellers så opdaterer den ikke siden da den navigater til "samme" side, men med en ny parameter
         }
         else
         {
-            Navigation.NavigateTo("/hiscoreentryform/");
+            Navigation.NavigateTo("/hiscoreentryform/" + quiz.ID.ToString() + "?score=" + Score);
         }
     }
 

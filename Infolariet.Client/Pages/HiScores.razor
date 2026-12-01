@@ -1,4 +1,4 @@
-﻿@page "/hiscores"
+﻿@page "/hiscores/{QuizID}"
 @using Client.IServices
 @inject NavigationManager Navigation
 
@@ -22,8 +22,8 @@ else
     [Inject]
     public IHiScoreEntryService hiScoreEntryService { get; set; }
 
-    [CascadingParameter]
-    public string QuizID { get; set; }
+    [Parameter]
+    public string QuizID { get; set; } = string.Empty; //kommer fra URL'en: /hiscores/{QuizID}
 
     List<HiScoreEntryDTO> hiScoreEntries = new List<HiScoreEntryDTO>();
 

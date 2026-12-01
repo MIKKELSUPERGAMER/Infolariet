@@ -1,36 +1,33 @@
-﻿@page "/hiscoreentryform"
+﻿@page "/hiscoreentryform/{QuizID}"
 @using Client.IServices
 @inject NavigationManager Navigation
 
 <h3>Din Score: @Score</h3>
 <InputTextArea @bind-Value="Name"></InputTextArea>
 
-<button class="btn btn-primary" @onclick="() => NavigateToHiScores()">Submit din score!</button>
+<button class="btn btn-primary" @onclick="() => SubmitHiScore()">Submit din score!</button>
 
 @code {
     [Inject]
     public IHiScoreEntryService hiScoreEntryService { get; set; } = default!;
 
-    [CascadingParameter]
-    public int Score { get; set; }
-    [CascadingParameter]
-    public string QuizID { get; set; }
+    [Parameter]
+    public string QuizID { get; set; } = string.Empty; //kommer fra URL'en: /hiscoreentryform/{QuizID}
+    [SupplyParameterFromQuery]
+    public int Score { get; set; } //kommer fra URL'en: ?score=
 
-    public string Name { get; set; }
+    public string Name { get; set; } = string.Empty;
     public string AvatarFilePath { get; set; } = "images/jotchua.jpg";
 
-    protected override async Task OnInitializedAsync()
+    private async Task SubmitHiScore()
     {
+        await AddHiScoreEntryHandler(Name, AvatarFilePath, Score);
+        Navigation.NavigateTo("/hiscores/" + QuizID);
     }
 
-    private void NavigateToHiScores()
+    async Task<int> AddHiScoreEntryHandler(string name, string avatarFilePath, int score)
     {
-        Navigation.NavigateTo("/hiscores/");
-    }
-
-    async Task<int> AddHiScoreEntryHandler(string name, string avatarFilePath, int Score)
-    {
-        HiScoreEntryDTO hiScoreEntry = new HiScoreEntryDTO(Guid.NewGuid(), Name, AvatarFilePath, Score, Guid.Parse(QuizID));
+        HiScoreEntryDTO hiScoreEntry = new HiScoreEntryDTO(Guid.NewGuid(), name, avatarFilePath, score, Guid.Parse(QuizID));
         return await hiScoreEntryService.AddHiScoreEntry(hiScoreEntry);
     }
 }
