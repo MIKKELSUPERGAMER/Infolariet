@@ -1,6 +1,5 @@
 ﻿using Infolariet.Domain.Entity;
 using Microsoft.EntityFrameworkCore;
-using Microsoft.EntityFrameworkCore.Diagnostics;
 using System;
 using System.Collections.Generic;
 using System.Text;
@@ -50,14 +49,6 @@ namespace Infolariet.Infrastructure.Data
             modelBuilder.Entity<Quiz>()
                 .HasMany(qz => qz.Questions)
                 .WithOne(q => q.Quiz);
-        }
-
-        protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
-        {
-            optionsBuilder //denne blok er så den lader os oprette seed data, normalt lader den kun en oprette seed data som er fast, men da vi opretter random Guid for hver entity så giver den en warning, denne blok ignorer den warning (warnings i EF er basically en error, stopper oprettelse af databasen)
-                .UseSqlServer("Server=infolariet-db,1433;Database=InfolarietDB;User ID=sa;Password=YourStrong!Passw0rd;TrustServerCertificate=True;") //der skal ikke stå connectionstring 3 steder...
-                .ConfigureWarnings(w =>
-                    w.Ignore(RelationalEventId.PendingModelChangesWarning));
         }
     }
 }

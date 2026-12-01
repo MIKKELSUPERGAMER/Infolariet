@@ -12,8 +12,6 @@ namespace Infolariet.Infrastructure.EntityConfiguration
         public void Configure(EntityTypeBuilder<AnswerOption> builder)
         {
             builder.HasKey(ao => ao.ID); //alle entities bortset aggregateroots burde slettes sammen med mainpage!!!, de skal ikke have egen livscyklus!!!!!!!!! løst.... det gør EF for os!
-
-            builder.HasData(SeedData.answerOption1, SeedData.answerOption2);
         }
     }
 }

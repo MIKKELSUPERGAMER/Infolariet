@@ -14,7 +14,6 @@ namespace Infolariet.Infrastructure.EntityConfiguration
         {
             builder.HasKey(mp => mp.ID);
 
-            builder.HasData(SeedData.mainPage);
         }
     }
 }
