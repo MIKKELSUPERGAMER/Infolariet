@@ -42,7 +42,10 @@ else
 
     [Parameter]
     public string QuizID { get; set; }
-    
+
+    [CascadingParameter]
+    public Client.Services.ScoreService ScoreService { get; set; }
+
     public string ColorTheme { get; set; } = "cyan";
 
     QuizDTO quiz { get; set; }
@@ -52,6 +55,7 @@ else
 
     protected override async Task OnInitializedAsync()
     {
+        ScoreService.Score = 0; //resetter scoren når man loader quiz
         await GetQuizHandler();
         await GetQuestionsHandler();
         await GetMainPageHandler();
