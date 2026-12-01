@@ -1,4 +1,4 @@
-﻿@page "/hiscores"
+﻿@page "/hiscores/{QuizID}"
 @using Client.IServices
 @inject NavigationManager Navigation
 
@@ -16,29 +16,29 @@ else
     <p>Loading...</p>
 }
 
-<button class="btn btn-primary" @onclick="() => NavigateToQuiz(Guid.Parse(QuizID))">Tilbage til Quiz.</button>
+<button class="btn btn-primary" @onclick="() => NavigateToQuiz()">Tilbage til Quiz</button>
 
 @code {
     [Inject]
     public IHiScoreEntryService hiScoreEntryService { get; set; }
 
-    [CascadingParameter]
+    [Parameter]
     public string QuizID { get; set; }
 
     List<HiScoreEntryDTO> hiScoreEntries = new List<HiScoreEntryDTO>();
 
     protected override async Task OnInitializedAsync()
     {
-        await GetHiScoreEntriesHandler(Guid.Parse(QuizID));
+        await GetHiScoreEntriesHandler();
     }
 
-    private void NavigateToQuiz(Guid quizID)
+    private void NavigateToQuiz()
     {
         Navigation.NavigateTo("/quiz/" + QuizID);
     }
 
-    async Task GetHiScoreEntriesHandler(Guid quizID)
+    async Task GetHiScoreEntriesHandler()
     {
-        hiScoreEntries = await hiScoreEntryService.GetHiScoreEntriesByQuizID(quizID);
+        hiScoreEntries = await hiScoreEntryService.GetHiScoreEntriesByQuizID(Guid.Parse(QuizID));
     }
 }

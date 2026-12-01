@@ -2,7 +2,7 @@
 @using Client.IServices
 @inject NavigationManager Navigation
 
-<p>Score: @Score</p>
+<p>Score: @ScoreService.Score</p>
 
 @if (quiz != null)
 {
@@ -66,7 +66,7 @@ else
     public string QuestionID { get; set; }
 
     [CascadingParameter]
-    public int Score { get; set; }
+    public Client.Services.ScoreService ScoreService { get; set; }
 
     public string ColorTheme = "blue";
 
@@ -88,6 +88,12 @@ else
         await GetNextQuestionHandler();
     }
 
+    protected override async Task OnParametersSetAsync()
+    {
+        await OnInitializedAsync();
+        IsAnswerSelected = false;
+    }
+
     private void NavigateToQuiz(Guid quizID)
     {
         Navigation.NavigateTo("/quiz/" + quizID.ToString());
@@ -96,12 +102,12 @@ else
     private void NavigateToNextQuestion()
     {
         if (nextQuestion != null)
-        { //måske ikke den bedste løsning!!
-            Navigation.NavigateTo("/question/" + nextQuestion.ID.ToString(), forceLoad: true); //forceload, ellers så opdaterer den ikke siden da den navigater til "samme" side, men med en ny parameter
+        {
+            Navigation.NavigateTo("/question/" + nextQuestion.ID.ToString());
         }
         else
         {
-            Navigation.NavigateTo("/hiscoreentryform/");
+            Navigation.NavigateTo("/hiscoreentryform/" + quiz.ID);
         }
     }
 
@@ -111,12 +117,11 @@ else
         if (answerOption.Correct == true)
         {
             Result = "Du har svaret korrekt!";
-            Score++;
+            ScoreService.Score = ScoreService.Score + question.QuestionPointValue;
         }
         else
         {
             Result = "Du har svaret forkert!";
-            Score = Score;
         }
     }
 

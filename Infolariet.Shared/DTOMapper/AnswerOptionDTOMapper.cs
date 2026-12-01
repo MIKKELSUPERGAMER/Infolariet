@@ -21,6 +21,8 @@ namespace Infolariet.Shared.DTOMapper
         public static AnswerOption DTOToAnswerOption(AnswerOptionDTO answerOptionDTO)
         {
             return AnswerOption.Create(
+                answerOptionDTO.AnswerOptionText,
+                answerOptionDTO.Correct,
                 answerOptionDTO.QuestionID
                 );
         }

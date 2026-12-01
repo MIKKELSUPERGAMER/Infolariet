@@ -15,7 +15,7 @@ namespace Infolariet.API.Controllers
         {
             _hiScoreEntryRepository = hiScoreEntryRepository;
         }
-
+        
         //CREATE
         [HttpPost]
         [EndpointSummary("Summary: Adds a new HiScoreEntry.")]

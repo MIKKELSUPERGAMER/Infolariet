@@ -13,17 +13,17 @@ namespace Infolariet.Domain.Entity
         public virtual Question Question { get; private set; }
         public Guid QuestionID { get; private set; }
 
-        private AnswerOption(Guid questionID)
+        private AnswerOption(string answerOptionText, bool correct, Guid questionID)
         {
-            AnswerOptionText = "Placeholder Answer Option";
-            Correct = false;
+            AnswerOptionText = answerOptionText;
+            Correct = correct;
 
             QuestionID = questionID;
         }
 
-        public static AnswerOption Create(Guid questionID)
+        public static AnswerOption Create(string answerOptionText, bool correct, Guid questionID)
         {
-            return new AnswerOption(questionID);
+            return new AnswerOption(answerOptionText, correct, questionID);
         }
     }
 }

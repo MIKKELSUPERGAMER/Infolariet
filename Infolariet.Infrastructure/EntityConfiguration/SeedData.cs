@@ -13,8 +13,10 @@ namespace Infolariet.Infrastructure.EntityConfiguration
         public static Quiz quiz = Quiz.Create(mainPage.ID);
         public static Question question1 = Question.Create(1, quiz.ID);
         public static Question question2 = Question.Create(2, quiz.ID);
-        public static HiScoreEntry hiScoreEntry = HiScoreEntry.Create("Placeholder Name", "images/jotchua.jpg", 0, quiz.ID);
-        public static AnswerOption answerOption1 = AnswerOption.Create(question1.ID);
-        public static AnswerOption answerOption2 = AnswerOption.Create(question2.ID);
+        public static HiScoreEntry hiScoreEntry = HiScoreEntry.Create("Placeholder Name", "images/jotchua.jpg", 100, quiz.ID);
+        public static AnswerOption answerOption1 = AnswerOption.Create("Rigtigt svar", true, question1.ID);
+        public static AnswerOption answerOption2 = AnswerOption.Create("Forkert svar", false, question1.ID);
+        public static AnswerOption answerOption3 = AnswerOption.Create("Rigtigt svar", true, question2.ID);
+        public static AnswerOption answerOption4 = AnswerOption.Create("Forkert svar", false, question2.ID);
     }
 }

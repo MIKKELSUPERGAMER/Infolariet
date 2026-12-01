@@ -2,9 +2,6 @@
 @using Client.IServices
 @inject NavigationManager Navigation
 
-<CascadingValue Value="@Score"></CascadingValue>
-<CascadingValue Value="@QuizID"></CascadingValue>
-
 @if (mainPage != null)
 {
     <button class="btn btn-primary" @onclick="() => NavigateToMainPage(mainPage.ID)">Tilbage</button>
@@ -45,8 +42,6 @@ else
 
     [Parameter]
     public string QuizID { get; set; }
-
-    private int Score { get; set; } = 0;
     
     public string ColorTheme { get; set; } = "cyan";
 
