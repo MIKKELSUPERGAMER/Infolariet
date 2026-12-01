@@ -13,7 +13,7 @@ namespace Infolariet.Infrastructure.EntityConfiguration
         {
             builder.HasKey(q => q.ID);
 
-            builder.HasData(SeedData.question);
+            builder.HasData(SeedData.question1, SeedData.question2);
         }
     }
 }

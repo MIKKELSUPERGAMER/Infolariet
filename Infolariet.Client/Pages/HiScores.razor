@@ -1,5 +1,44 @@
-﻿<h3>HiScores</h3>
+﻿@page "/hiscores"
+@using Client.IServices
+@inject NavigationManager Navigation
+
+<h3>HiScores</h3>
+
+@if (hiScoreEntries != null)
+{
+    @foreach (HiScoreEntryDTO hiScoreEntry in hiScoreEntries)
+    {
+        <h3>@hiScoreEntry.Name @hiScoreEntry.Score</h3>
+    }
+}
+else
+{
+    <p>Loading...</p>
+}
+
+<button class="btn btn-primary" @onclick="() => NavigateToQuiz(Guid.Parse(QuizID))">Tilbage til Quiz.</button>
 
 @code {
+    [Inject]
+    public IHiScoreEntryService hiScoreEntryService { get; set; }
 
+    [CascadingParameter]
+    public string QuizID { get; set; }
+
+    List<HiScoreEntryDTO> hiScoreEntries = new List<HiScoreEntryDTO>();
+
+    protected override async Task OnInitializedAsync()
+    {
+        await GetHiScoreEntriesHandler(Guid.Parse(QuizID));
+    }
+
+    private void NavigateToQuiz(Guid quizID)
+    {
+        Navigation.NavigateTo("/quiz/" + QuizID);
+    }
+
+    async Task GetHiScoreEntriesHandler(Guid quizID)
+    {
+        hiScoreEntries = await hiScoreEntryService.GetHiScoreEntriesByQuizID(quizID);
+    }
 }

@@ -2,6 +2,8 @@
 @using Client.IServices
 @inject NavigationManager Navigation
 
+<p>Score: @Score</p>
+
 @if (quiz != null)
 {
     <button class="btn btn-primary" @onclick="() => NavigateToQuiz(quiz.ID)">Tilbage</button>
@@ -14,6 +16,7 @@ else
 @if (question != null)
 {
     <div style="@($"background-color: {ColorTheme}")">
+        <p>Spørgsmål @question.QuestionOrder ud af @questions.Count</p>
         <h3>@question.QuestionText</h3>
         <img src="@question.QuestionFilePath" />
     </div>
@@ -22,9 +25,31 @@ else
 {
     <p> Loading...</p>
 }
+
+<p>@Result</p>
+
 @foreach (AnswerOptionDTO answerOption in answerOptions)
 {
-    <button class="btn btn-primary" @onclick="() => NavigateToNextQuestion()">@answerOption.AnswerOptionText</button>
+    if (IsAnswerSelected == false)
+    {
+        <button class="btn btn-primary" @onclick="() => SelectAnswerOption(answerOption)">@answerOption.AnswerOptionText</button>
+    }
+    else
+    {
+        <button class="btn btn-primary" disabled>@answerOption.AnswerOptionText</button>
+    }
+}
+
+@if (IsAnswerSelected == true)
+{
+    @if (nextQuestion != null)
+    {
+        <button class="btn btn-primary" @onclick="() => NavigateToNextQuestion()">Næste spørgsmål</button>
+    }
+    else
+    {
+        <button class="btn btn-primary" @onclick="() => NavigateToNextQuestion()">Færdiggør Quiz</button>
+    }
 }
 
 @code {
@@ -40,9 +65,17 @@ else
     [Parameter]
     public string QuestionID { get; set; }
 
+    [CascadingParameter]
+    public int Score { get; set; }
+
     public string ColorTheme = "blue";
 
+    public bool IsAnswerSelected { get; set; } = false;
+    public string Result { get; set; } = "Du har ikke svaret endnu";
+
     QuestionDTO question { get; set; }
+    QuestionDTO nextQuestion { get; set; }
+    List<QuestionDTO> questions = new List<QuestionDTO>();
     List<AnswerOptionDTO> answerOptions = new List<AnswerOptionDTO>();
     QuizDTO quiz { get; set; }
 
@@ -52,6 +85,7 @@ else
         await GetAnswerOptionsHandler();
         await GetQuizHandler();
         await GetColorThemeHandler();
+        await GetNextQuestionHandler();
     }
 
     private void NavigateToQuiz(Guid quizID)
@@ -61,8 +95,29 @@ else
 
     private void NavigateToNextQuestion()
     {
-        //mangler implementation! vi har questionorder variabel
-        return;
+        if (nextQuestion != null)
+        { //måske ikke den bedste løsning!!
+            Navigation.NavigateTo("/question/" + nextQuestion.ID.ToString(), forceLoad: true); //forceload, ellers så opdaterer den ikke siden da den navigater til "samme" side, men med en ny parameter
+        }
+        else
+        {
+            Navigation.NavigateTo("/hiscoreentryform/");
+        }
+    }
+
+    async Task SelectAnswerOption(AnswerOptionDTO answerOption)
+    {
+        IsAnswerSelected = true;
+        if (answerOption.Correct == true)
+        {
+            Result = "Du har svaret korrekt!";
+            Score++;
+        }
+        else
+        {
+            Result = "Du har svaret forkert!";
+            Score = Score;
+        }
     }
 
     async Task GetQuestionHandler()
@@ -70,11 +125,25 @@ else
         question = await questionService.GetQuestionByID(Guid.Parse(QuestionID));
     }
 
+    async Task GetNextQuestionHandler()
+    {
+        questions = await questionService.GetQuestionsByQuizID(quiz.ID);
+        int currentQuestionOrder = question.QuestionOrder;
+        int questionsCount = questions.Count;
+        if (questions.Count == currentQuestionOrder)
+        {
+            nextQuestion = null;
+        }
+        else
+        {
+            nextQuestion = questions.FirstOrDefault(q => q.QuestionOrder > currentQuestionOrder);
+        }
+    }
+
     async Task GetAnswerOptionsHandler()
     {
         answerOptions = await answerOptionService.GetAnswerOptionsByQuestionID(Guid.Parse(QuestionID));
     }
-
 
     async Task GetQuizHandler()
     {

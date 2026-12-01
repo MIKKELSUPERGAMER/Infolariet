@@ -12,7 +12,7 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace Infolariet.Infrastructure.Migrations
 {
     [DbContext(typeof(InfolarietDbContext))]
-    [Migration("20261127075751_InitialCreate")]
+    [Migration("20261130101039_InitialCreate")]
     partial class InitialCreate
     {
         /// <inheritdoc />
@@ -65,10 +65,17 @@ namespace Infolariet.Infrastructure.Migrations
                     b.HasData(
                         new
                         {
-                            ID = new Guid("d716aadc-75a6-4c8c-a292-19734dc09311"),
+                            ID = new Guid("52519c99-68b2-4261-90a2-85f9077e09c7"),
                             AnswerOptionText = "Placeholder Answer Option",
                             Correct = false,
-                            QuestionID = new Guid("eea265c5-8aea-4a7a-91a3-f03eb977d4df")
+                            QuestionID = new Guid("951fdd74-cf27-4e3a-afe5-8de2905b6ed8")
+                        },
+                        new
+                        {
+                            ID = new Guid("9e19d37d-8de6-4141-af43-c73b03ecb7fd"),
+                            AnswerOptionText = "Placeholder Answer Option",
+                            Correct = false,
+                            QuestionID = new Guid("d2ee12b1-589f-49cc-b678-b05a4f5e4ea9")
                         });
                 });
 
@@ -101,10 +108,10 @@ namespace Infolariet.Infrastructure.Migrations
                     b.HasData(
                         new
                         {
-                            ID = new Guid("cd7d4d8c-6401-4a48-9b87-b5dc1d18e66d"),
+                            ID = new Guid("f1ea57e8-e660-462d-8294-eeb2011e14f0"),
                             AvatarFilePath = "images/jotchua.jpg",
                             Name = "Placeholder Name",
-                            QuizID = new Guid("915dad56-ad8d-45a7-949d-3b323b93b5ba"),
+                            QuizID = new Guid("35ac8688-f86f-49a3-835b-2753f230a049"),
                             Score = 0
                         });
                 });
@@ -139,11 +146,11 @@ namespace Infolariet.Infrastructure.Migrations
                     b.HasData(
                         new
                         {
-                            ID = new Guid("4d36f76d-7dbe-4898-b875-a7525b652f5d"),
+                            ID = new Guid("aa9517b9-df0d-43d7-b9bc-494bdc1c29a3"),
                             InfoPageFilePath = "images/jotchua.jpg",
                             InfoPageText = "Placeholder InfoPage Text",
                             InfoPageTitle = "Placeholder InfoPage Title",
-                            MainPageID = new Guid("6e066270-d101-4c86-b3ba-72575b62a0c1")
+                            MainPageID = new Guid("89ebd070-e54b-416d-8705-a49251b19a94")
                         });
                 });
 
@@ -177,8 +184,8 @@ namespace Infolariet.Infrastructure.Migrations
                     b.HasData(
                         new
                         {
-                            ID = new Guid("7c68e76c-800e-4410-9500-581b8998cdeb"),
-                            InfoPageID = new Guid("4d36f76d-7dbe-4898-b875-a7525b652f5d"),
+                            ID = new Guid("e32c95be-3996-443e-b5ba-f3f91e92a515"),
+                            InfoPageID = new Guid("aa9517b9-df0d-43d7-b9bc-494bdc1c29a3"),
                             InfoSubPageFilePath = "images/jotchua.jpg",
                             InfoSubPageText = "Placeholder InfoSubPage Text",
                             InfoSubPageTitle = "Placeholder InfoSubPage Title"
@@ -214,7 +221,7 @@ namespace Infolariet.Infrastructure.Migrations
                     b.HasData(
                         new
                         {
-                            ID = new Guid("6e066270-d101-4c86-b3ba-72575b62a0c1"),
+                            ID = new Guid("89ebd070-e54b-416d-8705-a49251b19a94"),
                             MainPageColor = "forestgreen",
                             MainPageFilePath = "images/jotchua.jpg",
                             MainPageText = "Placeholder MainPage Text",
@@ -257,13 +264,23 @@ namespace Infolariet.Infrastructure.Migrations
                     b.HasData(
                         new
                         {
-                            ID = new Guid("eea265c5-8aea-4a7a-91a3-f03eb977d4df"),
+                            ID = new Guid("951fdd74-cf27-4e3a-afe5-8de2905b6ed8"),
                             QuestionFilePath = "images/jotchua.jpg",
-                            QuestionOrder = 0,
+                            QuestionOrder = 1,
                             QuestionPointValue = 10,
                             QuestionText = "Placeholder Question",
                             QuestionTimeSeconds = 30,
-                            QuizID = new Guid("915dad56-ad8d-45a7-949d-3b323b93b5ba")
+                            QuizID = new Guid("35ac8688-f86f-49a3-835b-2753f230a049")
+                        },
+                        new
+                        {
+                            ID = new Guid("d2ee12b1-589f-49cc-b678-b05a4f5e4ea9"),
+                            QuestionFilePath = "images/jotchua.jpg",
+                            QuestionOrder = 2,
+                            QuestionPointValue = 10,
+                            QuestionText = "Placeholder Question",
+                            QuestionTimeSeconds = 30,
+                            QuizID = new Guid("35ac8688-f86f-49a3-835b-2753f230a049")
                         });
                 });
 
@@ -297,8 +314,8 @@ namespace Infolariet.Infrastructure.Migrations
                     b.HasData(
                         new
                         {
-                            ID = new Guid("915dad56-ad8d-45a7-949d-3b323b93b5ba"),
-                            MainPageID = new Guid("6e066270-d101-4c86-b3ba-72575b62a0c1"),
+                            ID = new Guid("35ac8688-f86f-49a3-835b-2753f230a049"),
+                            MainPageID = new Guid("89ebd070-e54b-416d-8705-a49251b19a94"),
                             QuizFilePath = "images/jotchua.jpg",
                             QuizText = "Placeholder Quiz Text",
                             QuizTitle = "Placeholder Quiz Title"

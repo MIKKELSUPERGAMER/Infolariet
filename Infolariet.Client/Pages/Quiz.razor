@@ -2,6 +2,9 @@
 @using Client.IServices
 @inject NavigationManager Navigation
 
+<CascadingValue Value="@Score"></CascadingValue>
+<CascadingValue Value="@QuizID"></CascadingValue>
+
 @if (mainPage != null)
 {
     <button class="btn btn-primary" @onclick="() => NavigateToMainPage(mainPage.ID)">Tilbage</button>
@@ -23,7 +26,14 @@ else
     <p> Loading...</p>
 }
 
-<button class="btn btn-primary" @onclick="() => NavigateToQuestion(question.ID)">Start Quiz!</button>
+@if (question != null)
+{
+    <button class="btn btn-primary" @onclick="() => NavigateToQuestion(question.ID)">Start Quiz!</button>
+}
+else
+{
+    <p> Loading...</p>
+}
 
 @code {
     [Inject]
@@ -36,6 +46,8 @@ else
     [Parameter]
     public string QuizID { get; set; }
 
+    private int Score { get; set; } = 0;
+    
     public string ColorTheme { get; set; } = "cyan";
 
     QuizDTO quiz { get; set; }
@@ -69,7 +81,8 @@ else
     async Task GetQuestionsHandler()
     {
         questions = await questionService.GetQuestionsByQuizID(Guid.Parse(QuizID));
-        question = questions.First();
+        List<QuestionDTO> questionsInOrder = questions.OrderBy(q => q.QuestionOrder).ToList();
+        question = questionsInOrder.FirstOrDefault();
     }
 
     async Task GetMainPageHandler()
