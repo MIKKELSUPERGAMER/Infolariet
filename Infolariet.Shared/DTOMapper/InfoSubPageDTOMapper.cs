@@ -22,6 +22,8 @@ namespace Infolariet.Shared.DTOMapper
         public static InfoSubPage DTOToInfoSubPage(InfoSubPageDTO infoSubPageDTO)
         {
             return InfoSubPage.Create(
+                infoSubPageDTO.InfoSubPageTitle,
+                infoSubPageDTO.InfoSubPageText,
                 infoSubPageDTO.InfoPageID
                 );
         }

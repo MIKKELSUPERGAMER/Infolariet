@@ -23,7 +23,10 @@ namespace Infolariet.Shared.DTOMapper
 
         public static MainPage DTOToMainPage(MainPageDTO mainPageDTO)
         {
-            return MainPage.Create();
+            return MainPage.Create(
+                mainPageDTO.MainPageTitle,
+                mainPageDTO.MainPageText
+                );
         }
     }
 }

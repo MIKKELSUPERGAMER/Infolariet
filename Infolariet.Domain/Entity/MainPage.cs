@@ -16,17 +16,17 @@ namespace Infolariet.Domain.Entity
         public virtual List<InfoPage> InfoPages { get; private set; } = new List<InfoPage>();
         public virtual List<Quiz> Quizzes { get; private set; } = new List<Quiz>();
 
-        private MainPage()
+        private MainPage(string mainPageTitle, string mainPageText)
         {
-            MainPageTitle = "Placeholder MainPage Title";
-            MainPageText = "Placeholder MainPage Text";
+            MainPageTitle = mainPageTitle;
+            MainPageText = mainPageText;
             MainPageFilePath = "images/jotchua.jpg";
             MainPageColor = "forestgreen"; //default værdi er grøn!
         }
 
-        public static MainPage Create()
+        public static MainPage Create(string mainPageTitle, string mainPageText)
         {
-            return new MainPage();
+            return new MainPage(mainPageTitle, mainPageText);
         }
     }
 }

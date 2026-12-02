@@ -12,7 +12,7 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace Infolariet.Infrastructure.Migrations
 {
     [DbContext(typeof(InfolarietDbContext))]
-    [Migration("20261201103701_InitialCreate")]
+    [Migration("20261202081229_InitialCreate")]
     partial class InitialCreate
     {
         /// <inheritdoc />
@@ -65,31 +65,45 @@ namespace Infolariet.Infrastructure.Migrations
                     b.HasData(
                         new
                         {
-                            ID = new Guid("5349474f-9938-4839-92e9-b8986c0ce005"),
-                            AnswerOptionText = "Rigtigt svar",
-                            Correct = true,
-                            QuestionID = new Guid("49aed1e7-55ea-43f5-b550-a2f0c63f080c")
-                        },
-                        new
-                        {
-                            ID = new Guid("f95486d6-737f-4389-9d79-b649cb0b2194"),
-                            AnswerOptionText = "Forkert svar",
+                            ID = new Guid("c09e8c6d-12e6-4e52-be0e-51df996f7567"),
+                            AnswerOptionText = "Sandt",
                             Correct = false,
-                            QuestionID = new Guid("49aed1e7-55ea-43f5-b550-a2f0c63f080c")
+                            QuestionID = new Guid("77df49ab-daae-461e-818f-33c8095637e9")
                         },
                         new
                         {
-                            ID = new Guid("355fbc73-8495-43bc-b527-3d0759347ec9"),
-                            AnswerOptionText = "Rigtigt svar",
+                            ID = new Guid("d1254115-e3bf-445f-9ffc-8923f2f07f64"),
+                            AnswerOptionText = "Falskt",
                             Correct = true,
-                            QuestionID = new Guid("f64f27ea-1491-42c8-ae0e-d21189b1f08c")
+                            QuestionID = new Guid("77df49ab-daae-461e-818f-33c8095637e9")
                         },
                         new
                         {
-                            ID = new Guid("9d69ed7f-a1c8-4629-9545-2a61e394ebf4"),
-                            AnswerOptionText = "Forkert svar",
+                            ID = new Guid("ea95b04a-485d-4264-be96-f4674aad6833"),
+                            AnswerOptionText = "Bredsten",
                             Correct = false,
-                            QuestionID = new Guid("f64f27ea-1491-42c8-ae0e-d21189b1f08c")
+                            QuestionID = new Guid("c23d348f-6d06-46c4-ad85-5d74aaed1da4")
+                        },
+                        new
+                        {
+                            ID = new Guid("a273cc2f-4862-4da5-92e9-50ef416b49a3"),
+                            AnswerOptionText = "Vejle",
+                            Correct = true,
+                            QuestionID = new Guid("c23d348f-6d06-46c4-ad85-5d74aaed1da4")
+                        },
+                        new
+                        {
+                            ID = new Guid("db22c1de-9808-42e1-a823-4f9ee5c6b2e7"),
+                            AnswerOptionText = "Kolding",
+                            Correct = false,
+                            QuestionID = new Guid("c23d348f-6d06-46c4-ad85-5d74aaed1da4")
+                        },
+                        new
+                        {
+                            ID = new Guid("948feb75-545b-4fa0-beaa-7a43977c969e"),
+                            AnswerOptionText = "Horsens",
+                            Correct = false,
+                            QuestionID = new Guid("c23d348f-6d06-46c4-ad85-5d74aaed1da4")
                         });
                 });
 
@@ -122,10 +136,10 @@ namespace Infolariet.Infrastructure.Migrations
                     b.HasData(
                         new
                         {
-                            ID = new Guid("de05f3e1-e04b-456e-a8f7-214524eeced8"),
+                            ID = new Guid("23708452-cd92-4e62-82c6-2fc3ec073c1f"),
                             AvatarFilePath = "images/jotchua.jpg",
-                            Name = "Placeholder Name",
-                            QuizID = new Guid("a723a208-0053-43bb-8fa1-1867a4ccb47c"),
+                            Name = "Mikkel Hedegaard",
+                            QuizID = new Guid("262bdf08-eb51-42e0-82ec-c4cfcfceb498"),
                             Score = 100
                         });
                 });
@@ -160,11 +174,11 @@ namespace Infolariet.Infrastructure.Migrations
                     b.HasData(
                         new
                         {
-                            ID = new Guid("98f76654-dd7e-4649-983b-d8f5a747e805"),
+                            ID = new Guid("dc4d6233-b2e8-4cef-b1ca-dc3464092da7"),
                             InfoPageFilePath = "images/jotchua.jpg",
-                            InfoPageText = "Placeholder InfoPage Text",
-                            InfoPageTitle = "Placeholder InfoPage Title",
-                            MainPageID = new Guid("38763848-2786-43dd-8b83-82e2b190b8e9")
+                            InfoPageText = "På denne side kan du læse om affaldssortering.",
+                            InfoPageTitle = "Affaldssortering",
+                            MainPageID = new Guid("27cfa907-9dfb-4c0b-9bd3-da1970abe12f")
                         });
                 });
 
@@ -198,11 +212,19 @@ namespace Infolariet.Infrastructure.Migrations
                     b.HasData(
                         new
                         {
-                            ID = new Guid("3308f579-76f0-4b7f-8777-385bca907182"),
-                            InfoPageID = new Guid("98f76654-dd7e-4649-983b-d8f5a747e805"),
+                            ID = new Guid("5ee1da7c-12a8-43e8-bf49-105d1699bade"),
+                            InfoPageID = new Guid("dc4d6233-b2e8-4cef-b1ca-dc3464092da7"),
                             InfoSubPageFilePath = "images/jotchua.jpg",
-                            InfoSubPageText = "Placeholder InfoSubPage Text",
-                            InfoSubPageTitle = "Placeholder InfoSubPage Title"
+                            InfoSubPageText = "Dette er en kort beskrivelse af Undermenu 1.",
+                            InfoSubPageTitle = "Undermenu 1"
+                        },
+                        new
+                        {
+                            ID = new Guid("1f424f52-54cb-4a85-9593-058e1236e056"),
+                            InfoPageID = new Guid("dc4d6233-b2e8-4cef-b1ca-dc3464092da7"),
+                            InfoSubPageFilePath = "images/jotchua.jpg",
+                            InfoSubPageText = "Dette er en kort beskrivelse af Undermenu 2.",
+                            InfoSubPageTitle = "Undermenu 2"
                         });
                 });
 
@@ -235,11 +257,11 @@ namespace Infolariet.Infrastructure.Migrations
                     b.HasData(
                         new
                         {
-                            ID = new Guid("38763848-2786-43dd-8b83-82e2b190b8e9"),
+                            ID = new Guid("27cfa907-9dfb-4c0b-9bd3-da1970abe12f"),
                             MainPageColor = "forestgreen",
                             MainPageFilePath = "images/jotchua.jpg",
-                            MainPageText = "Placeholder MainPage Text",
-                            MainPageTitle = "Placeholder MainPage Title"
+                            MainPageText = "Velkommen til Genbrugsbyen!",
+                            MainPageTitle = "Genbrugsbyen"
                         });
                 });
 
@@ -278,23 +300,23 @@ namespace Infolariet.Infrastructure.Migrations
                     b.HasData(
                         new
                         {
-                            ID = new Guid("49aed1e7-55ea-43f5-b550-a2f0c63f080c"),
+                            ID = new Guid("77df49ab-daae-461e-818f-33c8095637e9"),
                             QuestionFilePath = "images/jotchua.jpg",
                             QuestionOrder = 1,
-                            QuestionPointValue = 10,
-                            QuestionText = "Placeholder Question",
+                            QuestionPointValue = 100,
+                            QuestionText = "Sandt eller falskt, papirservietter SKAL i restaffald (sort pose).",
                             QuestionTimeSeconds = 30,
-                            QuizID = new Guid("a723a208-0053-43bb-8fa1-1867a4ccb47c")
+                            QuizID = new Guid("262bdf08-eb51-42e0-82ec-c4cfcfceb498")
                         },
                         new
                         {
-                            ID = new Guid("f64f27ea-1491-42c8-ae0e-d21189b1f08c"),
+                            ID = new Guid("c23d348f-6d06-46c4-ad85-5d74aaed1da4"),
                             QuestionFilePath = "images/jotchua.jpg",
                             QuestionOrder = 2,
-                            QuestionPointValue = 10,
-                            QuestionText = "Placeholder Question",
+                            QuestionPointValue = 100,
+                            QuestionText = "I hvilken by ligger Økolariet?",
                             QuestionTimeSeconds = 30,
-                            QuizID = new Guid("a723a208-0053-43bb-8fa1-1867a4ccb47c")
+                            QuizID = new Guid("262bdf08-eb51-42e0-82ec-c4cfcfceb498")
                         });
                 });
 
@@ -328,11 +350,11 @@ namespace Infolariet.Infrastructure.Migrations
                     b.HasData(
                         new
                         {
-                            ID = new Guid("a723a208-0053-43bb-8fa1-1867a4ccb47c"),
-                            MainPageID = new Guid("38763848-2786-43dd-8b83-82e2b190b8e9"),
+                            ID = new Guid("262bdf08-eb51-42e0-82ec-c4cfcfceb498"),
+                            MainPageID = new Guid("27cfa907-9dfb-4c0b-9bd3-da1970abe12f"),
                             QuizFilePath = "images/jotchua.jpg",
-                            QuizText = "Placeholder Quiz Text",
-                            QuizTitle = "Placeholder Quiz Title"
+                            QuizText = "Denne quiz tester din viden om affaldssortering.",
+                            QuizTitle = "Sorteringsquiz"
                         });
                 });
 

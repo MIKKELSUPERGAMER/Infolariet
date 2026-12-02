@@ -16,18 +16,18 @@ namespace Infolariet.Domain.Entity
         public virtual List<Question> Questions { get; private set; } = new List<Question>();
         public virtual List<HiScoreEntry> HiScoreEntries { get; private set; } = new List<HiScoreEntry>();
 
-        private Quiz(Guid mainPageID)
+        private Quiz(string quizTitle, string quizText, Guid mainPageID)
         {
-            QuizTitle = "Placeholder Quiz Title";
-            QuizText = "Placeholder Quiz Text";
+            QuizTitle = quizTitle;
+            QuizText = quizText;
             QuizFilePath = "images/jotchua.jpg";
 
             MainPageID = mainPageID;
         }
 
-        public static Quiz Create(Guid mainPageID)
+        public static Quiz Create(string quizTitle, string quizText, Guid mainPageID)
         {
-            return new Quiz(mainPageID);
+            return new Quiz(quizTitle, quizText, mainPageID);
         }
     }
 }

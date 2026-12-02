@@ -23,6 +23,8 @@ namespace Infolariet.Shared.DTOMapper
         public static InfoPage DTOToInfoPage(InfoPageDTO infoPageDTO)
         {
             return InfoPage.Create(
+                infoPageDTO.InfoPageTitle,
+                infoPageDTO.InfoPageText,
                 infoPageDTO.MainPageID
                 );
         }

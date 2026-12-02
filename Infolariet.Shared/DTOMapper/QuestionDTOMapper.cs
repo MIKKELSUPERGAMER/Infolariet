@@ -25,6 +25,7 @@ namespace Infolariet.Shared.DTOMapper
         public static Question DTOToQuestion(QuestionDTO questionDTO)
         {
             return Question.Create(
+                questionDTO.QuestionText,
                 questionDTO.QuestionOrder,
                 questionDTO.QuizID
                 );

@@ -18,20 +18,20 @@ namespace Infolariet.Domain.Entity
         public Guid QuizID { get; private set; }
         public virtual List<AnswerOption> AnswerOptions { get; private set; } = new List<AnswerOption>();
 
-        private Question(int questionOrder, Guid quizID)
+        private Question(string questionText, int questionOrder, Guid quizID)
         {
-            QuestionText = "Placeholder Question";
+            QuestionText = questionText;
             QuestionFilePath = "images/jotchua.jpg";
             QuestionTimeSeconds = 30;
             QuestionOrder = questionOrder;
-            QuestionPointValue = 10;
+            QuestionPointValue = 100;
 
             QuizID = quizID;
         }
 
-        public static Question Create(int questionOrder, Guid quizID)
+        public static Question Create(string questionText, int questionOrder, Guid quizID)
         {
-            return new Question(questionOrder, quizID);
+            return new Question(questionText, questionOrder, quizID);
         }
     }
 }

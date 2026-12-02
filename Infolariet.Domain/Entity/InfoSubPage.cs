@@ -14,18 +14,18 @@ namespace Infolariet.Domain.Entity
         public virtual InfoPage InfoPage { get; private set; }
         public Guid InfoPageID { get; private set; }
 
-        private InfoSubPage(Guid infoPageID)
+        private InfoSubPage(string infoSubPageTitle, string infoSubPageText, Guid infoPageID)
         {
-            InfoSubPageTitle = "Placeholder InfoSubPage Title";
-            InfoSubPageText = "Placeholder InfoSubPage Text";
+            InfoSubPageTitle = infoSubPageTitle;
+            InfoSubPageText = infoSubPageText;
             InfoSubPageFilePath = "images/jotchua.jpg";
 
             InfoPageID = infoPageID;
         }
 
-        public static InfoSubPage Create(Guid infoPageID)
+        public static InfoSubPage Create(string infoSubPageTitle, string infoSubPageText, Guid infoPageID)
         {
-            return new InfoSubPage(infoPageID);
+            return new InfoSubPage(infoSubPageTitle, infoSubPageText, infoPageID);
         }
     }
 }

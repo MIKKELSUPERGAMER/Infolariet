@@ -24,6 +24,8 @@ namespace Infolariet.Shared.DTOMapper
         public static Quiz DTOToQuiz(QuizDTO quizDTO)
         {
             return Quiz.Create(
+                quizDTO.QuizTitle,
+                quizDTO.QuizText,
                 quizDTO.MainPageID
                 );
         }
