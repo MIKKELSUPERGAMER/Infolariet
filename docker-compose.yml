@@ -5,14 +5,16 @@ services:
     build:
       context: .
       dockerfile: Infolariet.API/Dockerfile
-    networks:
-      - backend
-      - frontend #backend til at connecte til databasen, frontend er så man kan tilgå uden fra compose netværket
+    networks: #backend til at connecte til databasen, frontend er så man kan tilgå uden fra compose netværket
+      frontend:
+        gw_priority: 1 #frontend skal være hovednetværket, ellers vælger docker "backend" (internal) og så virker port 9900/9901 ikke udefra
+      backend: {}
     ports:
       - 9900:8080
       - 9901:8081
     depends_on:
-      - infolariet.db #denne docker container starter kun når db kører
+      infolariet.db:
+        condition: service_healthy #venter til SQL Server svarer (healthcheck nedenfor), ellers crasher MigrateAsync når den prøver at forbinde for tidligt
 
   infolariet.db:
     container_name: infolariet-db
@@ -25,6 +27,12 @@ services:
     environment:
       SA_PASSWORD: "YourStrong!Passw0rd"
       ACCEPT_EULA: "Y"
+    healthcheck: #db er først "healthy" når SQL Server faktisk kan svare på en query
+      test: ["CMD-SHELL", "/opt/mssql-tools18/bin/sqlcmd -C -S localhost -U sa -P \"$$SA_PASSWORD\" -Q 'SELECT 1' -b -o /dev/null"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 10s
 
 networks:
   frontend:

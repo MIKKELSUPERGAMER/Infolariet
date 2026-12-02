@@ -1,0 +1,37 @@
+@page "/admin"
+@layout BlankLayout
+@inject NavigationManager Navigation
+
+<PageTitle>Admin login</PageTitle>
+
+<div class="login-page">
+    @* Dekorative blade i baggrunden *@
+    <img src="images/icons/login-leaf-bg-1.svg" alt="" class="bg-leaf bg-leaf-1" />
+    <img src="images/icons/login-leaf-bg-2.svg" alt="" class="bg-leaf bg-leaf-2" />
+    <img src="images/icons/login-leaf-bg-3.svg" alt="" class="bg-leaf bg-leaf-3" />
+
+    <form class="login-card" @onsubmit="LogIn">
+        <img src="images/icons/login-leaf.svg" alt="" class="login-icon" />
+        <h1 class="login-title">Admin login</h1>
+        <p class="login-subtitle">Kun for personale</p>
+
+        <label class="login-label" for="username">Brugernavn</label>
+        <input id="username" class="login-input" type="text" autocomplete="username" @bind="username" />
+
+        <label class="login-label" for="password">Kode</label>
+        <input id="password" class="login-input" type="password" autocomplete="current-password" @bind="password" />
+
+        <button type="submit" class="login-button">Log ind</button>
+    </form>
+</div>
+
+@code {
+    private string username = string.Empty;
+    private string password = string.Empty;
+
+    private void LogIn()
+    {
+        // TODO: tjek brugernavn og kode mod API'en (Admin-tabellen). Lige nu går den bare videre.
+        Navigation.NavigateTo("admin/stationer");
+    }
+}
