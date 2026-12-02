@@ -7,4 +7,5 @@
   <Project Path="Infolariet.Domain/Infolariet.Domain.csproj" />
   <Project Path="Infolariet.Infrastructure/Infolariet.Infrastructure.csproj" />
   <Project Path="Infolariet.Shared/Infolariet.Shared.csproj" />
+  <Project Path="Infolariet.Tests/Infolariet.Tests.csproj" />
 </Solution>
