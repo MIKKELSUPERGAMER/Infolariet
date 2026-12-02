@@ -8,35 +8,34 @@
 <KidsStage ThemeColor="#00acc1">
     <QuestionBar StationName="Drikkevand" StationIcon="drop" QuestionText="Hvor mange liter vand bruger du i et bad?" TextSize="64" />
 
-    <div class="k-pos k-value-pill" style="--x:1070; --y:330; --w:420; --h:150">@Value liter</div>
+    <div class="k-pos k-value-pill slider-value">@Value liter</div>
 
     @for (int i = 0; i < DropCount; i++)
     {
         if (i < FilledDrops)
         {
-            <span class="k-pos k-mask k-drop-on" style="--x:@(780 + i * 130); --y:560; --w:90; --h:90"></span>
+            <span class="k-pos k-mask k-drop-on slider-drop" style="--x:@(780 + i * 130)"></span>
         }
         else
         {
-            <img class="k-pos" style="--x:@(780 + i * 130); --y:560; --w:90; --h:90" src="images/kids/slider-drop-off.svg" alt="" />
+            <img class="k-pos slider-drop" style="--x:@(780 + i * 130)" src="images/kids/slider-drop-off.svg" alt="" />
         }
     }
 
-    <div class="k-pos k-track" style="--x:380; --y:860; --w:1800; --h:28"></div>
-    <div class="k-pos k-track-fill" style="--x:380; --y:860; --w:@FillWidth; --h:28"></div>
-    <div class="k-pos k-knob" style="--x:@(380 + FillWidth - 60); --y:814; --w:120; --h:120">
+    <div class="k-pos k-track slider-track"></div>
+    <div class="k-pos k-track-fill slider-fill" style="--w:@FillWidth"></div>
+    <div class="k-pos k-knob slider-knob" style="--x:@(380 + FillWidth - 60)">
         <img src="images/kids/slider-knob-drop.svg" alt="" />
     </div>
-    <input class="k-pos k-range" type="range" min="0" max="@Max" step="5" aria-label="Antal liter"
-           style="--x:320; --y:814; --w:1920; --h:120"
+    <input class="k-pos k-range slider-range" type="range" min="0" max="@Max" step="5" aria-label="Antal liter"
            @bind="Value" @bind:event="oninput" />
 
-    <p class="k-pos k-slider-label k-muted" style="--x:380; --y:960; --w:300; --h:48">0</p>
-    <p class="k-pos k-slider-label k-muted" style="--x:1880; --y:960; --w:300; --h:48; text-align:right">@Max liter</p>
+    <p class="k-pos k-slider-label k-muted slider-min">0</p>
+    <p class="k-pos k-slider-label k-muted slider-max">@Max liter</p>
 
-    <p class="k-center k-hint-lg k-muted" style="--y:1040">Træk dråben for at gætte</p>
+    <p class="k-center k-hint-lg k-muted slider-hint">Træk dråben for at gætte</p>
 
-    <button type="button" class="k-pos k-btn k-btn-green k-answer-button" style="--x:1020; --y:1160; --w:520; --h:150" @onclick="Answer">
+    <button type="button" class="k-pos k-btn k-btn-green k-answer-button slider-answer" @onclick="Answer">
         Svar
     </button>
 </KidsStage>

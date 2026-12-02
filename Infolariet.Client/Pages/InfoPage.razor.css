@@ -1,0 +1,21 @@
+/* Infoside: billede til venstre, tekst til højre, knapper til undersiderne
+   Placering i Figma-pixels (--x, --y, --w, --h, se .k-pos i kids.css), --d = forsinkelse på ind-animationen */
+
+.info-image {
+    --x: 120; --y: 280; --w: 1000; --h: 640;
+    --d: 150ms;
+}
+
+.info-text {
+    --x: 1200; --y: 280; --w: 1240; --h: 640;
+    --d: 250ms;
+}
+
+.info-heading {
+    --y: 990;
+    --d: 350ms;
+}
+
+.info-choices {
+    --y: 1070;
+}

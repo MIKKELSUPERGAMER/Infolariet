@@ -8,35 +8,35 @@
 <KidsStage ThemeColor="@ColorTheme">
     <DecoBackground />
 
-    <h1 class="k-center k-end-title k-zoom" style="--y:110">Godt klaret!</h1>
+    <h1 class="k-center k-end-title k-zoom end-title">Godt klaret!</h1>
 
-    <div class="k-pos k-circle k-pop" style="--x:1090; --y:300; --w:380; --h:380; opacity:0.2; --d:200ms"></div>
-    <div class="k-pos k-circle k-pop" style="--x:1130; --y:340; --w:300; --h:300; --d:300ms"></div>
-    <img class="k-pos k-pop-bob" style="--x:1195; --y:405; --w:170; --h:170; --d:450ms" src="images/kids/end-tree.svg" alt="" />
+    <div class="k-pos k-circle k-pop end-badge-ring"></div>
+    <div class="k-pos k-circle k-pop end-badge-circle"></div>
+    <img class="k-pos k-pop-bob end-badge-icon" src="images/kids/end-tree.svg" alt="" />
 
-    <p class="k-center k-end-badge-text k-enter" style="--y:720; --d:600ms">Du har fået @(mainPage?.MainPageTitle)-mærket!</p>
-    <p class="k-center k-end-points k-muted k-enter" style="--y:815; --d:700ms">@ScoreService.Score point</p>
+    <p class="k-center k-end-badge-text k-enter end-badge-text-pos">Du har fået @(mainPage?.MainPageTitle)-mærket!</p>
+    <p class="k-center k-end-points k-muted k-enter end-points-pos">@ScoreService.Score point</p>
 
-    <p class="k-center k-end-hint k-muted k-enter" style="--y:920; --d:800ms">Find flere mærker ved de andre stationer</p>
+    <p class="k-center k-end-hint k-muted k-enter end-hint-pos">Find flere mærker ved de andre stationer</p>
 
     @* TODO: vis hvilke mærker barnet faktisk har samlet. Lige nu er det kun denne stations mærke der er farvet *@
-    <div class="k-pos k-collect k-pop" style="--x:910; --y:990; --w:140; --h:140; background-color:var(--theme); --d:900ms">
+    <div class="k-pos k-collect k-pop end-collect-1">
         <img src="images/kids/collect-tree.svg" alt="" />
     </div>
-    <div class="k-pos k-collect k-pop" style="--x:1110; --y:990; --w:140; --h:140; --d:1000ms">
+    <div class="k-pos k-collect k-pop end-collect-2">
         <img src="images/kids/collect-fish.svg" alt="" />
     </div>
-    <div class="k-pos k-collect k-pop" style="--x:1310; --y:990; --w:140; --h:140; --d:1100ms">
+    <div class="k-pos k-collect k-pop end-collect-3">
         <img src="images/kids/collect-recycle.svg" alt="" />
     </div>
-    <div class="k-pos k-collect k-pop" style="--x:1510; --y:990; --w:140; --h:140; --d:1200ms">
+    <div class="k-pos k-collect k-pop end-collect-4">
         <img src="images/kids/collect-drop.svg" alt="" />
     </div>
 
-    <button type="button" class="k-pos k-btn k-btn-green k-end-button k-enter" style="--x:790; --y:1220; --w:480; --h:140; --d:1300ms" @onclick="PlayAgain">
+    <button type="button" class="k-pos k-btn k-btn-green k-end-button k-enter end-play-again" @onclick="PlayAgain">
         Spil igen
     </button>
-    <button type="button" class="k-pos k-btn k-btn-outline k-end-button k-enter" style="--x:1290; --y:1220; --w:480; --h:140; --d:1400ms" @onclick="Finish">
+    <button type="button" class="k-pos k-btn k-btn-outline k-end-button k-enter end-finish" @onclick="Finish">
         Færdig
     </button>
 </KidsStage>

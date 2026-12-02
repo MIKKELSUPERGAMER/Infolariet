@@ -1075,3 +1075,8 @@
         transition: none !important;
     }
 }
+
+/* "Indlæser..." midt på skærmen, mens data hentes */
+.k-loading {
+    --y: 680;
+}

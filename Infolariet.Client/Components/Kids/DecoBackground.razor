@@ -1,16 +1,11 @@
 @* De store cirkler og svævende blade bag start- og slutskærmen, i stationens farve.
-   Cirklerne "trækker vejret" langsomt og bladene svæver (animationer i kids.css) *@
+   Placering, rotation og blad-form står i DecoBackground.razor.css *@
 
-<div class="k-pos k-circle k-breathe" style="--x:-220; --y:-220; --w:760; --h:760; opacity:0.1"></div>
-<div class="k-pos k-circle k-breathe" style="--x:1960; --y:980; --w:900; --h:900; opacity:0.1; --d:-4s"></div>
+<div class="k-pos k-circle k-breathe deco-circle-top-left"></div>
+<div class="k-pos k-circle k-breathe deco-circle-bottom-right"></div>
 
-<div class="k-pos k-mask k-float" style="--x:229.8; --y:1101.1; --w:150; --h:150; transform:rotate(20deg); --d:-1s; @Mask(1)"></div>
-<div class="k-pos k-mask k-float" style="--x:2214.6; --y:201; --w:130; --h:130; transform:rotate(-15deg); --d:-3s; @Mask(2)"></div>
-<div class="k-pos k-mask k-float" style="--x:446.5; --y:331.5; --w:90; --h:90; transform:rotate(-30deg); --d:-5s; @Mask(3)"></div>
-<div class="k-pos k-mask k-float" style="--x:2070.6; --y:767.9; --w:100; --h:100; transform:rotate(10deg); --d:-2s; @Mask(4)"></div>
-<div class="k-pos k-mask k-float" style="--x:120; --y:640; --w:70; --h:70; --d:-6s; @Mask(5)"></div>
-
-@code {
-    private static string Mask(int leaf) =>
-        $"-webkit-mask-image:url('/images/kids/deco-leaf-{leaf}.svg'); mask-image:url('/images/kids/deco-leaf-{leaf}.svg');";
-}
+<div class="k-pos k-mask k-float deco-leaf-1"></div>
+<div class="k-pos k-mask k-float deco-leaf-2"></div>
+<div class="k-pos k-mask k-float deco-leaf-3"></div>
+<div class="k-pos k-mask k-float deco-leaf-4"></div>
+<div class="k-pos k-mask k-float deco-leaf-5"></div>

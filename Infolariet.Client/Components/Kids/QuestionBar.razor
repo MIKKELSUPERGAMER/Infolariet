@@ -1,14 +1,14 @@
 @* Den hvide linje øverst på alle spørgsmålsskærme: stationsmærke, spørgsmålet og højttaler-knappen *@
 
 <div class="k-qbar k-drop-in">
-    <button type="button" class="k-chip" style="--x:60; --y:62" title="Tilbage" @onclick="OnChipClick">
+    <button type="button" class="k-chip qbar-chip" title="Tilbage" @onclick="OnChipClick">
         <img src="images/kids/chip-@(StationIcon).svg" alt="" />
         <span>@StationName</span>
     </button>
 
     <h1 class="k-qbar-text" style="@(TextSize > 0 ? $"font-size: calc({TextSize} * var(--u))" : "")">@QuestionText</h1>
 
-    <button type="button" class="k-pos k-speaker" style="--x:2380; --y:40; --w:120; --h:120" title="Læs højt" @onclick="ReadAloud">
+    <button type="button" class="k-pos k-speaker qbar-speaker" title="Læs højt" @onclick="ReadAloud">
         <img src="images/kids/speaker.svg" alt="Læs højt" />
     </button>
 </div>

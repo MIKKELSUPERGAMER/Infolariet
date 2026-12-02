@@ -1,0 +1,22 @@
+/* Figma: "question / sorting". --x og farver for ting og spande står i HTML, fordi de kommer fra listerne
+   Placering i Figma-pixels (--x, --y, --w, --h, se .k-pos i kids.css), --d = forsinkelse på ind-animationen */
+
+.sorting-item {
+    --y: 280; --w: 260; --h: 300;
+}
+
+.sorting-slot {
+    --x: 1630; --y: 280; --w: 260; --h: 300;
+}
+
+.sorting-hint {
+    --y: 640;
+}
+
+.sorting-bin {
+    --y: 900; --w: 520; --h: 440;
+}
+
+.sorting-dragged {
+    --x: 2009.6; --y: 540.4; --w: 260; --h: 300;
+}

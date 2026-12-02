@@ -1,0 +1,45 @@
+/* Figma: "station start"
+   Placering i Figma-pixels (--x, --y, --w, --h, se .k-pos i kids.css), --d = forsinkelse på ind-animationen */
+
+.quiz-chip {
+    --x: 80; --y: 70;
+}
+
+.quiz-speaker {
+    --x: 2360; --y: 60; --w: 120; --h: 120;
+}
+
+.quiz-badge-ring {
+    --x: 1100; --y: 210; --w: 360; --h: 360;
+    opacity: 0.18;
+}
+
+.quiz-badge-circle {
+    --x: 1130; --y: 240; --w: 300; --h: 300;
+    --d: 0.1s;
+}
+
+.quiz-badge-icon {
+    --x: 1190; --y: 300; --w: 180; --h: 180;
+    --d: 0.25s;
+}
+
+.quiz-title {
+    --y: 620;
+    --d: 0.2s;
+}
+
+.quiz-subtitle {
+    --y: 800;
+    --d: 0.3s;
+}
+
+.quiz-start {
+    --x: 980; --y: 950; --w: 600; --h: 170;
+    --d: 0.4s;
+}
+
+.quiz-hint {
+    --y: 1240;
+    --d: 0.5s;
+}

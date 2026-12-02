@@ -1,0 +1,46 @@
+/* Forsiden: stationskort (stil fra Figma: "station themes"). Målene inde i kortet er i forhold til kortet
+   Placering i Figma-pixels (--x, --y, --w, --h, se .k-pos i kids.css), --d = forsinkelse på ind-animationen */
+
+.home-title {
+    --y: 90;
+}
+
+.home-card {
+    --theme: #ffffff; /* cirkler og blade inde i kortet er hvide */
+}
+
+.home-card-circle-1 {
+    --x: -120; --y: -120; --w: 400; --h: 400;
+    opacity: 0.15;
+}
+
+.home-card-circle-2 {
+    --x: 860; --y: 340; --w: 420; --h: 420;
+    --d: -4s;
+    opacity: 0.12;
+}
+
+.home-card-leaf-1 {
+    --x: 120; --y: 400; --w: 90; --h: 90;
+    --d: -2s;
+    transform: rotate(20deg);
+    -webkit-mask-image: url('/images/kids/deco-leaf-3.svg');
+    mask-image: url('/images/kids/deco-leaf-3.svg');
+}
+
+.home-card-leaf-2 {
+    --x: 960; --y: 90; --w: 73; --h: 73;
+    --d: -5s;
+    transform: rotate(-15deg);
+    -webkit-mask-image: url('/images/kids/deco-leaf-3.svg');
+    mask-image: url('/images/kids/deco-leaf-3.svg');
+}
+
+.home-card-icon-ring {
+    --x: 480; --y: 90; --w: 160; --h: 160;
+    opacity: 0.25;
+}
+
+.home-card-icon {
+    --x: 512; --y: 122; --w: 96; --h: 96;
+}

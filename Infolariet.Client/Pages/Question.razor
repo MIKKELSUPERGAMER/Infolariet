@@ -1,4 +1,4 @@
-﻿@page "/question/{QuestionID}"
+@page "/question/{QuestionID}"
 @layout BlankLayout
 @using Client.IServices
 @inject NavigationManager Navigation
@@ -8,7 +8,7 @@
 @if (question == null || quiz == null)
 {
     <KidsStage>
-        <p class="k-center k-hint k-muted" style="--y:680">Indlæser...</p>
+        <p class="k-center k-hint k-muted k-loading">Indlæser...</p>
     </KidsStage>
 }
 else if (IsAnswerSelected && selectedAnswer != null)
@@ -29,7 +29,7 @@ else
         {
             <ProgressLeaves Done="question.QuestionOrder" Total="questions.Count" Top="260" />
 
-            <div class="k-pos k-image k-pop" style="--x:730; --y:250; --w:1100; --h:520; --d:150ms">
+            <div class="k-pos k-image k-pop question-image-truefalse">
                 <QuestionImage FilePath="@question.QuestionFilePath" />
             </div>
 
@@ -49,13 +49,13 @@ else
         }
         else
         {
-            <div class="k-pos k-timer k-pop" style="--x:160; --y:390; --w:240; --h:240; --d:150ms">@question.QuestionTimeSeconds</div>
-            <p class="k-timer-label k-muted k-enter" style="--d:250ms">sekunder</p>
+            <div class="k-pos k-timer k-pop question-timer">@question.QuestionTimeSeconds</div>
+            <p class="k-timer-label k-muted k-enter question-timer-label">sekunder</p>
 
-            <p class="k-points k-enter" style="--d:200ms">@question.QuestionPointValue point</p>
+            <p class="k-points k-enter question-points">@question.QuestionPointValue point</p>
             <ProgressLeaves Done="question.QuestionOrder" Total="questions.Count" Top="490" />
 
-            <div class="k-pos k-image k-pop" style="--x:830; --y:260; --w:900; --h:500; --d:150ms">
+            <div class="k-pos k-image k-pop question-image">
                 <QuestionImage FilePath="@question.QuestionFilePath" />
             </div>
 

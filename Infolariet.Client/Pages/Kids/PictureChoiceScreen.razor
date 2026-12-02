@@ -12,7 +12,7 @@
     @for (int i = 0; i < pictures.Length; i++)
     {
         string picture = pictures[i];
-        <button type="button" class="k-pos k-picture-card @(selected == picture ? "k-selected" : "")" style="--x:@(120 + i * 800); --y:340; --w:720; --h:880" @onclick="() => selected = picture">
+        <button type="button" class="k-pos k-picture-card picture-card @(selected == picture ? "k-selected" : "")" style="--x:@(120 + i * 800)" @onclick="() => selected = picture">
             <span class="k-picture">
                 <img src="images/kids/pc-image.svg" alt="" />
             </span>
@@ -20,7 +20,7 @@
         </button>
     }
 
-    <p class="k-center k-hint-lg k-muted" style="--y:1290">Tryk på det rigtige billede</p>
+    <p class="k-center k-hint-lg k-muted picture-hint">Tryk på det rigtige billede</p>
 </KidsStage>
 
 @code {

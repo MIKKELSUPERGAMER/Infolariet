@@ -8,21 +8,21 @@
 <KidsStage ThemeColor="@ColorTheme">
     @if (infoSubPage == null || infoPage == null)
     {
-        <p class="k-center k-hint k-muted" style="--y:680">Indlæser...</p>
+        <p class="k-center k-hint k-muted k-loading">Indlæser...</p>
     }
     else
     {
         <QuestionBar StationName="@infoPage.InfoPageTitle" QuestionText="@infoSubPage.InfoSubPageTitle" OnChipClick="() => NavigateToInfoPage(infoPage.ID)" />
 
-        <div class="k-pos k-image k-pop" style="--x:120; --y:280; --w:1000; --h:640; --d:150ms">
+        <div class="k-pos k-image k-pop info-image">
             <QuestionImage FilePath="@infoSubPage.InfoSubPageFilePath" />
         </div>
 
-        <div class="k-pos k-info-text k-enter" style="--x:1200; --y:280; --w:1240; --h:640; --d:250ms">
+        <div class="k-pos k-info-text k-enter info-text">
             <p>@infoSubPage.InfoSubPageText</p>
         </div>
 
-        <button type="button" class="k-pos k-btn k-btn-outline k-choice k-enter" style="--x:1020; --y:1070; --w:520; --h:150; --d:400ms" @onclick="() => NavigateToInfoPage(infoPage.ID)">
+        <button type="button" class="k-pos k-btn k-btn-outline k-choice k-enter info-back" @onclick="() => NavigateToInfoPage(infoPage.ID)">
             Tilbage
         </button>
     }

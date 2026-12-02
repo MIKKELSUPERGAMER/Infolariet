@@ -8,20 +8,20 @@
 <KidsStage>
     <DecoBackground />
 
-    <h1 class="k-center k-page-title k-drop-in" style="--y:200">Skriv dit navn</h1>
+    <h1 class="k-center k-page-title k-drop-in form-title">Skriv dit navn</h1>
 
-    <div class="k-pos k-value-pill k-pop" style="--x:1030; --y:400; --w:500; --h:150; --d:200ms">@ScoreService.Score point</div>
+    <div class="k-pos k-value-pill k-pop form-score">@ScoreService.Score point</div>
 
     <form @onsubmit="AddHiScoreEntryHandler">
-        <input class="k-pos k-name-input k-enter" style="--x:680; --y:640; --w:1200; --h:160; --d:350ms" type="text" maxlength="30"
+        <input class="k-pos k-name-input k-enter form-name" type="text" maxlength="30"
                placeholder="Dit navn" aria-label="Dit navn" @bind="Name" @bind:event="oninput" />
 
-        <button type="submit" class="k-pos k-btn k-btn-green k-start-button k-pulse" style="--x:980; --y:900; --w:600; --h:170; --d:450ms">
+        <button type="submit" class="k-pos k-btn k-btn-green k-start-button k-pulse form-save">
             Gem
         </button>
     </form>
 
-    <p class="k-center k-hint k-muted" style="--y:1200">Dit navn kommer på highscore-listen</p>
+    <p class="k-center k-hint k-muted form-hint">Dit navn kommer på highscore-listen</p>
 </KidsStage>
 
 @code {

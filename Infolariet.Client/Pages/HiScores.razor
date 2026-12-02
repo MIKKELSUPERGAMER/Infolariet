@@ -1,4 +1,4 @@
-﻿@page "/hiscores/{QuizID}"
+@page "/hiscores/{QuizID}"
 @layout BlankLayout
 @using Client.IServices
 @inject NavigationManager Navigation
@@ -9,15 +9,15 @@
 <KidsStage ThemeColor="@ColorTheme">
     <DecoBackground />
 
-    <h1 class="k-center k-page-title k-drop-in" style="--y:70">Highscore</h1>
+    <h1 class="k-center k-page-title k-drop-in hs-title">Highscore</h1>
     @if (quiz != null)
     {
-        <p class="k-center k-hs-subtitle k-muted k-enter" style="--y:200; --d:100ms">@quiz.QuizTitle</p>
+        <p class="k-center k-hs-subtitle k-muted k-enter hs-subtitle-pos">@quiz.QuizTitle</p>
     }
 
     @if (sortedEntries.Count == 0)
     {
-        <p class="k-center k-hs-empty k-muted k-enter" style="--y:640; --d:200ms">Ingen har spillet endnu. Bliv den første!</p>
+        <p class="k-center k-hs-empty k-muted k-enter hs-empty-pos">Ingen har spillet endnu. Bliv den første!</p>
     }
     else
     {
@@ -66,7 +66,7 @@
         }
     }
 
-    <button type="button" class="k-pos k-btn k-btn-green k-start-button k-enter" style="--x:980; --y:1200; --w:600; --h:170; --d:1000ms" @onclick="() => NavigateToQuiz()">
+    <button type="button" class="k-pos k-btn k-btn-green k-start-button k-enter hs-play-again" @onclick="() => NavigateToQuiz()">
         Spil igen
     </button>
 </KidsStage>

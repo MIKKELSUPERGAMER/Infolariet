@@ -8,25 +8,25 @@
 <KidsStage ThemeColor="@ColorTheme">
     @if (infoPage == null || mainPage == null)
     {
-        <p class="k-center k-hint k-muted" style="--y:680">Indlæser...</p>
+        <p class="k-center k-hint k-muted k-loading">Indlæser...</p>
     }
     else
     {
         @* Stationsmærket i bjælken er "Tilbage" til stationen *@
         <QuestionBar StationName="@mainPage.MainPageTitle" QuestionText="@infoPage.InfoPageTitle" OnChipClick="() => NavigateToMainPage(mainPage.ID)" />
 
-        <div class="k-pos k-image k-pop" style="--x:120; --y:280; --w:1000; --h:640; --d:150ms">
+        <div class="k-pos k-image k-pop info-image">
             <QuestionImage FilePath="@infoPage.InfoPageFilePath" />
         </div>
 
-        <div class="k-pos k-info-text k-enter" style="--x:1200; --y:280; --w:1240; --h:640; --d:250ms">
+        <div class="k-pos k-info-text k-enter info-text">
             <p>@infoPage.InfoPageText</p>
         </div>
 
         @if (infoSubPages.Count > 0)
         {
-            <p class="k-center k-info-heading k-muted k-enter" style="--y:990; --d:350ms">Læs mere</p>
-            <div class="k-choice-row" style="--y:1070">
+            <p class="k-center k-info-heading k-muted k-enter info-heading">Læs mere</p>
+            <div class="k-choice-row info-choices">
                 @for (int i = 0; i < infoSubPages.Count; i++)
                 {
                     InfoSubPageDTO infoSubPage = infoSubPages[i];

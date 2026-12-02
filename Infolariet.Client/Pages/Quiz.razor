@@ -1,4 +1,4 @@
-﻿@page "/quiz/{QuizID}"
+@page "/quiz/{QuizID}"
 @layout BlankLayout
 @using Client.IServices
 @inject NavigationManager Navigation
@@ -10,38 +10,38 @@
 
     @if (quiz == null)
     {
-        <p class="k-center k-hint k-muted" style="--y:680">Indlæser...</p>
+        <p class="k-center k-hint k-muted k-loading">Indlæser...</p>
     }
     else
     {
         @* Stationsmærket i hjørnet er også "Tilbage" til stationens forside *@
         @if (mainPage != null)
         {
-            <button type="button" class="k-chip k-drop-in" style="--x:80; --y:70" title="Tilbage" @onclick="() => NavigateToMainPage(mainPage.ID)">
+            <button type="button" class="k-chip k-drop-in quiz-chip" title="Tilbage" @onclick="() => NavigateToMainPage(mainPage.ID)">
                 <img src="images/kids/chip-tree.svg" alt="" />
                 <span>@mainPage.MainPageTitle</span>
             </button>
         }
 
-        <button type="button" class="k-pos k-speaker k-drop-in" style="--x:2360; --y:60; --w:120; --h:120" title="Læs højt" @onclick="ReadAloud">
+        <button type="button" class="k-pos k-speaker k-drop-in quiz-speaker" title="Læs højt" @onclick="ReadAloud">
             <img src="images/kids/speaker.svg" alt="Læs højt" />
         </button>
 
-        <div class="k-pos k-circle k-pop" style="--x:1100; --y:210; --w:360; --h:360; opacity:0.18"></div>
-        <div class="k-pos k-circle k-pop" style="--x:1130; --y:240; --w:300; --h:300; --d:0.1s"></div>
-        <img class="k-pos k-pop-bob" style="--x:1190; --y:300; --w:180; --h:180; --d:0.25s" src="images/kids/badge-tree.svg" alt="" />
+        <div class="k-pos k-circle k-pop quiz-badge-ring"></div>
+        <div class="k-pos k-circle k-pop quiz-badge-circle"></div>
+        <img class="k-pos k-pop-bob quiz-badge-icon" src="images/kids/badge-tree.svg" alt="" />
 
-        <h1 class="k-center k-start-title k-enter" style="--y:620; --d:0.2s">@quiz.QuizTitle</h1>
-        <p class="k-center k-start-subtitle k-muted k-enter" style="--y:800; --d:0.3s">@quiz.QuizText</p>
+        <h1 class="k-center k-start-title k-enter quiz-title">@quiz.QuizTitle</h1>
+        <p class="k-center k-start-subtitle k-muted k-enter quiz-subtitle">@quiz.QuizText</p>
 
         @if (question != null)
         {
-            <button type="button" class="k-pos k-btn k-btn-green k-start-button k-pulse" style="--x:980; --y:950; --w:600; --h:170; --d:0.4s" @onclick="() => NavigateToQuestion(question.ID)">
+            <button type="button" class="k-pos k-btn k-btn-green k-start-button k-pulse quiz-start" @onclick="() => NavigateToQuestion(question.ID)">
                 Start
             </button>
         }
 
-        <p class="k-center k-hint k-muted k-enter" style="--y:1240; --d:0.5s">Tryk på højtaleren for at høre spørgsmålene</p>
+        <p class="k-center k-hint k-muted k-enter quiz-hint">Tryk på højtaleren for at høre spørgsmålene</p>
     }
 </KidsStage>
 

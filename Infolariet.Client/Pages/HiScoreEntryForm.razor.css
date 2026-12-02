@@ -1,0 +1,25 @@
+/* Formularen "Skriv dit navn"
+   Placering i Figma-pixels (--x, --y, --w, --h, se .k-pos i kids.css), --d = forsinkelse på ind-animationen */
+
+.form-title {
+    --y: 200;
+}
+
+.form-score {
+    --x: 1030; --y: 400; --w: 500; --h: 150;
+    --d: 200ms;
+}
+
+.form-name {
+    --x: 680; --y: 640; --w: 1200; --h: 160;
+    --d: 350ms;
+}
+
+.form-save {
+    --x: 980; --y: 900; --w: 600; --h: 170;
+    --d: 450ms;
+}
+
+.form-hint {
+    --y: 1200;
+}

@@ -1,0 +1,43 @@
+/* Figma: "question / slider". Dråbernes --x og knappens position står i HTML, fordi de følger værdien
+   Placering i Figma-pixels (--x, --y, --w, --h, se .k-pos i kids.css), --d = forsinkelse på ind-animationen */
+
+.slider-value {
+    --x: 1070; --y: 330; --w: 420; --h: 150;
+}
+
+.slider-drop {
+    --y: 560; --w: 90; --h: 90;
+}
+
+.slider-track {
+    --x: 380; --y: 860; --w: 1800; --h: 28;
+}
+
+.slider-fill {
+    --x: 380; --y: 860; --h: 28;
+}
+
+.slider-knob {
+    --y: 814; --w: 120; --h: 120;
+}
+
+.slider-range {
+    --x: 320; --y: 814; --w: 1920; --h: 120;
+}
+
+.slider-min {
+    --x: 380; --y: 960; --w: 300; --h: 48;
+}
+
+.slider-max {
+    --x: 1880; --y: 960; --w: 300; --h: 48;
+    text-align: right;
+}
+
+.slider-hint {
+    --y: 1040;
+}
+
+.slider-answer {
+    --x: 1020; --y: 1160; --w: 520; --h: 150;
+}
