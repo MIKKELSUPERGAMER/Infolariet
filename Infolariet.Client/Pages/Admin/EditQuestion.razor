@@ -1,0 +1,189 @@
+@page "/admin/spoergsmaal/{QuestionID}"
+@page "/admin/stationer/{StationID}/nyt-spoergsmaal"
+@layout AdminLayout
+@using Client.IServices
+@inject NavigationManager Navigation
+
+<PageTitle>@(IsNew ? "Nyt spørgsmål" : "Ret spørgsmål")</PageTitle>
+
+@* Figma: "edit question". Samme side bruges til at rette et spørgsmål og til at lave et nyt *@
+
+<a class="a-back" href="admin/stationer/@StationID">‹ @stationName</a>
+
+<div class="a-header">
+    <h1 class="a-title">@(IsNew ? "Nyt spørgsmål" : "Ret spørgsmål")</h1>
+    <div class="a-actions">
+        <button type="button" class="a-btn a-btn-outline" @onclick="Cancel">Annuller</button>
+        <button type="button" class="a-btn a-btn-green" @onclick="Save">Gem</button>
+    </div>
+</div>
+
+@* ---------- Spørgsmålstype ---------- *@
+<section class="a-card type-picker">
+    <span class="a-label">Spørgsmålstype</span>
+    <div class="type-options">
+        @foreach (QuestionType type in questionTypes)
+        {
+            @* TODO (logik): @onclick="() => selectedType = type.Name" så man kan skifte type *@
+            <button type="button" class="type-option @(type.Name == selectedType ? "a-selected" : "")">
+                <img src="@type.Icon" alt="" />
+                <span>@type.Name</span>
+            </button>
+        }
+    </div>
+</section>
+
+@* ---------- Selve spørgsmålet ---------- *@
+<section class="a-card question-form">
+    <div class="form-main">
+        <label class="a-label" for="question-text">Spørgsmål</label>
+        @* TODO (logik): skift value="..." ud med @bind="questionText" så det man skriver gemmes i variablen *@
+        <input id="question-text" class="a-input" type="text" value="@questionText" />
+
+        <div class="read-aloud">
+            <span>Læs spørgsmålet højt for børnene</span>
+            @* TODO (logik): @onclick="() => readAloud = !readAloud" *@
+            <button type="button" class="a-toggle @(readAloud ? "a-on" : "")" aria-label="Læs højt"></button>
+        </div>
+
+        <span class="a-label answers-label">Svar · markér det rigtige</span>
+        @for (int i = 0; i < answers.Count; i++)
+        {
+            AnswerRow answer = answers[i];
+            AnswerStyle style = answerStyles[i % answerStyles.Length];
+            <div class="answer-row">
+                <span class="answer-badge" style="background-color:@style.Color">
+                    <span class="answer-badge-icon" style="-webkit-mask-image:url('/images/kids/answer-@(style.Icon).svg'); mask-image:url('/images/kids/answer-@(style.Icon).svg')"></span>
+                </span>
+
+                @* TODO (logik): @bind="answer.Text" (gør AnswerRow til en class med { get; set; } først) *@
+                <input class="a-input answer-input" type="text" value="@answer.Text" placeholder="Svar @(i + 1)" />
+
+                @* TODO (logik): @onclick som sætter Correct = true på dette svar og false på de andre *@
+                <button type="button" class="correct-mark @(answer.Correct ? "is-correct" : "")" title="Markér som det rigtige svar">
+                    @if (answer.Correct)
+                    {
+                        <img src="images/admin/check-white.svg" alt="Rigtigt svar" />
+                    }
+                </button>
+
+                @* TODO (logik): vælg et billede til svaret (bruges af "Billedvalg") *@
+                <button type="button" class="answer-image" title="Tilføj billede">
+                    <img src="images/kids/image.svg" alt="" />
+                </button>
+            </div>
+        }
+    </div>
+
+    <div class="form-side">
+        <span class="a-label">Billede</span>
+        @* TODO (logik): <InputFile> til at vælge et billede, og vis det her bagefter *@
+        <button type="button" class="image-drop">
+            <img src="images/kids/image.svg" alt="" />
+            <span>Tilføj billede</span>
+        </button>
+
+        <label class="a-label fact-label" for="fact">Vidste du? (vises efter svaret)</label>
+        <textarea id="fact" class="a-input" rows="4">@fact</textarea>
+
+        <div class="number-fields">
+            <div>
+                <label class="a-label" for="time">Tid</label>
+                <input id="time" class="a-input" type="number" min="5" value="@seconds" />
+            </div>
+            <div>
+                <label class="a-label" for="points">Point</label>
+                <input id="points" class="a-input" type="number" min="0" step="10" value="@points" />
+            </div>
+        </div>
+    </div>
+</section>
+
+@code {
+    // ===================================================================
+    //  HER SKAL DIN LOGIK STÅ
+    //  Lige nu viser siden eksempel-data, så du kan se designet.
+    // ===================================================================
+
+    // Kun én af dem er sat, afhængigt af URL'en:
+    //   /admin/spoergsmaal/{QuestionID}               -> ret et eksisterende spørgsmål
+    //   /admin/stationer/{StationID}/nyt-spoergsmaal  -> lav et nyt
+    [Parameter] public string? QuestionID { get; set; }
+    [Parameter] public string? StationID { get; set; }
+
+    private bool IsNew => QuestionID == null;
+
+    // Services du kan bruge:
+    [Inject] public IQuestionService questionService { get; set; } = default!;
+    [Inject] public IAnswerOptionService answerOptionService { get; set; } = default!;
+    [Inject] public IQuizService quizService { get; set; } = default!;
+    [Inject] public IMainPageService mainPageService { get; set; } = default!;
+
+    // ----- Det der vises på siden (eksempel-værdier) -----
+    private string stationName = "Skoven og ådalen";
+    private string selectedType = "Flere valg";
+    private string questionText = "Hvilket dyr bor i skoven?";
+    private bool readAloud = true;
+    private string fact = "Egern gemmer nødder til vinteren og glemmer tit hvor.";
+    private int seconds = 20;
+    private int points = 300;
+
+    private record AnswerRow(string Text, bool Correct);
+    private List<AnswerRow> answers = new()
+    {
+        new("Egern", true),
+        new("Fisk", false),
+        new("Ko", false),
+        new("Pingvin", false),
+    };
+
+    // ----- Faste lister til designet -----
+    private record QuestionType(string Name, string Icon);
+    private readonly QuestionType[] questionTypes =
+    {
+        new("Flere valg", "images/admin/grid.svg"),
+        new("Sandt / falsk", "images/admin/checkcross.svg"),
+        new("Billedvalg", "images/kids/image.svg"),
+        new("Sortér", "images/kids/bin-dark.svg"),
+        new("Gæt tallet", "images/admin/slider.svg"),
+    };
+
+    //samme farver og ikoner som svarknapperne på børneskærmen
+    private record AnswerStyle(string Color, string Icon);
+    private readonly AnswerStyle[] answerStyles =
+    {
+        new("#43a047", "leaf"),
+        new("#1e88e5", "drop"),
+        new("#ffc21a", "sun"),
+        new("#e5484d", "flower"),
+    };
+
+    protected override async Task OnInitializedAsync()
+    {
+        // TODO (logik):
+        // Ret et spørgsmål (IsNew == false):
+        //   var question = await questionService.GetQuestionByID(Guid.Parse(QuestionID!));
+        //   questionText = question.QuestionText;  seconds = question.QuestionTimeSeconds;  points = question.QuestionPointValue;
+        //   var options = await answerOptionService.GetAnswerOptionsByQuestionID(question.ID);
+        //   answers = options.Select(o => new AnswerRow(o.AnswerOptionText, o.Correct)).ToList();
+        //   Find også stationen (quiz -> mainPage) så stationName og "‹ Tilbage"-linket passer.
+        // Nyt spørgsmål (IsNew == true):
+        //   Start med tomme felter og 4 tomme svar.
+        await Task.CompletedTask;
+    }
+
+    private void Cancel()
+    {
+        // TODO (logik): gå tilbage til stationens spørgsmål
+        //   Navigation.NavigateTo($"admin/stationer/{StationID}");
+    }
+
+    private async Task Save()
+    {
+        // TODO (logik):
+        //   Nyt:   await questionService.AddQuestion(new QuestionDTO(...)); og AddAnswerOption for hvert svar
+        //   Ret:   await questionService.UpdateQuestion(...); og UpdateAnswerOption for hvert svar
+        //   Bagefter: gå tilbage til listen
+        await Task.CompletedTask;
+    }
+}

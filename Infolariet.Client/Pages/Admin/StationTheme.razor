@@ -1,0 +1,152 @@
+@page "/admin/stationer/{StationID}/tema"
+@layout AdminLayout
+@using Client.IServices
+@inject NavigationManager Navigation
+
+<PageTitle>Tema og skærme</PageTitle>
+
+@* Figma: "station theme". Fanen "Tema og skærme": farve, ikon, baggrund, skærm og en forhåndsvisning *@
+
+<StationHeader StationID="@StationID" StationName="@stationName" StationColor="@selectedColor" StationIcon="@selectedIcon" ActiveTab="theme">
+    <Actions>
+        <button type="button" class="a-btn a-btn-green" @onclick="Save">Gem</button>
+    </Actions>
+</StationHeader>
+
+<div class="theme-layout">
+    <section class="a-card theme-settings">
+        @* ---------- Farve ---------- *@
+        <span class="a-label">Farve</span>
+        <div class="color-options">
+            @foreach (string color in colors)
+            {
+                @* TODO (logik): @onclick="() => selectedColor = color" *@
+                <button type="button" class="color-option @(color == selectedColor ? "is-selected" : "")" style="--swatch:@color" title="@color"></button>
+            }
+        </div>
+
+        @* ---------- Ikon ---------- *@
+        <span class="a-label section-label">Ikon</span>
+        <div class="icon-options">
+            @foreach (StationIconOption icon in icons)
+            {
+                @* TODO (logik): @onclick="() => selectedIcon = icon.Name" *@
+                <button type="button" class="icon-option @(icon.Name == selectedIcon ? "is-selected" : "")" title="@icon.Name">
+                    <span class="icon-shape" style="-webkit-mask-image:url('/@icon.File'); mask-image:url('/@icon.File')"></span>
+                </button>
+            }
+        </div>
+
+        @* ---------- Baggrund ---------- *@
+        <span class="a-label section-label">Baggrund</span>
+        <div class="background-options">
+            @foreach (string background in backgrounds)
+            {
+                @* TODO (logik): @onclick="() => selectedBackground = background" *@
+                <button type="button" class="background-option">
+                    <span class="background-preview @(background == selectedBackground ? "a-selected" : "")">
+                        @if (background == "Blade")
+                        {
+                            <span class="bg-shape bg-leaf bg-shape-1"></span>
+                            <span class="bg-shape bg-leaf bg-shape-2"></span>
+                            <span class="bg-shape bg-leaf bg-shape-3"></span>
+                        }
+                        else if (background == "Bølger")
+                        {
+                            <span class="bg-shape bg-wave bg-shape-1"></span>
+                            <span class="bg-shape bg-wave bg-shape-2"></span>
+                            <span class="bg-shape bg-wave bg-shape-3"></span>
+                        }
+                    </span>
+                    <span class="background-name">@background</span>
+                </button>
+            }
+        </div>
+
+        @* ---------- Skærm ---------- *@
+        <span class="a-label section-label">Vises på skærm</span>
+        <div class="display-row">
+            <img src="images/admin/screen.svg" alt="" />
+            <span class="display-name">@screenName</span>
+            <span class="display-status @(screenOnline ? "is-online" : "")">@(screenOnline ? "Online" : "Offline")</span>
+        </div>
+        @* TODO (logik): tilføj en skærm (kræver en Screen-tabel i databasen, se samtalen om skærme) *@
+        <button type="button" class="a-link-button add-screen">+ Tilføj skærm</button>
+    </section>
+
+    @* ---------- Forhåndsvisning af start-skærmen ---------- *@
+    <section class="preview-column">
+        <span class="a-label">Forhåndsvisning</span>
+        <div class="preview" style="--preview:@selectedColor">
+            <span class="preview-circle preview-circle-1"></span>
+            <span class="preview-circle preview-circle-2"></span>
+            <span class="preview-badge">
+                <span class="preview-badge-icon" style="-webkit-mask-image:url('/@SelectedIconFile'); mask-image:url('/@SelectedIconFile')"></span>
+            </span>
+            <span class="preview-title">@quizTitle</span>
+            <span class="preview-start">Start</span>
+        </div>
+        <p class="preview-caption">Sådan ser start-skærmen ud på @(screenName.Split(" · ")[0])</p>
+    </section>
+</div>
+
+@code {
+    // ===================================================================
+    //  HER SKAL DIN LOGIK STÅ
+    //  Lige nu viser siden eksempel-data, så du kan se designet.
+    //  Forhåndsvisningen bruger selectedColor og selectedIcon, så når du får
+    //  @onclick til at ændre dem, opdaterer den sig selv.
+    // ===================================================================
+
+    [Parameter] public string StationID { get; set; } = string.Empty;
+
+    [Inject] public IMainPageService mainPageService { get; set; } = default!;
+    [Inject] public IQuizService quizService { get; set; } = default!;
+
+    // ----- Det der vises (eksempel-værdier) -----
+    private string stationName = "Skoven og ådalen";
+    private string quizTitle = "Skov-quizzen";
+    private string selectedColor = "#3e8e41";
+    private string selectedIcon = "tree";
+    private string selectedBackground = "Blade";
+    private string screenName = "Skærm 3 · Skov-hjørnet";
+    private bool screenOnline = true;
+
+    // ----- Valgmuligheder -----
+    private readonly string[] colors = { "#3e8e41", "#1e88e5", "#ef6c2e", "#00acc1", "#28508c", "#786450" };
+
+    private record StationIconOption(string Name, string File);
+    private readonly StationIconOption[] icons =
+    {
+        new("tree", "images/icons/tree.svg"),
+        new("leaf", "images/kids/answer-leaf.svg"),
+        new("fish", "images/icons/fish.svg"),
+        new("wave", "images/icons/wave.svg"),
+        new("recycle", "images/icons/recycle.svg"),
+        new("drop", "images/icons/drop.svg"),
+        new("sun", "images/kids/answer-sun.svg"),
+        new("flower", "images/kids/answer-flower.svg"),
+    };
+
+    private readonly string[] backgrounds = { "Blade", "Bølger", "Ingen" };
+
+    private string SelectedIconFile => icons.First(i => i.Name == selectedIcon).File;
+
+    protected override async Task OnInitializedAsync()
+    {
+        // TODO (logik):
+        //   var mainPage = await mainPageService.GetMainPageByID(Guid.Parse(StationID));
+        //   stationName = mainPage.MainPageTitle;  selectedColor = mainPage.MainPageColor;
+        //   var quizzes = await quizService.GetQuizzesByMainPageID(mainPage.ID);
+        //   quizTitle = quizzes.FirstOrDefault()?.QuizTitle ?? "";
+        //   (ikon og baggrund findes ikke i databasen endnu - de skal tilføjes til MainPage først)
+        await Task.CompletedTask;
+    }
+
+    private async Task Save()
+    {
+        // TODO (logik): gem farven på stationen
+        //   Lav en MainPageDTO med den nye MainPageColor og kald await mainPageService.UpdateMainPage(...)
+        await Task.CompletedTask;
+    }
+}

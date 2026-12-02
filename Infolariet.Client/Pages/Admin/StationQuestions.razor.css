@@ -1,0 +1,82 @@
+/* Figma: "question table" og "question row" (målene halveret) */
+
+.question-table {
+    max-width: 940px;
+    margin-top: 25px;
+    overflow: hidden;
+    border-radius: 14px;
+    background-color: #ffffff;
+}
+
+.question-row {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    height: 60px;
+    padding: 0 24px 0 14px;
+    border-bottom: 1px solid var(--a-line);
+}
+
+.question-row:last-child {
+    border-bottom: none;
+}
+
+.question-row:hover {
+    background-color: #fbfaf6;
+}
+
+.drag-handle {
+    width: 12px;
+    height: 20px;
+    cursor: grab;
+}
+
+.question-order {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background-color: var(--a-field);
+    color: var(--a-text);
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.question-text {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    color: var(--a-text);
+    font-size: 19px;
+    font-weight: 600;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.question-type {
+    flex-shrink: 0;
+    padding: 4px 14px;
+    border-radius: 13px;
+    background-color: var(--a-green-soft);
+    color: var(--a-green);
+    font-size: 14px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.question-meta {
+    flex-shrink: 0;
+    width: 150px;
+    color: var(--a-muted);
+    font-size: 16px;
+    text-align: right;
+    white-space: nowrap;
+}
+
+.question-edit {
+    flex-shrink: 0;
+    margin-left: 8px;
+}

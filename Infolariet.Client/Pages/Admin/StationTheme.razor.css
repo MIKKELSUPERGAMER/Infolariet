@@ -1,0 +1,288 @@
+/* Figma: "station theme" (målene halveret) */
+
+.theme-layout {
+    display: grid;
+    grid-template-columns: 500px 410px;
+    gap: 30px;
+    max-width: 940px;
+    margin-top: 25px;
+    align-items: start;
+}
+
+.section-label {
+    margin-top: 24px;
+}
+
+/* ---------- farver ---------- */
+
+.color-options {
+    display: flex;
+    gap: 16px;
+    margin-top: 6px;
+}
+
+.color-option {
+    width: 48px;
+    height: 48px;
+    padding: 0;
+    border: 4px solid #ffffff;
+    border-radius: 50%;
+    background-color: var(--swatch);
+    box-shadow: 0 0 0 2px transparent;
+    cursor: pointer;
+    transition: scale 0.15s ease;
+}
+
+.color-option:hover {
+    scale: 1.08;
+}
+
+.color-option.is-selected {
+    box-shadow: 0 0 0 3px var(--swatch);
+}
+
+/* ---------- ikoner ---------- */
+
+.icon-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-top: 6px;
+}
+
+.icon-option {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 50px;
+    height: 50px;
+    padding: 0;
+    border: none;
+    border-radius: 12px;
+    background-color: var(--a-field);
+    cursor: pointer;
+}
+
+.icon-option:hover {
+    background-color: var(--a-line);
+}
+
+/* Ikonet tegnes med en maske, så det kan farves (mørkt normalt, hvidt når valgt) */
+.icon-shape {
+    width: 28px;
+    height: 28px;
+    background-color: var(--a-text);
+    -webkit-mask-size: contain;
+    mask-size: contain;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    -webkit-mask-position: center;
+    mask-position: center;
+}
+
+.icon-option.is-selected {
+    background-color: var(--a-green);
+}
+
+.icon-option.is-selected .icon-shape {
+    background-color: #ffffff;
+}
+
+/* ---------- baggrunde ---------- */
+
+.background-options {
+    display: flex;
+    gap: 15px;
+    margin-top: 6px;
+}
+
+.background-option {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 0;
+    border: none;
+    background: none;
+    font-family: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+
+.background-preview {
+    position: relative;
+    display: block;
+    width: 140px;
+    height: 85px;
+    overflow: hidden;
+    border: 2px solid var(--a-line);
+    border-radius: 10px;
+    background-color: var(--a-page);
+}
+
+.background-option:hover .background-preview {
+    border-color: var(--a-muted);
+}
+
+.bg-shape {
+    position: absolute;
+    background-color: var(--a-green);
+    opacity: 0.25;
+    -webkit-mask-size: contain;
+    mask-size: contain;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+}
+
+.background-name {
+    color: var(--a-text);
+    font-size: 18px;
+}
+
+/* ---------- skærm ---------- */
+
+.display-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    height: 50px;
+    margin-top: 6px;
+    padding: 0 14px;
+    border-radius: 10px;
+    background-color: var(--a-field);
+}
+
+.display-row img {
+    width: 22px;
+    height: 22px;
+}
+
+.display-name {
+    flex: 1;
+    color: var(--a-text);
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.display-status {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--a-muted);
+    font-size: 16px;
+}
+
+.display-status::before {
+    content: "";
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: var(--a-muted);
+}
+
+.display-status.is-online {
+    color: var(--a-green);
+}
+
+.display-status.is-online::before {
+    background-color: var(--a-green);
+}
+
+.add-screen {
+    margin-top: 12px;
+}
+
+/* ---------- forhåndsvisning ---------- */
+
+.preview {
+    position: relative;
+    height: 230px;
+    overflow: hidden;
+    border-radius: 14px;
+    background-color: var(--a-page);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+}
+
+.preview-circle {
+    position: absolute;
+    border-radius: 50%;
+    background-color: var(--preview);
+    opacity: 0.12;
+}
+
+.preview-badge {
+    position: absolute;
+    left: 175px;
+    top: 35px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background-color: var(--preview);
+    box-shadow: 0 0 0 8px color-mix(in srgb, var(--preview) 20%, transparent);
+}
+
+.preview-badge-icon {
+    width: 35px;
+    height: 35px;
+    background-color: #ffffff;
+    -webkit-mask-size: contain;
+    mask-size: contain;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    -webkit-mask-position: center;
+    mask-position: center;
+}
+
+.preview-title {
+    position: absolute;
+    left: 0;
+    top: 110px;
+    width: 100%;
+    color: var(--a-text);
+    font-size: 29px;
+    font-weight: 700;
+    text-align: center;
+}
+
+.preview-start {
+    position: absolute;
+    left: 150px;
+    top: 160px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 110px;
+    height: 35px;
+    border-radius: 18px;
+    background-color: var(--a-green);
+    color: #ffffff;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.preview-caption {
+    margin: 12px 0 0;
+    color: var(--a-muted);
+    font-size: 18px;
+}
+
+/* Små blade/bølger i baggrunds-valgene */
+.bg-leaf {
+    -webkit-mask-image: url('/images/kids/answer-leaf.svg');
+    mask-image: url('/images/kids/answer-leaf.svg');
+}
+
+.bg-wave {
+    -webkit-mask-image: url('/images/icons/wave.svg');
+    mask-image: url('/images/icons/wave.svg');
+}
+
+.bg-shape-1 { left: 15px; top: 15px; width: 32px; height: 32px; }
+.bg-shape-2 { left: 85px; top: 45px; width: 38px; height: 38px; }
+.bg-shape-3 { left: 55px; top: 10px; width: 20px; height: 20px; }
+
+/* Cirklerne i forhåndsvisningen */
+.preview-circle-1 { left: -40px; top: -40px; width: 140px; height: 140px; }
+.preview-circle-2 { left: 300px; top: 140px; width: 160px; height: 160px; }

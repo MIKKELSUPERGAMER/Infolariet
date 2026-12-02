@@ -1,0 +1,88 @@
+@page "/admin/stationer/{StationID}"
+@layout AdminLayout
+@using Client.IServices
+@inject NavigationManager Navigation
+
+<PageTitle>Spørgsmål</PageTitle>
+
+@* Figma: "station questions". Fanen "Spørgsmål" for én station: listen over quizzens spørgsmål *@
+
+<StationHeader StationID="@StationID" StationName="@stationName" StationColor="@stationColor" ActiveTab="questions">
+    <Actions>
+        <button type="button" class="a-btn a-btn-green" @onclick="NewQuestion">+ Nyt spørgsmål</button>
+    </Actions>
+</StationHeader>
+
+<div class="question-table">
+    @foreach (QuestionRow question in questions)
+    {
+        <div class="question-row">
+            @* TODO (logik): træk-og-slip for at ændre rækkefølgen (QuestionOrder) *@
+            <img class="drag-handle" src="images/admin/drag.svg" alt="" title="Træk for at flytte" />
+
+            <span class="question-order">@question.Order</span>
+            <span class="question-text">@question.Text</span>
+            <span class="question-type">@question.Type</span>
+            <span class="question-meta">@question.Seconds sek · @question.Points point</span>
+
+            <button type="button" class="a-link-button question-edit" @onclick="() => EditQuestion(question.ID)">Ret ›</button>
+        </div>
+    }
+</div>
+
+<p class="a-hint">Træk i prikkerne for at ændre rækkefølgen børnene får spørgsmålene i</p>
+
+@code {
+    // ===================================================================
+    //  HER SKAL DIN LOGIK STÅ
+    //  Lige nu viser siden eksempel-data, så du kan se designet.
+    // ===================================================================
+
+    // StationID kommer fra URL'en: /admin/stationer/{StationID}  (det er en MainPage's ID)
+    [Parameter]
+    public string StationID { get; set; } = string.Empty;
+
+    // Services du kan bruge (de findes allerede i Client/Services):
+    [Inject] public IMainPageService mainPageService { get; set; } = default!;
+    [Inject] public IQuizService quizService { get; set; } = default!;
+    [Inject] public IQuestionService questionService { get; set; } = default!;
+
+    // Det siden viser. Erstat eksempel-værdierne med data fra API'en.
+    private string stationName = "Skoven og ådalen";
+    private string stationColor = "#3e8e41";
+
+    // En række i tabellen. Du kan også bruge QuestionDTO direkte i stedet.
+    private record QuestionRow(Guid ID, int Order, string Text, string Type, int Seconds, int Points);
+
+    private List<QuestionRow> questions = new()
+    {
+        new(Guid.NewGuid(), 1, "Hvilket dyr bor i skoven?", "Flere valg", 20, 300),
+        new(Guid.NewGuid(), 2, "Træer giver os ilt", "Sandt / falsk", 15, 100),
+        new(Guid.NewGuid(), 3, "Hvilket blad kommer fra en eg?", "Billedvalg", 20, 200),
+        new(Guid.NewGuid(), 4, "Hvor gammel kan en eg blive?", "Gæt tallet", 30, 300),
+        new(Guid.NewGuid(), 5, "Sortér det der hører til i skoven", "Sortér", 45, 400),
+        new(Guid.NewGuid(), 6, "Hvad spiser et egern?", "Flere valg", 20, 200),
+        new(Guid.NewGuid(), 7, "Svampe er planter", "Sandt / falsk", 15, 100),
+    };
+
+    protected override async Task OnInitializedAsync()
+    {
+        // TODO (logik):
+        // 1. Hent stationen:          var mainPage = await mainPageService.GetMainPageByID(Guid.Parse(StationID));
+        //                              stationName = mainPage.MainPageTitle;  stationColor = mainPage.MainPageColor;
+        // 2. Hent stationens quiz:    var quizzes = await quizService.GetQuizzesByMainPageID(mainPage.ID);
+        // 3. Hent quizzens spørgsmål: var dtos = await questionService.GetQuestionsByQuizID(quizzes[0].ID);
+        // 4. Sortér efter QuestionOrder og læg dem i "questions" (eller brug List<QuestionDTO> direkte)
+        await Task.CompletedTask;
+    }
+
+    private void NewQuestion()
+    {
+        Navigation.NavigateTo($"admin/stationer/{StationID}/nyt-spoergsmaal");
+    }
+
+    private void EditQuestion(Guid questionID)
+    {
+        Navigation.NavigateTo($"admin/spoergsmaal/{questionID}");
+    }
+}

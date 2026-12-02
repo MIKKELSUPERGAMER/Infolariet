@@ -1,5 +1,6 @@
 @page "/admin/stationer"
 @layout AdminLayout
+@inject NavigationManager Navigation
 
 <PageTitle>Stationer</PageTitle>
 
@@ -54,6 +55,9 @@
 
     private void EditStation(StationCard station)
     {
-        // TODO: gå til siden hvor stationens spørgsmål redigeres
+        // TODO (logik): når kortene kommer fra databasen, brug stationens rigtige ID:
+        //   Navigation.NavigateTo($"admin/stationer/{station.ID}");
+        // Indtil da går alle kort til eksempel-siden, så du kan se designet:
+        Navigation.NavigateTo("admin/stationer/eksempel");
     }
 }
