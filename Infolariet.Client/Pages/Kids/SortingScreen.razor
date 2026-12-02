@@ -1,0 +1,48 @@
+@page "/kids/sorter"
+@layout BlankLayout
+
+@* Figma: "question / sorting".
+   TODO: træk-og-slip og spørgsmålstypen findes ikke endnu, så skærmen viser kun designet med eksempel-data *@
+
+<KidsStage ThemeColor="#ef6c2e">
+    <QuestionBar StationName="Genbrugsbyen" StationIcon="recycle" QuestionText="Sortér affaldet i de rigtige spande" />
+
+    @for (int i = 0; i < items.Length; i++)
+    {
+        <div class="k-pos k-item" style="--x:@(670 + i * 320); --y:280; --w:260; --h:300">
+            <span class="k-item-picture"><img src="images/kids/so-image.svg" alt="" /></span>
+            <span class="k-item-label">@items[i]</span>
+        </div>
+    }
+    <div class="k-pos k-slot" style="--x:1630; --y:280; --w:260; --h:300"></div>
+
+    <p class="k-center k-hint-lg k-muted" style="--y:640">Træk tingene ned i den rigtige spand</p>
+
+    @for (int i = 0; i < bins.Length; i++)
+    {
+        Bin bin = bins[i];
+        <div class="k-pos k-bin" style="--x:@(150 + i * 580); --y:900; --w:520; --h:440; background-color:@bin.Color; color:@bin.TextColor">
+            <img src="images/kids/bin-@(bin.Icon).svg" alt="" />
+            <span class="k-bin-label">@bin.Name</span>
+        </div>
+    }
+
+    @* Tingen der er ved at blive trukket ned i en spand *@
+    <div class="k-pos k-item k-item-dragging" style="--x:2009.6; --y:540.4; --w:260; --h:300">
+        <span class="k-item-picture"><img src="images/kids/so-image.svg" alt="" /></span>
+        <span class="k-item-label">Dåse</span>
+    </div>
+</KidsStage>
+
+@code {
+    private readonly string[] items = { "Flaske", "Avis", "Æbleskrog" };
+
+    private record Bin(string Name, string Color, string TextColor, string Icon);
+    private readonly Bin[] bins =
+    {
+        new("Plast", "#1e88e5", "#ffffff", "white"),
+        new("Papir", "#ffc21a", "#1f1f1f", "dark"),
+        new("Madaffald", "#43a047", "#ffffff", "white"),
+        new("Metal", "#78828c", "#ffffff", "white"),
+    };
+}

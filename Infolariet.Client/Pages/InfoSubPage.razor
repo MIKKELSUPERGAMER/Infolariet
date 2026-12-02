@@ -1,29 +1,32 @@
-﻿@page "/infosubpage/{InfoSubPageID}"
+@page "/infosubpage/{InfoSubPageID}"
+@layout BlankLayout
 @using Client.IServices
 @inject NavigationManager Navigation
 
-@if (infoPage != null)
-{
-    <button class="btn btn-primary" @onclick="() => NavigateToInfoPage(infoPage.ID)">Tilbage</button>
-}
-else
-{
-    <p> Loading...</p>
-}
+@* Underside: samme opbygning som infosiden. Mærket i bjælken går tilbage til infosiden *@
 
-@if (infoSubPage != null)
-{
-    <div style="@($"background-color: {ColorTheme}")">
-        <h3>@infoSubPage.InfoSubPageTitle</h3>
-        <img src="@infoSubPage.InfoSubPageFilePath" />
-        <p>@infoSubPage.InfoSubPageText</p>
-    </div>
-}
-else
-{
-    <p> Loading...</p>
-}
+<KidsStage ThemeColor="@ColorTheme">
+    @if (infoSubPage == null || infoPage == null)
+    {
+        <p class="k-center k-hint k-muted" style="--y:680">Indlæser...</p>
+    }
+    else
+    {
+        <QuestionBar StationName="@infoPage.InfoPageTitle" QuestionText="@infoSubPage.InfoSubPageTitle" OnChipClick="() => NavigateToInfoPage(infoPage.ID)" />
 
+        <div class="k-pos k-image k-pop" style="--x:120; --y:280; --w:1000; --h:640; --d:150ms">
+            <QuestionImage FilePath="@infoSubPage.InfoSubPageFilePath" />
+        </div>
+
+        <div class="k-pos k-info-text k-enter" style="--x:1200; --y:280; --w:1240; --h:640; --d:250ms">
+            <p>@infoSubPage.InfoSubPageText</p>
+        </div>
+
+        <button type="button" class="k-pos k-btn k-btn-outline k-choice k-enter" style="--x:1020; --y:1070; --w:520; --h:150; --d:400ms" @onclick="() => NavigateToInfoPage(infoPage.ID)">
+            Tilbage
+        </button>
+    }
+</KidsStage>
 
 @code {
     [Inject]

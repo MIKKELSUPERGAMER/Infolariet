@@ -1,0 +1,14 @@
+@* Ramme til alle børneskærme: en 2560x1440 "scene" (som Figma-rammen) der skaleres til at fylde skærmen.
+   ThemeColor er stationens farve (MainPageColor) og bruges af chips, blade, cirkler osv. *@
+
+<div class="k-viewport" style="background-color: @Background">
+    <div class="k-stage" style="--theme: @ThemeColor; background-color: @Background">
+        @ChildContent
+    </div>
+</div>
+
+@code {
+    [Parameter] public string Background { get; set; } = "#f7f5ec";
+    [Parameter] public string ThemeColor { get; set; } = "#3e8e41";
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+}

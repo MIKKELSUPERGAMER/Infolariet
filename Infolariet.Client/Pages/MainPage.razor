@@ -1,28 +1,60 @@
 ﻿@page "/mainpage/{MainPageID}"
+@layout BlankLayout
 @using Client.IServices
 @inject NavigationManager Navigation
 
-@if (mainPage != null) //giver den en Loading "ting", fordi den loader denne side før at den før hentet mainPage data, hvilket giver en error...
-{
-    <div style="@($"background-color: {mainPage.MainPageColor}")">
-        <h3>@mainPage.MainPageTitle</h3>
-        <img src="@mainPage.MainPageFilePath"/>
-        <p>@mainPage.MainPageText</p>
-    </div>
-}
-else
-{
-    <p>Loading...</p>
-}
+@* Stationens side: billede, titel, tekst og knapper til infosiderne og quizzerne (samme stil som "station start") *@
 
-@foreach (InfoPageDTO infoPage in infoPages)
-{
-    <button class="btn btn-primary" @onclick="() => NavigateToInfoPage(infoPage.ID)">@infoPage.InfoPageTitle</button>
-}
-@foreach (QuizDTO quiz in quizzes)
-{
-    <button class="btn btn-primary" @onclick="() => NavigateToQuiz(quiz.ID)">@quiz.QuizTitle</button>
-}
+<KidsStage ThemeColor="@ColorTheme">
+    <DecoBackground />
+
+    @if (mainPage == null) //giver den en Loading "ting", fordi den loader denne side før at den før hentet mainPage data, hvilket giver en error...
+    {
+        <p class="k-center k-hint k-muted" style="--y:680">Indlæser...</p>
+    }
+    else
+    {
+        @* Stationsmærket er "Tilbage" til forsiden *@
+        <button type="button" class="k-chip k-drop-in" style="--x:80; --y:70" title="Tilbage til alle stationer" @onclick="NavigateToHome">
+            <img src="images/kids/chip-tree.svg" alt="" />
+            <span>Alle stationer</span>
+        </button>
+
+        <button type="button" class="k-pos k-speaker k-drop-in" style="--x:2360; --y:60; --w:120; --h:120" title="Læs højt" @onclick="ReadAloud">
+            <img src="images/kids/speaker.svg" alt="Læs højt" />
+        </button>
+
+        <div class="k-pos k-circle k-pop" style="--x:1100; --y:130; --w:360; --h:360; opacity:0.18"></div>
+        @if (string.IsNullOrEmpty(mainPage.MainPageFilePath))
+        {
+            <div class="k-pos k-circle k-pop" style="--x:1130; --y:160; --w:300; --h:300; --d:100ms"></div>
+            <img class="k-pos k-pop-bob" style="--x:1190; --y:220; --w:180; --h:180; --d:250ms" src="images/kids/badge-tree.svg" alt="" />
+        }
+        else
+        {
+            <div class="k-pos k-badge-photo k-pop" style="--x:1130; --y:160; --w:300; --h:300; --d:100ms">
+                <img src="@mainPage.MainPageFilePath" alt="" />
+            </div>
+        }
+
+        <h1 class="k-center k-start-title k-enter" style="--y:540; --d:200ms">@mainPage.MainPageTitle</h1>
+        <p class="k-page-text k-muted k-enter" style="--y:720; --d:300ms">@mainPage.MainPageText</p>
+
+        int buttonIndex = 0; //bruges til at knapperne kommer ind én ad gangen
+        <div class="k-choice-row" style="--y:930">
+            @foreach (InfoPageDTO infoPage in infoPages)
+            {
+                <button type="button" class="k-btn k-btn-outline k-choice k-enter" style="--d:@(400 + buttonIndex++ * 100)ms" @onclick="() => NavigateToInfoPage(infoPage.ID)">@infoPage.InfoPageTitle</button>
+            }
+            @foreach (QuizDTO quiz in quizzes)
+            {
+                <button type="button" class="k-btn k-btn-green k-choice k-pulse" style="--d:@(400 + buttonIndex++ * 100)ms" @onclick="() => NavigateToQuiz(quiz.ID)">@quiz.QuizTitle</button>
+            }
+        </div>
+
+        <p class="k-center k-hint k-muted k-enter" style="--y:1240; --d:700ms">Læs om emnet, eller prøv quizzen</p>
+    }
+</KidsStage>
 
 @code {
     [Inject]
@@ -50,6 +82,11 @@ else
         ColorTheme = mainPage.MainPageColor;
     }
 
+    private void NavigateToHome()
+    {
+        Navigation.NavigateTo("/");
+    }
+
     private void NavigateToInfoPage(Guid infoPageID)
     {
         Navigation.NavigateTo("/infopage/" + infoPageID.ToString());
@@ -58,6 +95,11 @@ else
     private void NavigateToQuiz(Guid quizID)
     {
         Navigation.NavigateTo("/quiz/" + quizID.ToString());
+    }
+
+    private void ReadAloud()
+    {
+        // TODO: læs stationens tekst højt
     }
 
     async Task GetMainPageHandler()

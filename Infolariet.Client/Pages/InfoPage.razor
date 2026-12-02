@@ -1,32 +1,41 @@
-﻿@page "/infopage/{InfoPageID}"
+@page "/infopage/{InfoPageID}"
+@layout BlankLayout
 @using Client.IServices
 @inject NavigationManager Navigation
 
-@if (mainPage != null)
-{
-    <button class="btn btn-primary" @onclick="() => NavigateToMainPage(mainPage.ID)">Tilbage</button>
-}
-else
-{
-    <p> Loading...</p>
-}
-@if (infoPage != null)
-{
-    <div style="@($"background-color: {ColorTheme}")">
-        <h3>@infoPage.InfoPageTitle</h3>
-        <img src="@infoPage.InfoPageFilePath"/>
-        <p>@infoPage.InfoPageText</p>
-    </div>
-}
-else
-{
-    <p> Loading...</p>
-}
+@* Infoside: hvid bjælke øverst (som på spørgsmålene), billede til venstre, tekst til højre og knapper til undersiderne *@
 
-@foreach (InfoSubPageDTO infoSubPage in infoSubPages)
-{
-    <button class="btn btn-primary" @onclick="() => NavigateToInfoSubPage(infoSubPage.ID)">@infoSubPage.InfoSubPageTitle</button>
-}
+<KidsStage ThemeColor="@ColorTheme">
+    @if (infoPage == null || mainPage == null)
+    {
+        <p class="k-center k-hint k-muted" style="--y:680">Indlæser...</p>
+    }
+    else
+    {
+        @* Stationsmærket i bjælken er "Tilbage" til stationen *@
+        <QuestionBar StationName="@mainPage.MainPageTitle" QuestionText="@infoPage.InfoPageTitle" OnChipClick="() => NavigateToMainPage(mainPage.ID)" />
+
+        <div class="k-pos k-image k-pop" style="--x:120; --y:280; --w:1000; --h:640; --d:150ms">
+            <QuestionImage FilePath="@infoPage.InfoPageFilePath" />
+        </div>
+
+        <div class="k-pos k-info-text k-enter" style="--x:1200; --y:280; --w:1240; --h:640; --d:250ms">
+            <p>@infoPage.InfoPageText</p>
+        </div>
+
+        @if (infoSubPages.Count > 0)
+        {
+            <p class="k-center k-info-heading k-muted k-enter" style="--y:990; --d:350ms">Læs mere</p>
+            <div class="k-choice-row" style="--y:1070">
+                @for (int i = 0; i < infoSubPages.Count; i++)
+                {
+                    InfoSubPageDTO infoSubPage = infoSubPages[i];
+                    <button type="button" class="k-btn k-btn-theme k-choice k-enter" style="--d:@(450 + i * 100)ms" @onclick="() => NavigateToInfoSubPage(infoSubPage.ID)">@infoSubPage.InfoSubPageTitle</button>
+                }
+            </div>
+        }
+    }
+</KidsStage>
 
 @code {
     [Inject]

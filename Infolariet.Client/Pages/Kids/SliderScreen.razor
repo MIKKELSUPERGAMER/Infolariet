@@ -1,0 +1,57 @@
+@page "/kids/gaet-tallet"
+@layout BlankLayout
+
+@* Figma: "question / slider".
+   Slideren virker (træk dråben), men "Svar" gør ikke noget endnu.
+   TODO: spørgsmålstypen og det rigtige tal findes ikke i databasen endnu, så skærmen bruger eksempel-data *@
+
+<KidsStage ThemeColor="#00acc1">
+    <QuestionBar StationName="Drikkevand" StationIcon="drop" QuestionText="Hvor mange liter vand bruger du i et bad?" TextSize="64" />
+
+    <div class="k-pos k-value-pill" style="--x:1070; --y:330; --w:420; --h:150">@Value liter</div>
+
+    @for (int i = 0; i < DropCount; i++)
+    {
+        if (i < FilledDrops)
+        {
+            <span class="k-pos k-mask k-drop-on" style="--x:@(780 + i * 130); --y:560; --w:90; --h:90"></span>
+        }
+        else
+        {
+            <img class="k-pos" style="--x:@(780 + i * 130); --y:560; --w:90; --h:90" src="images/kids/slider-drop-off.svg" alt="" />
+        }
+    }
+
+    <div class="k-pos k-track" style="--x:380; --y:860; --w:1800; --h:28"></div>
+    <div class="k-pos k-track-fill" style="--x:380; --y:860; --w:@FillWidth; --h:28"></div>
+    <div class="k-pos k-knob" style="--x:@(380 + FillWidth - 60); --y:814; --w:120; --h:120">
+        <img src="images/kids/slider-knob-drop.svg" alt="" />
+    </div>
+    <input class="k-pos k-range" type="range" min="0" max="@Max" step="5" aria-label="Antal liter"
+           style="--x:320; --y:814; --w:1920; --h:120"
+           @bind="Value" @bind:event="oninput" />
+
+    <p class="k-pos k-slider-label k-muted" style="--x:380; --y:960; --w:300; --h:48">0</p>
+    <p class="k-pos k-slider-label k-muted" style="--x:1880; --y:960; --w:300; --h:48; text-align:right">@Max liter</p>
+
+    <p class="k-center k-hint-lg k-muted" style="--y:1040">Træk dråben for at gætte</p>
+
+    <button type="button" class="k-pos k-btn k-btn-green k-answer-button" style="--x:1020; --y:1160; --w:520; --h:150" @onclick="Answer">
+        Svar
+    </button>
+</KidsStage>
+
+@code {
+    private const int Max = 200;
+    private const int DropCount = 8;
+
+    private int Value { get; set; } = 60;
+
+    private int FillWidth => 1800 * Value / Max; //heltal, så CSS'en ikke får komma-decimaler (dansk kultur)
+    private int FilledDrops => (int)Math.Ceiling(DropCount * (double)Value / Max);
+
+    private void Answer()
+    {
+        // TODO: sammenlign med det rigtige tal og vis feedback-skærmen
+    }
+}

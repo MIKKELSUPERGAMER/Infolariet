@@ -1,55 +1,79 @@
 ﻿@page "/question/{QuestionID}"
+@layout BlankLayout
 @using Client.IServices
 @inject NavigationManager Navigation
 
-<p>Score: @ScoreService.Score</p>
+@* Figma: "question / multiple choice" og, når der er præcis 2 svar, "question / true or false" *@
 
-@if (quiz != null)
+@if (question == null || quiz == null)
 {
-    <button class="btn btn-primary" @onclick="() => NavigateToQuiz(quiz.ID)">Tilbage</button>
+    <KidsStage>
+        <p class="k-center k-hint k-muted" style="--y:680">Indlæser...</p>
+    </KidsStage>
+}
+else if (IsAnswerSelected && selectedAnswer != null)
+{
+    <FeedbackScreen IsCorrect="selectedAnswer.Correct"
+                    Points="question.QuestionPointValue"
+                    CorrectAnswer="@answerOptions.FirstOrDefault(a => a.Correct)?.AnswerOptionText"
+                    NextLabel="@(nextQuestion != null ? "Næste" : "Færdig")"
+                    OnNext="NavigateToNextQuestion" />
 }
 else
 {
-    <p> Loading...</p>
-}
+    @* @key: et nyt spørgsmål tegnes helt forfra, så animationerne kører igen *@
+    <KidsStage @key="question.ID" ThemeColor="@ColorTheme">
+        <QuestionBar StationName="@(mainPage?.MainPageTitle)" QuestionText="@question.QuestionText" OnChipClick="() => NavigateToQuiz(quiz.ID)" />
 
-@if (question != null)
-{
-    <div style="@($"background-color: {ColorTheme}")">
-        <p>Spørgsmål @question.QuestionOrder ud af @questions.Count</p>
-        <h3>@question.QuestionText</h3>
-        <img src="@question.QuestionFilePath" />
-    </div>
-}
-else
-{
-    <p> Loading...</p>
-}
+        @if (IsTrueFalse)
+        {
+            <ProgressLeaves Done="question.QuestionOrder" Total="questions.Count" Top="260" />
 
-<p>@Result</p>
+            <div class="k-pos k-image k-pop" style="--x:730; --y:250; --w:1100; --h:520; --d:150ms">
+                <QuestionImage FilePath="@question.QuestionFilePath" />
+            </div>
 
-@foreach (AnswerOptionDTO answerOption in answerOptions)
-{
-    if (IsAnswerSelected == false)
-    {
-        <button class="btn btn-primary" @onclick="() => SelectAnswerOption(answerOption)">@answerOption.AnswerOptionText</button>
-    }
-    else
-    {
-        <button class="btn btn-primary" disabled>@answerOption.AnswerOptionText</button>
-    }
-}
+            <div class="k-answers">
+                @for (int i = 0; i < answerOptions.Count; i++)
+                {
+                    AnswerOptionDTO answerOption = answerOptions[i];
+                    bool isFirst = i == 0;
+                    <button type="button" class="k-answer k-answer-big k-enter" style="--d:@(300 + i * 100)ms; background-color:@(isFirst ? "#43a047" : "#e5484d")" @onclick="() => SelectAnswerOption(answerOption)">
+                        <span class="k-answer-badge">
+                            <img src="images/kids/answer-@(isFirst ? "check" : "cross").svg" alt="" />
+                        </span>
+                        <span>@answerOption.AnswerOptionText</span>
+                    </button>
+                }
+            </div>
+        }
+        else
+        {
+            <div class="k-pos k-timer k-pop" style="--x:160; --y:390; --w:240; --h:240; --d:150ms">@question.QuestionTimeSeconds</div>
+            <p class="k-timer-label k-muted k-enter" style="--d:250ms">sekunder</p>
 
-@if (IsAnswerSelected == true)
-{
-    @if (nextQuestion != null)
-    {
-        <button class="btn btn-primary" @onclick="() => NavigateToNextQuestion()">Næste spørgsmål</button>
-    }
-    else
-    {
-        <button class="btn btn-primary" @onclick="() => NavigateToNextQuestion()">Færdiggør Quiz</button>
-    }
+            <p class="k-points k-enter" style="--d:200ms">@question.QuestionPointValue point</p>
+            <ProgressLeaves Done="question.QuestionOrder" Total="questions.Count" Top="490" />
+
+            <div class="k-pos k-image k-pop" style="--x:830; --y:260; --w:900; --h:500; --d:150ms">
+                <QuestionImage FilePath="@question.QuestionFilePath" />
+            </div>
+
+            <div class="k-answers">
+                @for (int i = 0; i < answerOptions.Count; i++)
+                {
+                    AnswerOptionDTO answerOption = answerOptions[i];
+                    AnswerStyle style = AnswerStyles[i % AnswerStyles.Length];
+                    <button type="button" class="k-answer k-enter" style="--d:@(300 + i * 80)ms; background-color:@style.Color; color:@style.TextColor" @onclick="() => SelectAnswerOption(answerOption)">
+                        <span class="k-answer-badge">
+                            <img src="images/kids/answer-@(style.Icon).svg" alt="" />
+                        </span>
+                        <span>@answerOption.AnswerOptionText</span>
+                    </button>
+                }
+            </div>
+        }
+    </KidsStage>
 }
 
 @code {
@@ -78,6 +102,21 @@ else
     List<QuestionDTO> questions = new List<QuestionDTO>();
     List<AnswerOptionDTO> answerOptions = new List<AnswerOptionDTO>();
     QuizDTO quiz { get; set; }
+    MainPageDTO? mainPage { get; set; } //bruges til stationens navn i toppen
+    AnswerOptionDTO? selectedAnswer { get; set; } //det svar barnet valgte, bruges af feedback-skærmen
+
+    //farver og ikoner til svarknapperne i rækkefølge (Figma: grøn/blad, blå/dråbe, gul/sol, rød/blomst)
+    private record AnswerStyle(string Color, string TextColor, string Icon);
+    private static readonly AnswerStyle[] AnswerStyles =
+    {
+        new("#43a047", "#ffffff", "leaf"),
+        new("#1e88e5", "#ffffff", "drop"),
+        new("#ffc21a", "#1f1f1f", "sun"),
+        new("#e5484d", "#ffffff", "flower"),
+    };
+
+    //præcis 2 svar = sandt/falsk-layoutet
+    private bool IsTrueFalse => answerOptions.Count == 2;
 
     protected override async Task OnInitializedAsync()
     {
@@ -92,6 +131,8 @@ else
     {
         await OnInitializedAsync();
         IsAnswerSelected = false;
+        selectedAnswer = null;
+        Result = "Du har ikke svaret endnu";
     }
 
     private void NavigateToQuiz(Guid quizID)
@@ -107,13 +148,14 @@ else
         }
         else
         {
-            Navigation.NavigateTo("/hiscoreentryform/" + quiz.ID);
+            Navigation.NavigateTo("/quizslut/" + quiz.ID); //slut-skærmen (mærket), derfra går "Færdig" videre til hiscore-formularen
         }
     }
 
     async Task SelectAnswerOption(AnswerOptionDTO answerOption)
     {
         IsAnswerSelected = true;
+        selectedAnswer = answerOption;
         if (answerOption.Correct == true)
         {
             Result = "Du har svaret korrekt!";
@@ -157,6 +199,7 @@ else
 
     async Task GetColorThemeHandler()
     {
-        ColorTheme = (await mainPageService.GetMainPageByID((await quizService.GetQuizByID((await questionService.GetQuestionByID(Guid.Parse(QuestionID))).QuizID)).MainPageID)).MainPageColor;
+        mainPage = await mainPageService.GetMainPageByID((await quizService.GetQuizByID((await questionService.GetQuestionByID(Guid.Parse(QuestionID))).QuizID)).MainPageID);
+        ColorTheme = mainPage.MainPageColor;
     }
 }

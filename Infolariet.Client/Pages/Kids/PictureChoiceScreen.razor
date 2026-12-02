@@ -1,0 +1,29 @@
+@page "/kids/billedvalg"
+@layout BlankLayout
+
+@* Figma: "question / picture choice".
+   TODO: databasen har endnu ingen spørgsmålstype eller billeder på svarene, så skærmen bruger eksempel-data fra designet *@
+
+<KidsStage ThemeColor="#1e88e5">
+    <QuestionBar StationName="Fjord & Hav" StationIcon="fish" QuestionText="Hvilket dyr lever i fjorden?" />
+
+    <ProgressLeaves Done="3" Total="5" Top="240" />
+
+    @for (int i = 0; i < pictures.Length; i++)
+    {
+        string picture = pictures[i];
+        <button type="button" class="k-pos k-picture-card @(selected == picture ? "k-selected" : "")" style="--x:@(120 + i * 800); --y:340; --w:720; --h:880" @onclick="() => selected = picture">
+            <span class="k-picture">
+                <img src="images/kids/pc-image.svg" alt="" />
+            </span>
+            <span class="k-picture-label">@picture</span>
+        </button>
+    }
+
+    <p class="k-center k-hint-lg k-muted" style="--y:1290">Tryk på det rigtige billede</p>
+</KidsStage>
+
+@code {
+    private readonly string[] pictures = { "Krabbe", "Kamel", "Ugle" };
+    private string? selected;
+}
