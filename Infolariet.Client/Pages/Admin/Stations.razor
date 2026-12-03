@@ -1,6 +1,8 @@
 @page "/admin/stationer"
 @layout AdminLayout
 @inject NavigationManager Navigation
+@using Client.IServices
+@inject IMainPageService mainPageService
 
 <PageTitle>Stationer</PageTitle>
 
@@ -38,23 +40,26 @@
     // TODO: hent stationerne fra API'en (IMainPageService) i stedet for testdata.
     private record StationCard(string Name, int QuestionCount, string Screen, bool IsActive, string Color, string Icon);
 
-    private List<StationCard> stations = new()
+    private List<MainPageDTO> stations = new();
+
+    protected override async Task OnInitializedAsync()
     {
-        new("Skoven og ådalen", 7, "Skærm 3", true, "#3e8e41", "tree"),
-        new("Fjord & Hav", 6, "Skærm 1", true, "#1e88e5", "fish"),
-        new("Genbrugsbyen", 7, "Skærm 5", true, "#ef6c2e", "recycle"),
-        new("Drikkevand", 5, "Skærm 2", true, "#00acc1", "drop"),
-        new("Plast i havet", 2, "Ingen skærm", false, "#28508c", "wave"),
-        new("Kloakken", 0, "Ingen skærm", false, "#786450", "drop"),
-    };
+        await LoadStations();
+    }
+
+    private async Task LoadStations()
+    {
+        stations = await mainPageService.GetAllMainPages();
+    }
 
     private void NewStation()
     {
         // TODO: opret ny station
     }
 
-    private void EditStation(StationCard station)
+    private void EditStation(MainPageDTO station)
     {
+        Navigation.NavigateTo($"admin/station/{station.ID}");
         // TODO (logik): når kortene kommer fra databasen, brug stationens rigtige ID:
         //   Navigation.NavigateTo($"admin/stationer/{station.ID}");
         // Indtil da går alle kort til eksempel-siden, så du kan se designet:
