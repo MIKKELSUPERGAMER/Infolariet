@@ -29,5 +29,16 @@ namespace Infolariet.Shared.DTOMapper
                 quizDTO.MainPageID
                 );
         }
+
+        public static Quiz DTOToQuizUpdate(QuizDTO quizDTO)
+        {
+            return Quiz.UpdateQuiz(
+                quizDTO.ID,
+                quizDTO.QuizTitle,
+                quizDTO.QuizText,
+                quizDTO.QuizFilePath,
+                quizDTO.MainPageID
+                );
+        }
     }
 }

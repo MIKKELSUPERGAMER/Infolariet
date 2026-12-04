@@ -26,5 +26,15 @@ namespace Infolariet.Shared.DTOMapper
                 answerOptionDTO.QuestionID
                 );
         }
+
+        public static AnswerOption DTOToAnswerOptionUpdate(AnswerOptionDTO answerOptionDTO)
+        {
+            return AnswerOption.UpdateAnswerOption(
+                answerOptionDTO.ID,
+                answerOptionDTO.AnswerOptionText,
+                answerOptionDTO.Correct,
+                answerOptionDTO.QuestionID
+                );
+        }
     }
 }

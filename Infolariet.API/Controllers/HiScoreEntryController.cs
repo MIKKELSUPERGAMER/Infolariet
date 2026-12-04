@@ -52,12 +52,12 @@ namespace Infolariet.API.Controllers
         }
 
         //UPDATE
-        [HttpPut]
+        /*[HttpPut] MAN SKAL UMIDDELBART IKKE KUNNE OPDATERE EN HIGHSCORE ENTRY!
         [EndpointSummary("Summary: Updates the HiScoreEntry with the ID specified in the JSON body.")]
-        public void Update(HiScoreEntryDTO hiScoreEntry)
+        public async Task Update(HiScoreEntryDTO hiScoreEntry)
         {
-            _hiScoreEntryRepository.UpdateHiScoreEntryAsync(HiScoreEntryDTOMapper.DTOToHiScoreEntry(hiScoreEntry));
-        }
+            await _hiScoreEntryRepository.UpdateHiScoreEntryAsync(HiScoreEntryDTOMapper.DTOToHiScoreEntryUpdate(hiScoreEntry));
+        }*/
 
         //DELETE
         [HttpDelete("{id}")]

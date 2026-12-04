@@ -25,5 +25,14 @@ namespace Infolariet.Domain.Entity
         {
             return new AnswerOption(answerOptionText, correct, questionID);
         }
+
+        public static AnswerOption UpdateAnswerOption(Guid id, string answerOptionText, bool correct, Guid questionID)
+        {
+            var answerOption = new AnswerOption(answerOptionText, correct, questionID)
+            {
+                ID = id
+            };
+            return answerOption;
+        }
     }
 }

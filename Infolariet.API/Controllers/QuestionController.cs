@@ -54,9 +54,9 @@ namespace Infolariet.API.Controllers
         //UPDATE
         [HttpPut]
         [EndpointSummary("Summary: Updates the Question with the ID specified in the JSON body.")]
-        public void Update(QuestionDTO question)
+        public async Task Update(QuestionDTO question)
         {
-            _questionRepository.UpdateQuestionAsync(QuestionDTOMapper.DTOToQuestion(question));
+            await _questionRepository.UpdateQuestionAsync(QuestionDTOMapper.DTOToQuestionUpdate(question));
         }
 
         //DELETE

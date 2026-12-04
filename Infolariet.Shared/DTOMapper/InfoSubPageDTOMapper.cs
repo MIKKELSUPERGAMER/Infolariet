@@ -27,5 +27,16 @@ namespace Infolariet.Shared.DTOMapper
                 infoSubPageDTO.InfoPageID
                 );
         }
+
+        public static InfoSubPage DTOToInfoSubPageUpdate(InfoSubPageDTO infoSubPageDTO)
+        {
+            return InfoSubPage.UpdateInfoSubPage(
+                infoSubPageDTO.ID,
+                infoSubPageDTO.InfoSubPageTitle,
+                infoSubPageDTO.InfoSubPageText,
+                infoSubPageDTO.InfoSubPageFilePath,
+                infoSubPageDTO.InfoPageID
+                );
+        }
     }
 }

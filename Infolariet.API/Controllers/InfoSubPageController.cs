@@ -54,9 +54,9 @@ namespace Infolariet.API.Controllers
         //UPDATE
         [HttpPut]
         [EndpointSummary("Summary: Updates the InfoSubPage with the ID specified in the JSON body.")]
-        public void Update(InfoSubPageDTO infoSubPage)
+        public async Task Update(InfoSubPageDTO infoSubPage)
         {
-            _infoSubPageRepository.UpdateInfoSubPageAsync(InfoSubPageDTOMapper.DTOToInfoSubPage(infoSubPage));
+            await _infoSubPageRepository.UpdateInfoSubPageAsync(InfoSubPageDTOMapper.DTOToInfoSubPageUpdate(infoSubPage));
         }
 
         //DELETE

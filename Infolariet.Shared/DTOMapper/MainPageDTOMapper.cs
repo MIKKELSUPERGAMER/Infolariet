@@ -28,5 +28,16 @@ namespace Infolariet.Shared.DTOMapper
                 mainPageDTO.MainPageText
                 );
         }
+
+        public static MainPage DTOToMainPageUpdate(MainPageDTO mainPageDTO)
+        {
+            return MainPage.UpdateMainPage(
+                mainPageDTO.ID,
+                mainPageDTO.MainPageTitle,
+                mainPageDTO.MainPageText,
+                mainPageDTO.MainPageFilePath,
+                mainPageDTO.MainPageColor
+                );
+        }
     }
 }

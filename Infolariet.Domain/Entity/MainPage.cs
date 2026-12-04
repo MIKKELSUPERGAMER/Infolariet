@@ -28,5 +28,14 @@ namespace Infolariet.Domain.Entity
         {
             return new MainPage(mainPageTitle, mainPageText);
         }
+
+        public static MainPage UpdateMainPage(Guid id, string mainPageTitle, string mainPageText, string mainPageFilePath, string mainPageColor)
+        {
+            var mainPage = new MainPage(mainPageTitle, mainPageText)
+            {
+                ID = id
+            };
+            return mainPage;
+        }
     }
 }

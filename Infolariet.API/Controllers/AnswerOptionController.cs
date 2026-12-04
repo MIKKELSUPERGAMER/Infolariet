@@ -54,9 +54,9 @@ namespace Infolariet.API.Controllers
         //UPDATE
         [HttpPut]
         [EndpointSummary("Summary: Updates the AnswerOption with the ID specified in the JSON body.")]
-        public void Update(AnswerOptionDTO answerOption)
+        public async Task Update(AnswerOptionDTO answerOption)
         {
-            _answerOptionRepository.UpdateAnswerOptionAsync(AnswerOptionDTOMapper.DTOToAnswerOption(answerOption));
+            await _answerOptionRepository.UpdateAnswerOptionAsync(AnswerOptionDTOMapper.DTOToAnswerOptionUpdate(answerOption));
         }
 
         //DELETE

@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Runtime.CompilerServices;
 using System.Text;
 
 namespace Infolariet.Domain.Entity
@@ -28,6 +29,15 @@ namespace Infolariet.Domain.Entity
         public static Quiz Create(string quizTitle, string quizText, Guid mainPageID)
         {
             return new Quiz(quizTitle, quizText, mainPageID);
+        }
+
+        public static Quiz UpdateQuiz(Guid id, string quizTitle, string quizText, string quizFilePath, Guid mainPageID)
+        {
+            var quiz = new Quiz(quizTitle, quizText, mainPageID)
+            {
+                ID = id
+            };
+            return quiz;
         }
     }
 }

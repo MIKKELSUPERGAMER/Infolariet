@@ -33,5 +33,14 @@ namespace Infolariet.Domain.Entity
         {
             return new Question(questionText, questionOrder, quizID);
         }
+
+        public static Question UpdateQuestion(Guid id, string questionText, string questionFilePath, int questionTimeSeconds, int questionOrder, int questionPointValue, Guid quizID)
+        {
+            var question = new Question(questionText, questionOrder, quizID)
+            {
+                ID = id
+            };
+            return question;
+        }
     }
 }
