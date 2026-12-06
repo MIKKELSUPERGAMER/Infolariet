@@ -1,7 +1,176 @@
 ﻿@page "/infopage/edit/{InfoPageID}/"
+@page "/admin/infosider/{InfoPageID}"
+@page "/admin/stationer/{StationID}/ny-infoside"
+@layout AdminLayout
+@using Client.IServices
+@inject NavigationManager Navigation
 
-<h3>InfoPageEdit</h3>
+<PageTitle>@(IsNew ? "Ny infoside" : "Ret infoside")</PageTitle>
+
+@* Ret en infoside (InfoPage) eller lav en ny. Samme opbygning som "edit question":
+   felterne til venstre, billedet til højre, og undersiderne nedenunder. *@
+
+<a class="a-back" href="admin/stationer/@stationID/infosider">‹ @stationName</a>
+
+<div class="a-header">
+    <h1 class="a-title">@(IsNew ? "Ny infoside" : "Ret infoside")</h1>
+    <div class="a-actions">
+        <button type="button" class="a-btn a-btn-outline" @onclick="Cancel">Annuller</button>
+        <button type="button" class="a-btn a-btn-green" @onclick="Save">Gem</button>
+    </div>
+</div>
+
+<section class="a-card a-section a-form">
+    <div>
+        <div class="a-field">
+            <label class="a-label" for="info-title">Titel</label>
+            @* TODO (logik): skift value="..." ud med @bind="title" *@
+            <input id="info-title" class="a-input" type="text" value="@title" placeholder="Fx Træerne i skoven" />
+        </div>
+
+        <div class="a-field">
+            <label class="a-label" for="info-text">Tekst</label>
+            @* TODO (logik): @bind="text" *@
+            <textarea id="info-text" class="a-input" rows="7" placeholder="Det børnene skal læse">@text</textarea>
+        </div>
+    </div>
+
+    <div>
+        <span class="a-label">Billede</span>
+        @* TODO (logik): <InputFile> til at vælge et billede (InfoPageFilePath) *@
+        <button type="button" class="a-image-drop">
+            @if (string.IsNullOrEmpty(imagePath))
+            {
+                <img src="images/kids/image.svg" alt="" />
+                <span>Tilføj billede</span>
+            }
+            else
+            {
+                <img class="image-preview" src="@imagePath" alt="" />
+            }
+        </button>
+    </div>
+</section>
+
+@if (!IsNew)
+{
+    @* ---------- Undersider ---------- *@
+    <section class="a-card a-section">
+        <div class="section-header">
+            <h2 class="a-section-title">Undersider</h2>
+            <button type="button" class="a-link-button" @onclick="NewSubPage">+ Ny underside</button>
+        </div>
+
+        <div class="a-list sub-list">
+            @if (subPages.Count == 0)
+            {
+                <p class="a-list-empty">Ingen undersider endnu</p>
+            }
+
+            @foreach (SubPageRow subPage in subPages)
+            {
+                <div class="a-list-row">
+                    <img class="sub-icon" src="images/admin/page.svg" alt="" />
+                    <span class="a-list-main">
+                        <span class="a-list-title">@subPage.Title</span>
+                        <span class="a-list-meta sub-text">@subPage.Text</span>
+                    </span>
+                    <button type="button" class="a-link-button" @onclick="() => EditSubPage(subPage.ID)">Ret ›</button>
+                </div>
+            }
+        </div>
+    </section>
+
+    <div class="danger-zone">
+        @* TODO (logik): spørg "Er du sikker?" og kald await infoPageService.DeleteInfoPage(...)
+           Undersiderne slettes automatisk med (cascade delete i databasen) *@
+        <button type="button" class="a-btn a-btn-danger" @onclick="Delete">Slet infoside</button>
+    </div>
+}
 
 @code {
+    // ===================================================================
+    //  HER SKAL DIN LOGIK STÅ
+    //  Lige nu viser siden eksempel-data, så du kan se designet.
+    // ===================================================================
 
+    // Kun én af dem er sat, afhængigt af URL'en:
+    //   /admin/infosider/{InfoPageID}            -> ret en eksisterende infoside
+    //   /admin/stationer/{StationID}/ny-infoside -> lav en ny på stationen
+    [Parameter] public string? InfoPageID { get; set; }
+    [Parameter] public string? StationID { get; set; }
+
+    private bool IsNew => InfoPageID == null;
+
+    [Inject] public IInfoPageService infoPageService { get; set; } = default!;
+    [Inject] public IInfoSubPageService infoSubPageService { get; set; } = default!;
+    [Inject] public IMainPageService mainPageService { get; set; } = default!;
+
+    // Det siden viser (eksempel-værdier)
+    private string stationID = "eksempel";
+    private string stationName = "Skoven og ådalen";
+    private string title = "Træerne i skoven";
+    private string text = "Bøg, eg og birk er de mest almindelige træer i Danmark. Et stort træ kan give ilt nok til fire mennesker!";
+    private string imagePath = "images/jotchua.jpg";
+
+    private record SubPageRow(Guid ID, string Title, string Text);
+
+    private List<SubPageRow> subPages = new()
+    {
+        new(Guid.NewGuid(), "Bøgen", "Bøgen er Danmarks nationaltræ."),
+        new(Guid.NewGuid(), "Egen", "En eg kan blive over 1000 år gammel."),
+        new(Guid.NewGuid(), "Birken", "Birken har hvid bark."),
+    };
+
+    protected override async Task OnParametersSetAsync()
+    {
+        if (IsNew)
+        {
+            stationID = StationID ?? stationID;
+            title = string.Empty;
+            text = string.Empty;
+            imagePath = string.Empty;
+            subPages.Clear();
+        }
+
+        // TODO (logik):
+        // Ret:  var infoPage = await infoPageService.GetInfoPageByID(Guid.Parse(InfoPageID!));
+        //       title = infoPage.InfoPageTitle;  text = infoPage.InfoPageText;  imagePath = infoPage.InfoPageFilePath;
+        //       stationID = infoPage.MainPageID.ToString();
+        //       subPages = await infoSubPageService.GetInfoSubPagesByInfoPageID(infoPage.ID)  (eller brug InfoSubPageDTO direkte)
+        // Begge: var mainPage = await mainPageService.GetMainPageByID(Guid.Parse(stationID));  stationName = mainPage.MainPageTitle;
+        await Task.CompletedTask;
+    }
+
+    private async Task Save()
+    {
+        // TODO (logik):
+        // Ny:  new InfoPageDTO(Guid.Empty, title, text, imagePath, Guid.Parse(stationID), new List<InfoSubPage>())
+        //      og await infoPageService.AddInfoPage(dto)
+        // Ret: samme DTO men med det rigtige ID og await infoPageService.UpdateInfoPage(dto)
+        //      (PUT virker ikke endnu i API'en, se samtalen om PUT-fejlen)
+        await Task.CompletedTask;
+        Navigation.NavigateTo($"admin/stationer/{stationID}/infosider");
+    }
+
+    private void Cancel()
+    {
+        Navigation.NavigateTo($"admin/stationer/{stationID}/infosider");
+    }
+
+    private async Task Delete()
+    {
+        await Task.CompletedTask;
+        Navigation.NavigateTo($"admin/stationer/{stationID}/infosider");
+    }
+
+    private void NewSubPage()
+    {
+        Navigation.NavigateTo($"admin/infosider/{InfoPageID}/ny-underside");
+    }
+
+    private void EditSubPage(Guid subPageID)
+    {
+        Navigation.NavigateTo($"admin/undersider/{subPageID}");
+    }
 }

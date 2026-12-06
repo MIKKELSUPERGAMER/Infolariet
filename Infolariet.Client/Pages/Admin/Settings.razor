@@ -1,0 +1,146 @@
+@page "/admin/indstillinger"
+@layout AdminLayout
+@using Client.IServices
+
+<PageTitle>Indstillinger</PageTitle>
+
+@* Menupunktet "Indstillinger" i sidebaren: adgangskode, hvordan skærmene opfører sig, og highscores *@
+
+<div class="a-header">
+    <div>
+        <h1 class="a-title">Indstillinger</h1>
+        <p class="a-subtitle">Gælder for hele udstillingen</p>
+    </div>
+    <div class="a-actions">
+        <button type="button" class="a-btn a-btn-green" @onclick="Save">Gem</button>
+    </div>
+</div>
+
+@* ---------- Skærmene ---------- *@
+<section class="a-card a-section">
+    <h2 class="a-section-title">Skærmene</h2>
+
+    <div class="a-setting">
+        <span class="a-setting-text">
+            Gå tilbage til start efter
+            <small>Hvis ingen har rørt skærmen i så lang tid</small>
+        </span>
+        @* TODO (logik): @bind="idleSeconds" *@
+        <div class="number-with-unit">
+            <input class="a-input" type="number" min="10" step="10" value="@idleSeconds" />
+            <span>sek</span>
+        </div>
+    </div>
+
+    <div class="a-setting">
+        <span class="a-setting-text">
+            Læs spørgsmål højt som standard
+            <small>Børnene kan altid trykke på højttaleren selv</small>
+        </span>
+        @* TODO (logik): @onclick="() => readAloud = !readAloud" *@
+        <button type="button" class="a-toggle @(readAloud ? "a-on" : "")" aria-label="Læs højt"></button>
+    </div>
+
+    <div class="a-setting">
+        <span class="a-setting-text">
+            Vis highscore efter quizzen
+            <small>Børnene kan skrive deres navn på listen</small>
+        </span>
+        @* TODO (logik): @onclick="() => showHiScores = !showHiScores" *@
+        <button type="button" class="a-toggle @(showHiScores ? "a-on" : "")" aria-label="Vis highscore"></button>
+    </div>
+</section>
+
+@* ---------- Highscores ---------- *@
+<section class="a-card a-section">
+    <h2 class="a-section-title">Highscores</h2>
+
+    <div class="a-list">
+        @foreach (HiScoreSummary quiz in hiScores)
+        {
+            <div class="a-list-row">
+                <span class="quiz-color" style="background-color:@quiz.Color"></span>
+                <span class="a-list-main">
+                    <span class="a-list-title">@quiz.QuizTitle</span>
+                    <span class="a-list-meta">@quiz.Count navne på listen · bedste: @quiz.Best point</span>
+                </span>
+                <a class="a-link-button" href="admin/quiz/@quiz.QuizID">Se listen ›</a>
+                @* TODO (logik): slet alle HiScoreEntries for quizzen (spørg "Er du sikker?" først) *@
+                <button type="button" class="a-btn a-btn-danger a-btn-small" @onclick="() => ResetHiScores(quiz.QuizID)">Nulstil</button>
+            </div>
+        }
+    </div>
+</section>
+
+@* ---------- Adgangskode ---------- *@
+<section class="a-card a-section">
+    <h2 class="a-section-title">Adgangskode</h2>
+
+    <div class="password-grid">
+        <div>
+            <label class="a-label" for="current-password">Nuværende kode</label>
+            <input id="current-password" class="a-input" type="password" autocomplete="current-password" />
+        </div>
+        <div>
+            <label class="a-label" for="new-password">Ny kode</label>
+            <input id="new-password" class="a-input" type="password" autocomplete="new-password" />
+        </div>
+        <div>
+            <label class="a-label" for="repeat-password">Gentag ny kode</label>
+            <input id="repeat-password" class="a-input" type="password" autocomplete="new-password" />
+        </div>
+    </div>
+
+    @* TODO (logik): kræver login (JWT) og en AdminController med et endpoint til at skifte kode.
+       Koden skal hashes, før den gemmes i databasen. *@
+    <button type="button" class="a-btn a-btn-outline change-password">Skift kode</button>
+</section>
+
+@code {
+    // ===================================================================
+    //  HER SKAL DIN LOGIK STÅ
+    //  Lige nu viser siden eksempel-data, så du kan se designet.
+    //
+    //  OBS: idleSeconds, readAloud og showHiScores findes ikke i databasen.
+    //  De skal have en tabel (fx "Settings") eller ligge i appsettings, før de kan gemmes.
+    //  Highscores kan allerede hentes og slettes via IHiScoreEntryService.
+    // ===================================================================
+
+    [Inject] public IQuizService quizService { get; set; } = default!;
+    [Inject] public IHiScoreEntryService hiScoreEntryService { get; set; } = default!;
+
+    private int idleSeconds = 60;
+    private bool readAloud = true;
+    private bool showHiScores = true;
+
+    private record HiScoreSummary(Guid QuizID, string QuizTitle, string Color, int Count, int Best);
+
+    private List<HiScoreSummary> hiScores = new()
+    {
+        new(Guid.NewGuid(), "Skov-quizzen", "#3e8e41", 24, 1450),
+        new(Guid.NewGuid(), "Hav-quizzen", "#1e88e5", 17, 1200),
+        new(Guid.NewGuid(), "Genbrugs-quizzen", "#ef6c2e", 9, 900),
+        new(Guid.NewGuid(), "Vand-quizzen", "#00acc1", 0, 0),
+    };
+
+    protected override async Task OnInitializedAsync()
+    {
+        // TODO (logik): for hver quiz:
+        //   var quizzes = await quizService.GetAllQuizzes();
+        //   var entries = await hiScoreEntryService.GetHiScoreEntriesByQuizID(quiz.ID);
+        //   Count = entries.Count,  Best = entries.Max(e => e.Score)  (pas på når listen er tom)
+        await Task.CompletedTask;
+    }
+
+    private async Task ResetHiScores(Guid quizID)
+    {
+        // TODO (logik): hent quizzens entries og kald await hiScoreEntryService.DeleteHiScoreEntry(entry.ID) for hver
+        await Task.CompletedTask;
+    }
+
+    private async Task Save()
+    {
+        // TODO (logik): gem idleSeconds, readAloud og showHiScores (se OBS øverst)
+        await Task.CompletedTask;
+    }
+}

@@ -1,7 +1,124 @@
 ﻿@page "/infosubpage/edit/{InfoSubPageID}/"
+@page "/admin/undersider/{InfoSubPageID}"
+@page "/admin/infosider/{InfoPageID}/ny-underside"
+@layout AdminLayout
+@using Client.IServices
+@inject NavigationManager Navigation
 
-<h3>InfoSubPageEdit</h3>
+<PageTitle>@(IsNew ? "Ny underside" : "Ret underside")</PageTitle>
+
+@* Ret en underside (InfoSubPage) eller lav en ny. Samme opbygning som "Ret infoside" *@
+
+<a class="a-back" href="admin/infosider/@infoPageID">‹ @infoPageTitle</a>
+
+<div class="a-header">
+    <h1 class="a-title">@(IsNew ? "Ny underside" : "Ret underside")</h1>
+    <div class="a-actions">
+        <button type="button" class="a-btn a-btn-outline" @onclick="Cancel">Annuller</button>
+        <button type="button" class="a-btn a-btn-green" @onclick="Save">Gem</button>
+    </div>
+</div>
+
+<section class="a-card a-section a-form">
+    <div>
+        <div class="a-field">
+            <label class="a-label" for="sub-title">Titel</label>
+            @* TODO (logik): skift value="..." ud med @bind="title" *@
+            <input id="sub-title" class="a-input" type="text" value="@title" placeholder="Fx Egen" />
+        </div>
+
+        <div class="a-field">
+            <label class="a-label" for="sub-text">Tekst</label>
+            @* TODO (logik): @bind="text" *@
+            <textarea id="sub-text" class="a-input" rows="7" placeholder="Det børnene skal læse">@text</textarea>
+        </div>
+    </div>
+
+    <div>
+        <span class="a-label">Billede</span>
+        @* TODO (logik): <InputFile> til at vælge et billede (InfoSubPageFilePath) *@
+        <button type="button" class="a-image-drop">
+            @if (string.IsNullOrEmpty(imagePath))
+            {
+                <img src="images/kids/image.svg" alt="" />
+                <span>Tilføj billede</span>
+            }
+            else
+            {
+                <img class="image-preview" src="@imagePath" alt="" />
+            }
+        </button>
+    </div>
+</section>
+
+@if (!IsNew)
+{
+    <div class="danger-zone">
+        @* TODO (logik): spørg "Er du sikker?" og kald await infoSubPageService.DeleteInfoSubPage(...) *@
+        <button type="button" class="a-btn a-btn-danger" @onclick="Delete">Slet underside</button>
+    </div>
+}
 
 @code {
+    // ===================================================================
+    //  HER SKAL DIN LOGIK STÅ
+    //  Lige nu viser siden eksempel-data, så du kan se designet.
+    // ===================================================================
 
+    // Kun én af dem er sat, afhængigt af URL'en:
+    //   /admin/undersider/{InfoSubPageID}           -> ret en eksisterende underside
+    //   /admin/infosider/{InfoPageID}/ny-underside  -> lav en ny under infosiden
+    [Parameter] public string? InfoSubPageID { get; set; }
+    [Parameter] public string? InfoPageID { get; set; }
+
+    private bool IsNew => InfoSubPageID == null;
+
+    [Inject] public IInfoSubPageService infoSubPageService { get; set; } = default!;
+    [Inject] public IInfoPageService infoPageService { get; set; } = default!;
+
+    // Det siden viser (eksempel-værdier)
+    private string infoPageID = "eksempel";
+    private string infoPageTitle = "Træerne i skoven";
+    private string title = "Egen";
+    private string text = "En eg kan blive over 1000 år gammel, og den er hjem for flere end 1000 forskellige insekter.";
+    private string imagePath = "images/jotchua.jpg";
+
+    protected override async Task OnParametersSetAsync()
+    {
+        if (IsNew)
+        {
+            infoPageID = InfoPageID ?? infoPageID;
+            title = string.Empty;
+            text = string.Empty;
+            imagePath = string.Empty;
+        }
+
+        // TODO (logik):
+        // Ret:  var subPage = await infoSubPageService.GetInfoSubPageByID(Guid.Parse(InfoSubPageID!));
+        //       title = subPage.InfoSubPageTitle;  text = subPage.InfoSubPageText;  imagePath = subPage.InfoSubPageFilePath;
+        //       infoPageID = subPage.InfoPageID.ToString();
+        // Begge: var infoPage = await infoPageService.GetInfoPageByID(Guid.Parse(infoPageID));  infoPageTitle = infoPage.InfoPageTitle;
+        await Task.CompletedTask;
+    }
+
+    private async Task Save()
+    {
+        // TODO (logik):
+        // Ny:  new InfoSubPageDTO(Guid.Empty, title, text, imagePath, Guid.Parse(infoPageID))
+        //      og await infoSubPageService.AddInfoSubPage(dto)
+        // Ret: samme DTO med det rigtige ID og await infoSubPageService.UpdateInfoSubPage(dto)
+        await Task.CompletedTask;
+        Navigation.NavigateTo($"admin/infosider/{infoPageID}");
+    }
+
+    private void Cancel()
+    {
+        Navigation.NavigateTo($"admin/infosider/{infoPageID}");
+    }
+
+    private async Task Delete()
+    {
+        await Task.CompletedTask;
+        Navigation.NavigateTo($"admin/infosider/{infoPageID}");
+    }
 }
