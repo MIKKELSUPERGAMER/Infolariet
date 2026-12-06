@@ -27,5 +27,9 @@ namespace Infolariet.Shared.DTOMapper
             infoSubPage.Update(infoSubPageDTO.InfoSubPageTitle, infoSubPageDTO.InfoSubPageText, infoSubPageDTO.InfoSubPageFilePath);
             return infoSubPage;
         }
+
+        // FIX B1 (se bugs.md, merge med Mikkels PUT-fix): DTOToInfoSubPageUpdate(...) er fjernet.
+        // Den lavede et nyt InfoSubPage-objekt med det gamle ID, men smed fx farve/billedsti væk.
+        // PUT bruger nu InfoSubPage.Update(...) på rækken fra databasen (se InfoSubPageController.Update).
     }
 }

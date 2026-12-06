@@ -30,5 +30,9 @@ namespace Infolariet.Shared.DTOMapper
             mainPage.Update(mainPageDTO.MainPageTitle, mainPageDTO.MainPageText, mainPageDTO.MainPageFilePath, mainPageDTO.MainPageColor);
             return mainPage;
         }
+
+        // FIX B1 (se bugs.md, merge med Mikkels PUT-fix): DTOToMainPageUpdate(...) er fjernet.
+        // Den lavede et nyt MainPage-objekt med det gamle ID, men smed fx farve/billedsti væk.
+        // PUT bruger nu MainPage.Update(...) på rækken fra databasen (se MainPageController.Update).
     }
 }

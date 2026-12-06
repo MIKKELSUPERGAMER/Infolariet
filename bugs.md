@@ -9,7 +9,7 @@ This list was written after reviewing the API's create, read, update and delete 
 ## API
 
 ### [x] B1: PUT never saves (all 7 controllers)
-**Fixed:** Every entity now has an `Update(...)` method (`Infolariet.Domain/Entity/*.cs`). Every controller's PUT fetches the row by ID, calls `Update`, awaits the save and returns `204`, or `404` when the ID doesn't exist. Every change is marked `// FIX B1` in the code.
+**Fixed:** Every entity now has an `Update(...)` method (`Infolariet.Domain/Entity/*.cs`). Every controller's PUT fetches the row by ID, calls `Update`, awaits the save and returns `204`, or `404` when the ID doesn't exist. Every change is marked `// FIX B1` in the code. Mikkel fixed PUT in parallel (commit 070c3c7) by building a new object with the old ID. When merging, his `UpdateX`/`DTOToXUpdate` helpers were replaced by `entity.Update(...)`, because they dropped the color and image path. PUT for high scores stays switched off, as Mikkel decided.
 
 **Where:** `Update(...)` in `MainPageController.cs:50`, and `AnswerOptionController`, `HiScoreEntryController`, `InfoPageController`, `InfoSubPageController`, `QuestionController` and `QuizController` (line 57 in each).
 
@@ -92,7 +92,7 @@ This list was written after reviewing the API's create, read, update and delete 
 **Fix:** set `BaseAddress` on the `HttpClient` once in `Program.cs`, or read it from `appsettings.json`.
 
 ### [x] B8: MainPageEdit saves the old title
-**Fixed:** The button now sends `mainPage with { MainPageTitle = NewTitle }` and says "Gem". Marked `@* FIX B8 *@`.
+**Fixed:** by Mikkel in commit 070c3c7. `UpdateMainPageHandler()` builds a new DTO with `NewTitle` and `NewText`, and the button says "Gem ændringer". Marked `@* FIX B8 *@`.
 
 **Where:** `Infolariet.Client/Pages/Admin/MainPageEdit.razor:12`.
 

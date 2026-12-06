@@ -5,13 +5,14 @@
 @if (mainPage != null)
 {
     <div style="@($"background-color: {mainPage.MainPageColor}")">
-        <InputTextArea @bind-Value="@NewTitle" />
+        <p>Titel:</p>
+        <InputTextArea @bind-Value="@NewTitle"/>
         <img src="@mainPage.MainPageFilePath" />
-        <p>@mainPage.MainPageText</p>
+        <p>Text:</p>
+        <InputTextArea @bind-Value="@NewText"/>
     </div>
-    @* FIX B8 (se bugs.md): før blev det gamle "mainPage" sendt, så den nye titel aldrig kom med,
-       og knappen havde ingen tekst. "with" laver en kopi af DTO'en med den nye titel. *@
-    <button class="btn btn-primary" @onclick="() => UpdateMainPageHandler(mainPage with { MainPageTitle = NewTitle })">Gem</button>
+    @* FIX B8 (se bugs.md): løst af Mikkel - UpdateMainPageHandler laver nu en ny DTO med NewTitle og NewText *@
+    <button class="btn btn-primary" @onclick="() => UpdateMainPageHandler()">Gem ændringer</button>
 }
 else
 {
@@ -22,10 +23,13 @@ else
 {
     <button class="btn btn-primary" @onclick="() => NavigateToInfoPageEdit(infoPage.ID)">@infoPage.InfoPageTitle</button>
 }
+<button class="btn btn-primary" @onclick="() => AddInfoPageHandler()">Opret ny Info Side</button>
+
 @foreach (QuizDTO quiz in quizzes)
 {
     <button class="btn btn-primary" @onclick="() => NavigateToQuizEdit(quiz.ID)">@quiz.QuizTitle</button>
 }
+<button class="btn btn-primary" @onclick="() => AddQuizHandler()">Opret ny Quiz</button>
 
 @code {
     [Inject]
@@ -39,6 +43,7 @@ else
     public string MainPageID { get; set; }
 
     public string NewTitle { get; set; } = string.Empty;
+    public string NewText { get; set; } = string.Empty;
 
     public string ColorTheme { get; set; } = "green";
 
@@ -53,6 +58,7 @@ else
         await GetQuizzesHandler();
 
         NewTitle = mainPage.MainPageTitle;
+        NewText = mainPage.MainPageText;
         ColorTheme = mainPage.MainPageColor;
     }
 
@@ -81,9 +87,26 @@ else
         quizzes = await quizService.GetQuizzesByMainPageID(Guid.Parse(MainPageID));
     }
 
-    async Task<int> UpdateMainPageHandler(MainPageDTO UpdatedMainPage)
+    async Task<int> UpdateMainPageHandler()
     {
+        MainPageDTO UpdatedMainPage = new MainPageDTO(Guid.Parse(MainPageID), NewTitle, NewText, mainPage.MainPageFilePath, ColorTheme, mainPage.InfoPages, mainPage.Quizzes);
         int ReturnCode = await mainPageService.UpdateMainPage(UpdatedMainPage);
+        await OnInitializedAsync();
+        return ReturnCode;
+    }
+
+    async Task<int> AddInfoPageHandler()
+    {
+        InfoPageDTO infoPage = new InfoPageDTO(Guid.NewGuid(), "Placeholder InfoPage Title", "Placeholder InfoPage Text", "images/jotchua.jpg", Guid.Parse(MainPageID), []);
+        int ReturnCode = await infoPageService.AddInfoPage(infoPage);
+        await OnInitializedAsync();
+        return ReturnCode;
+    }
+
+    async Task<int> AddQuizHandler()
+    {
+        QuizDTO quiz = new QuizDTO(Guid.NewGuid(), "Placeholder Quiz Title", "Placeholder Quiz Text", "images/jotchua.jpg", Guid.Parse(MainPageID), [], []);
+        int ReturnCode = await quizService.AddQuiz(quiz);
         await OnInitializedAsync();
         return ReturnCode;
     }

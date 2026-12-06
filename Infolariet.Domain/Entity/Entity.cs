@@ -8,7 +8,6 @@ namespace Infolariet.Domain.Entity
     public class Entity
     {
         [Key]
-        [Required]
         public Guid ID { get; init; }
         public Entity()
         {

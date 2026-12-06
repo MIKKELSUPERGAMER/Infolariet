@@ -30,5 +30,9 @@ namespace Infolariet.Shared.DTOMapper
             quiz.Update(quizDTO.QuizTitle, quizDTO.QuizText, quizDTO.QuizFilePath);
             return quiz;
         }
+
+        // FIX B1 (se bugs.md, merge med Mikkels PUT-fix): DTOToQuizUpdate(...) er fjernet.
+        // Den lavede et nyt Quiz-objekt med det gamle ID, men smed fx farve/billedsti væk.
+        // PUT bruger nu Quiz.Update(...) på rækken fra databasen (se QuizController.Update).
     }
 }

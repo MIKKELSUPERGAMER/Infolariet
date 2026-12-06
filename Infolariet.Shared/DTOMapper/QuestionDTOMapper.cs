@@ -32,5 +32,9 @@ namespace Infolariet.Shared.DTOMapper
                 questionDTO.QuestionOrder, questionDTO.QuestionPointValue);
             return question;
         }
+
+        // FIX B1 (se bugs.md, merge med Mikkels PUT-fix): DTOToQuestionUpdate(...) er fjernet.
+        // Den lavede et nyt Question-objekt med det gamle ID, men smed fx farve/billedsti væk.
+        // PUT bruger nu Question.Update(...) på rækken fra databasen (se QuestionController.Update).
     }
 }

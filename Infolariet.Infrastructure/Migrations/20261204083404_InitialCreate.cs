@@ -170,30 +170,30 @@ namespace Infolariet.Infrastructure.Migrations
             migrationBuilder.InsertData(
                 table: "MainPages",
                 columns: new[] { "ID", "MainPageColor", "MainPageFilePath", "MainPageText", "MainPageTitle" },
-                values: new object[] { new Guid("848f419a-f60c-465e-846a-06273ccf0262"), "forestgreen", "images/jotchua.jpg", "Velkommen til Genbrugsbyen!", "Genbrugsbyen" });
+                values: new object[] { new Guid("b7b8f998-04bc-4073-8e8f-303a98ef9c55"), "forestgreen", "images/jotchua.jpg", "Velkommen til Genbrugsbyen!", "Genbrugsbyen" });
 
             migrationBuilder.InsertData(
                 table: "InfoPages",
                 columns: new[] { "ID", "InfoPageFilePath", "InfoPageText", "InfoPageTitle", "MainPageID" },
-                values: new object[] { new Guid("eef0af27-04e9-4c22-9f70-044475c54125"), "images/jotchua.jpg", "På denne side kan du læse om affaldssortering.", "Affaldssortering", new Guid("848f419a-f60c-465e-846a-06273ccf0262") });
+                values: new object[] { new Guid("81b295f3-1270-4ff1-8357-b18cbdba6d37"), "images/jotchua.jpg", "På denne side kan du læse om affaldssortering.", "Affaldssortering", new Guid("b7b8f998-04bc-4073-8e8f-303a98ef9c55") });
 
             migrationBuilder.InsertData(
                 table: "Quizzes",
                 columns: new[] { "ID", "MainPageID", "QuizFilePath", "QuizText", "QuizTitle" },
-                values: new object[] { new Guid("07157229-5d70-421a-989f-59053bfb615a"), new Guid("848f419a-f60c-465e-846a-06273ccf0262"), "images/jotchua.jpg", "Denne quiz tester din viden om affaldssortering.", "Sorteringsquiz" });
+                values: new object[] { new Guid("dcc297b4-bbd6-41d9-8e5f-237c22c4142d"), new Guid("b7b8f998-04bc-4073-8e8f-303a98ef9c55"), "images/jotchua.jpg", "Denne quiz tester din viden om affaldssortering.", "Sorteringsquiz" });
 
             migrationBuilder.InsertData(
                 table: "HiScoreEntries",
                 columns: new[] { "ID", "AvatarFilePath", "Name", "QuizID", "Score" },
-                values: new object[] { new Guid("92f896cc-38ec-4cd6-9dac-39f47698728d"), "images/jotchua.jpg", "Mikkel Hedegaard", new Guid("07157229-5d70-421a-989f-59053bfb615a"), 100 });
+                values: new object[] { new Guid("4bfa1f17-8578-42b1-985e-cfd61109ba8f"), "images/jotchua.jpg", "Mikkel Hedegaard", new Guid("dcc297b4-bbd6-41d9-8e5f-237c22c4142d"), 100 });
 
             migrationBuilder.InsertData(
                 table: "InfoSubPages",
                 columns: new[] { "ID", "InfoPageID", "InfoSubPageFilePath", "InfoSubPageText", "InfoSubPageTitle" },
                 values: new object[,]
                 {
-                    { new Guid("6b5a056e-1351-4cf7-9008-4aa6abdb1b6a"), new Guid("eef0af27-04e9-4c22-9f70-044475c54125"), "images/jotchua.jpg", "Dette er en kort beskrivelse af Undermenu 1.", "Undermenu 1" },
-                    { new Guid("754286d9-0b47-4518-a2ef-35c651b2a640"), new Guid("eef0af27-04e9-4c22-9f70-044475c54125"), "images/jotchua.jpg", "Dette er en kort beskrivelse af Undermenu 2.", "Undermenu 2" }
+                    { new Guid("2a0a739d-2140-45c9-8c70-7eb385dbdc76"), new Guid("81b295f3-1270-4ff1-8357-b18cbdba6d37"), "images/jotchua.jpg", "Dette er en kort beskrivelse af Undermenu 2.", "Undermenu 2" },
+                    { new Guid("7db49d13-50f3-4d00-b6d5-30cf077e94fd"), new Guid("81b295f3-1270-4ff1-8357-b18cbdba6d37"), "images/jotchua.jpg", "Dette er en kort beskrivelse af Undermenu 1.", "Undermenu 1" }
                 });
 
             migrationBuilder.InsertData(
@@ -201,8 +201,8 @@ namespace Infolariet.Infrastructure.Migrations
                 columns: new[] { "ID", "QuestionFilePath", "QuestionOrder", "QuestionPointValue", "QuestionText", "QuestionTimeSeconds", "QuizID" },
                 values: new object[,]
                 {
-                    { new Guid("219977f9-1058-4c03-97e2-8e980fb95326"), "images/jotchua.jpg", 2, 100, "I hvilken by ligger Økolariet?", 30, new Guid("07157229-5d70-421a-989f-59053bfb615a") },
-                    { new Guid("f5b1ac88-a353-4fa9-9e00-c0c5fd959b7f"), "images/jotchua.jpg", 1, 100, "Sandt eller falskt, papirservietter SKAL i restaffald (sort pose).", 30, new Guid("07157229-5d70-421a-989f-59053bfb615a") }
+                    { new Guid("418e540f-1186-4f69-a1c1-443e6636a97f"), "images/jotchua.jpg", 1, 100, "Sandt eller falskt, papirservietter SKAL i restaffald (sort pose).", 30, new Guid("dcc297b4-bbd6-41d9-8e5f-237c22c4142d") },
+                    { new Guid("99e71c14-9658-43b4-a454-5b24f0666c85"), "images/jotchua.jpg", 2, 100, "I hvilken by ligger Økolariet?", 30, new Guid("dcc297b4-bbd6-41d9-8e5f-237c22c4142d") }
                 });
 
             migrationBuilder.InsertData(
@@ -210,12 +210,12 @@ namespace Infolariet.Infrastructure.Migrations
                 columns: new[] { "ID", "AnswerOptionText", "Correct", "QuestionID" },
                 values: new object[,]
                 {
-                    { new Guid("02ed9677-552a-466b-a2f1-713003636d7a"), "Horsens", false, new Guid("219977f9-1058-4c03-97e2-8e980fb95326") },
-                    { new Guid("797c7185-4de5-4321-8ce5-34770d7960d1"), "Sandt", false, new Guid("f5b1ac88-a353-4fa9-9e00-c0c5fd959b7f") },
-                    { new Guid("7e8804df-28ec-4946-b8c7-79ba495f9e9c"), "Kolding", false, new Guid("219977f9-1058-4c03-97e2-8e980fb95326") },
-                    { new Guid("8a4ecf39-ae51-4b1f-941b-24dd5fcfb083"), "Vejle", true, new Guid("219977f9-1058-4c03-97e2-8e980fb95326") },
-                    { new Guid("98e77444-384e-488c-b91f-7f7dad6e7c28"), "Falskt", true, new Guid("f5b1ac88-a353-4fa9-9e00-c0c5fd959b7f") },
-                    { new Guid("aca0315f-5fbf-463a-8fe0-0964801938a7"), "Bredsten", false, new Guid("219977f9-1058-4c03-97e2-8e980fb95326") }
+                    { new Guid("27babe98-d23f-46cc-b8ee-d78e4ce9929e"), "Kolding", false, new Guid("99e71c14-9658-43b4-a454-5b24f0666c85") },
+                    { new Guid("3dfebbcd-5ecb-4b3a-85f1-ddbbf58260a9"), "Sandt", false, new Guid("418e540f-1186-4f69-a1c1-443e6636a97f") },
+                    { new Guid("62cca9e8-2a2a-42d5-afc3-9b2f0a3a7196"), "Vejle", true, new Guid("99e71c14-9658-43b4-a454-5b24f0666c85") },
+                    { new Guid("736a03bd-189d-46bb-9d0e-44351a5487dc"), "Falskt", true, new Guid("418e540f-1186-4f69-a1c1-443e6636a97f") },
+                    { new Guid("abd46271-113f-45ac-aad9-98450f9fed8a"), "Horsens", false, new Guid("99e71c14-9658-43b4-a454-5b24f0666c85") },
+                    { new Guid("be1f09d3-3a65-4a21-b6c6-96ec41ad25fa"), "Bredsten", false, new Guid("99e71c14-9658-43b4-a454-5b24f0666c85") }
                 });
 
             migrationBuilder.CreateIndex(

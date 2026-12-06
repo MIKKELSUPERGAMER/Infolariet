@@ -26,5 +26,9 @@ namespace Infolariet.Shared.DTOMapper
                 answerOptionDTO.QuestionID
                 );
         }
+
+        // FIX B1 (se bugs.md, merge med Mikkels PUT-fix): DTOToAnswerOptionUpdate(...) er fjernet.
+        // Den lavede et nyt AnswerOption-objekt med det gamle ID, men smed fx farve/billedsti væk.
+        // PUT bruger nu AnswerOption.Update(...) på rækken fra databasen (se AnswerOptionController.Update).
     }
 }

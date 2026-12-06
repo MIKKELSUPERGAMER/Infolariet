@@ -54,20 +54,14 @@ namespace Infolariet.API.Controllers
         }
 
         //UPDATE
-        [HttpPut]
+        // FIX B1 (se bugs.md): PUT for highscores er bevidst slået fra af Mikkel (man skal ikke kunne ændre en score).
+        // Skal den bruges igen, så gør som de andre controllere: hent rækken, kald hiScoreEntry.Update(...), await, NoContent().
+        /*[HttpPut] MAN SKAL UMIDDELBART IKKE KUNNE OPDATERE EN HIGHSCORE ENTRY!
         [EndpointSummary("Summary: Updates the HiScoreEntry with the ID specified in the JSON body.")]
-        // FIX B1 (se bugs.md): før lavede DTOToHiScoreEntry en NY entity med et nyt ID, så intet blev gemt,
-        // og metoden var 'void' uden await (fejl blev slugt og klienten fik altid 200).
-        // Nu: hent den rigtige række, opdatér felterne, gem med await, og svar 204 eller 404.
-        public async Task<IActionResult> Update(HiScoreEntryDTO hiScoreEntryDTO)
+        public async Task Update(HiScoreEntryDTO hiScoreEntry)
         {
-            var hiScoreEntry = await _hiScoreEntryRepository.GetHiScoreEntryByIDAsync(hiScoreEntryDTO.ID);
-            if (hiScoreEntry == null) return NotFound();
-
-            hiScoreEntry.Update(hiScoreEntryDTO.Name, hiScoreEntryDTO.AvatarFilePath, hiScoreEntryDTO.Score);
-            await _hiScoreEntryRepository.UpdateHiScoreEntryAsync(hiScoreEntry);
-            return NoContent();
-        }
+            await _hiScoreEntryRepository.UpdateHiScoreEntryAsync(HiScoreEntryDTOMapper.DTOToHiScoreEntryUpdate(hiScoreEntry));
+        }*/
 
         //DELETE
         [HttpDelete("{id}")]
