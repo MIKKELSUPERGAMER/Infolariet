@@ -73,8 +73,8 @@
         // 1. var mainPage = await mainPageService.GetMainPageByID(Guid.Parse(StationID));
         //    stationName = mainPage.MainPageTitle;  stationColor = mainPage.MainPageColor;
         // 2. var dtos = await infoPageService.GetInfoPagesByMainPageID(mainPage.ID);
-        // 3. Antal undersider: (await infoSubPageService.GetInfoSubPagesByInfoPageID(dto.ID)).Count
-        //    (dto.InfoSubPages er altid tom, fordi API'en ikke bruger .Include)
+        // 3. Antal undersider: dto.InfoSubPages.Count
+        //    (FIX B4: API'en sender nu undersiderne med, så der skal ikke laves et ekstra kald)
         await Task.CompletedTask;
     }
 

@@ -16,17 +16,19 @@ namespace Infolariet.Shared.DTOMapper
                 mainPage.MainPageText,
                 mainPage.MainPageFilePath,
                 mainPage.MainPageColor,
-                mainPage.InfoPages,
-                mainPage.Quizzes
+                // FIX B5 (se bugs.md): børnene mappes til DTO'er
+                mainPage.InfoPages.Select(InfoPageDTOMapper.ToInfoPageDTO).ToList(),
+                mainPage.Quizzes.Select(QuizDTOMapper.ToQuizDTO).ToList()
             );
         }
 
         public static MainPage DTOToMainPage(MainPageDTO mainPageDTO)
         {
-            return MainPage.Create(
-                mainPageDTO.MainPageTitle,
-                mainPageDTO.MainPageText
-                );
+            // FIX B2 (se bugs.md): Create(...) tager ikke alle felter, så Update(...) sætter resten.
+            // Før blev fx farve, billede, tid og point smidt væk ved POST.
+            MainPage mainPage = MainPage.Create(mainPageDTO.MainPageTitle, mainPageDTO.MainPageText);
+            mainPage.Update(mainPageDTO.MainPageTitle, mainPageDTO.MainPageText, mainPageDTO.MainPageFilePath, mainPageDTO.MainPageColor);
+            return mainPage;
         }
     }
 }

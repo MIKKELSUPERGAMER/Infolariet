@@ -13,6 +13,7 @@ namespace Infolariet.Shared.DTO
         int QuestionOrder,
         int QuestionPointValue,
         Guid QuizID,
-        List<AnswerOption> AnswerOptions
+        // FIX B5 (se bugs.md): listen er nu DTO'er i stedet for Domain-entities (ingen JSON-løkker)
+        List<AnswerOptionDTO> AnswerOptions
         );
 }

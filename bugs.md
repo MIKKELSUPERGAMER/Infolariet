@@ -1,12 +1,16 @@
 # Known bugs
 
-This list was written after reviewing the API's create, read, update and delete code (December 2026). Each bug has an ID, such as `B1`, so commits can refer to it. Tick the box (`[x]`) when a bug is fixed, and write the ID in the commit message.
+This list was written after reviewing the API's create, read, update and delete code (December 2026). Each bug has an ID, such as `B1`, so commits can refer to it. Tick the box (`[x]`) when a bug is fixed, and write the ID in the commit message. Every change in the code is marked with a comment like `// FIX B1 (se bugs.md)`, so you can search for the ID to find all the places that were changed.
+
+**How B1–B5 were tested:** the real controllers and repositories were run against EF's in-memory database. There were 17 checks covering POST, GET, PUT and DELETE, 404 for unknown IDs, child lists, and JSON without loops, and all passed. The Docker API must be rebuilt before it has the fixes.
 
 ---
 
 ## API
 
-### [ ] B1: PUT never saves (all 7 controllers)
+### [x] B1: PUT never saves (all 7 controllers)
+**Fixed:** Every entity now has an `Update(...)` method (`Infolariet.Domain/Entity/*.cs`). Every controller's PUT fetches the row by ID, calls `Update`, awaits the save and returns `204`, or `404` when the ID doesn't exist. Every change is marked `// FIX B1` in the code.
+
 **Where:** `Update(...)` in `MainPageController.cs:50`, and `AnswerOptionController`, `HiScoreEntryController`, `InfoPageController`, `InfoSubPageController`, `QuestionController` and `QuizController` (line 57 in each).
 
 **What goes wrong:**
@@ -21,7 +25,9 @@ This list was written after reviewing the API's create, read, update and delete 
 3. Call `entity.Update(...)`, then `await` the repository's update and return `NoContent()`.
 4. Change the signature to `public async Task<IActionResult> Update(...)`.
 
-### [ ] B2: POST ignores some fields from the DTO
+### [x] B2: POST ignores some fields from the DTO
+**Fixed:** The `DTOToX` mappers in `Infolariet.Shared/DTOMapper/` now call `Create(...)` and then `Update(...)`, so every field is saved. An empty image path or color keeps the default from `Create`, and a time of 0 seconds is ignored. Marked `// FIX B2`.
+
 **Where:** `Infolariet.Shared/DTOMapper/*DTOMapper.cs` (the `DTOToX` methods).
 
 **What goes wrong:**
@@ -31,7 +37,9 @@ This list was written after reviewing the API's create, read, update and delete 
 
 **Fix:** call the entity's `Update(...)` method from B1 right after `Create(...)` in the POST controller, so every field gets set.
 
-### [ ] B3: A wrong ID gives 500 instead of 404
+### [x] B3: A wrong ID gives 500 instead of 404
+**Fixed:** `GetXByIDAsync` returns `X?`, and repository deletes skip `null`. Controllers return `404` on GET, PUT and DELETE for an unknown ID, and DELETE returns `204` on success. Marked `// FIX B3`.
+
 **Where:** `GetXByID` and `DeleteX` in all controllers and repositories. Example: `MainPageRepository.cs:34` and `:48`.
 
 **What goes wrong:**
@@ -40,14 +48,18 @@ This list was written after reviewing the API's create, read, update and delete 
 
 **Fix:** check for `null` in the controller and return `NotFound()`. On a successful DELETE, return `NoContent()`.
 
-### [ ] B4: Lists in the DTOs are always empty
+### [x] B4: Lists in the DTOs are always empty
+**Fixed:** Repositories now `.Include(...)` one level of children: MainPage → InfoPages and Quizzes, Quiz → Questions and HiScoreEntries, Question → AnswerOptions, InfoPage → InfoSubPages. Grandchildren (e.g. a quiz's questions inside a MainPage) are still empty. Marked `// FIX B4`.
+
 **Where:** `GetAll...`, `Get...ByID` and similar methods in `Infolariet.Infrastructure/Repository/*.cs`.
 
 **What goes wrong:** `InfoPages`, `Quizzes`, `Questions`, `AnswerOptions`, `InfoSubPages` and `HiScoreEntries` come back as `[]`, because nothing uses `.Include(...)`. For now, the client pages work around this by calling the "by ID" endpoints, such as `GetQuestionsByQuizID`.
 
 **Fix:** either remove the lists from the DTOs, or `.Include(...)` them. The second option depends on B5.
 
-### [ ] B5: DTOs contain Domain entities
+### [x] B5: DTOs contain Domain entities
+**Fixed:** The DTO lists are now DTO types (`List<InfoPageDTO>`, `List<QuizDTO>`, `List<QuestionDTO>`, `List<AnswerOptionDTO>`, `List<HiScoreEntryDTO>`, `List<InfoSubPageDTO>`), and the mappers convert them. Marked `// FIX B5`.
+
 **Where:** `Infolariet.Shared/DTO/*.cs` (for example `List<InfoPage>` in `MainPageDTO`, and `List<AnswerOption>` in `QuestionDTO`).
 
 **What goes wrong:**
@@ -58,6 +70,8 @@ This list was written after reviewing the API's create, read, update and delete 
 **Fix:** use DTO lists, such as `List<QuizDTO>`, or remove the lists.
 
 ### [ ] B6: No authentication
+**Still open:** this needs JWT login, a database change for the admin user and login in the client. It's a feature of its own, not a quick fix.
+
 **Where:** `AdminController.cs` is empty, and no endpoint has `[Authorize]`.
 
 **What goes wrong:**
@@ -70,12 +84,16 @@ This list was written after reviewing the API's create, read, update and delete 
 
 ## Client
 
-### [ ] B7: The API address is hard-coded in every service
+### [x] B7: The API address is hard-coded in every service
+**Fixed:** `Infolariet.Client/Program.cs` sets `HttpClient.BaseAddress` from `ApiBaseUrl` in `Infolariet.Client/wwwroot/appsettings.json`. The services use relative URLs. Marked `// FIX B7`.
+
 **Where:** `baseAPIURL = "https://localhost:9901/"` in all files in `Infolariet.Client/Services/`.
 
 **Fix:** set `BaseAddress` on the `HttpClient` once in `Program.cs`, or read it from `appsettings.json`.
 
-### [ ] B8: MainPageEdit saves the old title
+### [x] B8: MainPageEdit saves the old title
+**Fixed:** The button now sends `mainPage with { MainPageTitle = NewTitle }` and says "Gem". Marked `@* FIX B8 *@`.
+
 **Where:** `Infolariet.Client/Pages/Admin/MainPageEdit.razor:12`.
 
 **What goes wrong:**
@@ -83,7 +101,9 @@ This list was written after reviewing the API's create, read, update and delete 
 - The button has no text.
 - The save also hits B1.
 
-### [ ] B9: Stations.razor doesn't compile
+### [x] B9: Stations.razor doesn't compile
+**Fixed:** Fixed the field names (`showNewForm` and the missing fields), switched the cards to the `MainPageDTO` fields, made `EditStation` navigate once to `admin/stationer/{ID}`, removed `StationCard` and added the form CSS. Each card now shows its number of quizzes and info pages. Marked `FIX B9`.
+
 **Where:** `Infolariet.Client/Pages/Admin/Stations.razor`. Work in progress since the commit "working on stations".
 
 **What goes wrong:**
@@ -92,7 +112,9 @@ This list was written after reviewing the API's create, read, update and delete 
 - `@using Infolariet.Domain.Entity` is missing.
 - `EditStation` navigates twice.
 
-### [ ] B10: Duplicate admin pages
+### [ ] B10: Duplicate admin pages (partly fixed)
+**Partly fixed:** `QuestionEdit.razor` now redirects to `/admin/spoergsmaal/{id}` (marked `FIX B10`). `HomeEdit.razor` and `MainPageEdit.razor` are still there, because whether to delete them is a group decision.
+
 **Where:**
 - `QuestionEdit.razor` (an empty stub) does the same job as `EditQuestion.razor`.
 - `HomeEdit.razor` and `MainPageEdit.razor` do the same job as `Stations.razor` and `StationTheme.razor`.

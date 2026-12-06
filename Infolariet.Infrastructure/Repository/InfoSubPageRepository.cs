@@ -29,7 +29,8 @@ namespace Infolariet.Infrastructure.Repository
         {
             return await _context.InfoSubPages.ToListAsync();
         }
-        public async Task<InfoSubPage> GetInfoSubPageByIDAsync(Guid id)
+        // FIX B3 (se bugs.md): returnerer null (ikke en crash) når ID'et ikke findes - controlleren svarer så 404
+        public async Task<InfoSubPage?> GetInfoSubPageByIDAsync(Guid id)
         {
             return await _context.InfoSubPages.FindAsync(id);
         }
@@ -51,6 +52,7 @@ namespace Infolariet.Infrastructure.Repository
         public async Task DeleteInfoSubPageAsync(Guid id)
         {
             var infoSubPage = await GetInfoSubPageByIDAsync(id);
+            if (infoSubPage == null) return; // FIX B3 (se bugs.md): Remove(null) gav en crash
             _context.InfoSubPages.Remove(infoSubPage);
             await _context.SaveChangesAsync();
         }

@@ -16,18 +16,19 @@ namespace Infolariet.Shared.DTOMapper
                 quiz.QuizText,
                 quiz.QuizFilePath,
                 quiz.MainPageID,
-                quiz.Questions,
-                quiz.HiScoreEntries
+                // FIX B5 (se bugs.md): børnene mappes til DTO'er
+                quiz.Questions.Select(QuestionDTOMapper.ToQuestionDTO).ToList(),
+                quiz.HiScoreEntries.Select(HiScoreEntryDTOMapper.ToHiScoreEntryDTO).ToList()
             );
         }
 
         public static Quiz DTOToQuiz(QuizDTO quizDTO)
         {
-            return Quiz.Create(
-                quizDTO.QuizTitle,
-                quizDTO.QuizText,
-                quizDTO.MainPageID
-                );
+            // FIX B2 (se bugs.md): Create(...) tager ikke alle felter, så Update(...) sætter resten.
+            // Før blev fx farve, billede, tid og point smidt væk ved POST.
+            Quiz quiz = Quiz.Create(quizDTO.QuizTitle, quizDTO.QuizText, quizDTO.MainPageID);
+            quiz.Update(quizDTO.QuizTitle, quizDTO.QuizText, quizDTO.QuizFilePath);
+            return quiz;
         }
     }
 }

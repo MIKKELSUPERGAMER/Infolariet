@@ -37,9 +37,11 @@ namespace Infolariet.API.Controllers
 
         [HttpGet("{id}")]
         [EndpointSummary("Summary: Returns the HiScoreEntry with the specified ID.")]
-        public async Task<HiScoreEntryDTO> GetHiScoreEntryByID(Guid id)
+        // FIX B3 (se bugs.md): 404 i stedet for en crash (500) når ID'et ikke findes
+        public async Task<ActionResult<HiScoreEntryDTO>> GetHiScoreEntryByID(Guid id)
         {
             var hiScoreEntry = await _hiScoreEntryRepository.GetHiScoreEntryByIDAsync(id);
+            if (hiScoreEntry == null) return NotFound();
             return HiScoreEntryDTOMapper.ToHiScoreEntryDTO(hiScoreEntry);
         }
 
@@ -54,19 +56,30 @@ namespace Infolariet.API.Controllers
         //UPDATE
         [HttpPut]
         [EndpointSummary("Summary: Updates the HiScoreEntry with the ID specified in the JSON body.")]
-        public void Update(HiScoreEntryDTO hiScoreEntry)
+        // FIX B1 (se bugs.md): før lavede DTOToHiScoreEntry en NY entity med et nyt ID, så intet blev gemt,
+        // og metoden var 'void' uden await (fejl blev slugt og klienten fik altid 200).
+        // Nu: hent den rigtige række, opdatér felterne, gem med await, og svar 204 eller 404.
+        public async Task<IActionResult> Update(HiScoreEntryDTO hiScoreEntryDTO)
         {
-            _hiScoreEntryRepository.UpdateHiScoreEntryAsync(HiScoreEntryDTOMapper.DTOToHiScoreEntry(hiScoreEntry));
+            var hiScoreEntry = await _hiScoreEntryRepository.GetHiScoreEntryByIDAsync(hiScoreEntryDTO.ID);
+            if (hiScoreEntry == null) return NotFound();
+
+            hiScoreEntry.Update(hiScoreEntryDTO.Name, hiScoreEntryDTO.AvatarFilePath, hiScoreEntryDTO.Score);
+            await _hiScoreEntryRepository.UpdateHiScoreEntryAsync(hiScoreEntry);
+            return NoContent();
         }
 
         //DELETE
         [HttpDelete("{id}")]
         [EndpointSummary("Summary: Deletes the HiScoreEntry with the specified ID.")]
-        public async Task<StatusCodeResult> DeleteHiScoreEntry(Guid id) //returnerer en statuscode... 
+        // FIX B3 (se bugs.md): 404 når ID'et ikke findes (før: crash på Remove(null)), ellers 204
+        public async Task<IActionResult> DeleteHiScoreEntry(Guid id)
         {
+            var hiScoreEntry = await _hiScoreEntryRepository.GetHiScoreEntryByIDAsync(id);
+            if (hiScoreEntry == null) return NotFound();
+
             await _hiScoreEntryRepository.DeleteHiScoreEntryAsync(id);
-            int statusCode = (int)HttpStatusCode.OK;
-            return new StatusCodeResult(statusCode);
+            return NoContent();
         }
     }
 }

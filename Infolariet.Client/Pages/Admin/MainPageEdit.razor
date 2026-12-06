@@ -9,7 +9,9 @@
         <img src="@mainPage.MainPageFilePath" />
         <p>@mainPage.MainPageText</p>
     </div>
-    <button class="btn btn-primary" @onclick="() => UpdateMainPageHandler(mainPage)"></button>
+    @* FIX B8 (se bugs.md): før blev det gamle "mainPage" sendt, så den nye titel aldrig kom med,
+       og knappen havde ingen tekst. "with" laver en kopi af DTO'en med den nye titel. *@
+    <button class="btn btn-primary" @onclick="() => UpdateMainPageHandler(mainPage with { MainPageTitle = NewTitle })">Gem</button>
 }
 else
 {

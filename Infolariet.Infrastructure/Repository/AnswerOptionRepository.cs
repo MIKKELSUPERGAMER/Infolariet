@@ -29,7 +29,8 @@ namespace Infolariet.Infrastructure.Repository
         {
             return await _context.AnswerOptions.ToListAsync();
         }
-        public async Task<AnswerOption> GetAnswerOptionByIDAsync(Guid id)
+        // FIX B3 (se bugs.md): returnerer null (ikke en crash) når ID'et ikke findes - controlleren svarer så 404
+        public async Task<AnswerOption?> GetAnswerOptionByIDAsync(Guid id)
         {
             return await _context.AnswerOptions.FindAsync(id);
         }
@@ -51,6 +52,7 @@ namespace Infolariet.Infrastructure.Repository
         public async Task DeleteAnswerOptionAsync(Guid id)
         {
             var answerOption = await GetAnswerOptionByIDAsync(id);
+            if (answerOption == null) return; // FIX B3 (se bugs.md): Remove(null) gav en crash
             _context.AnswerOptions.Remove(answerOption);
             await _context.SaveChangesAsync();
         }

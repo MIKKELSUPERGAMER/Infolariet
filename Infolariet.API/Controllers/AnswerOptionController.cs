@@ -37,9 +37,11 @@ namespace Infolariet.API.Controllers
 
         [HttpGet("{id}")]
         [EndpointSummary("Summary: Returns the AnswerOption with the specified ID.")]
-        public async Task<AnswerOptionDTO> GetAnswerOptionByID(Guid id)
+        // FIX B3 (se bugs.md): 404 i stedet for en crash (500) når ID'et ikke findes
+        public async Task<ActionResult<AnswerOptionDTO>> GetAnswerOptionByID(Guid id)
         {
             var answerOption = await _answerOptionRepository.GetAnswerOptionByIDAsync(id);
+            if (answerOption == null) return NotFound();
             return AnswerOptionDTOMapper.ToAnswerOptionDTO(answerOption);
         }
 
@@ -54,19 +56,30 @@ namespace Infolariet.API.Controllers
         //UPDATE
         [HttpPut]
         [EndpointSummary("Summary: Updates the AnswerOption with the ID specified in the JSON body.")]
-        public void Update(AnswerOptionDTO answerOption)
+        // FIX B1 (se bugs.md): før lavede DTOToAnswerOption en NY entity med et nyt ID, så intet blev gemt,
+        // og metoden var 'void' uden await (fejl blev slugt og klienten fik altid 200).
+        // Nu: hent den rigtige række, opdatér felterne, gem med await, og svar 204 eller 404.
+        public async Task<IActionResult> Update(AnswerOptionDTO answerOptionDTO)
         {
-            _answerOptionRepository.UpdateAnswerOptionAsync(AnswerOptionDTOMapper.DTOToAnswerOption(answerOption));
+            var answerOption = await _answerOptionRepository.GetAnswerOptionByIDAsync(answerOptionDTO.ID);
+            if (answerOption == null) return NotFound();
+
+            answerOption.Update(answerOptionDTO.AnswerOptionText, answerOptionDTO.Correct);
+            await _answerOptionRepository.UpdateAnswerOptionAsync(answerOption);
+            return NoContent();
         }
 
         //DELETE
         [HttpDelete("{id}")]
         [EndpointSummary("Summary: Deletes the AnswerOption with the specified ID.")]
-        public async Task<StatusCodeResult> DeleteAnswerOption(Guid id) //returnerer en statuscode... 
+        // FIX B3 (se bugs.md): 404 når ID'et ikke findes (før: crash på Remove(null)), ellers 204
+        public async Task<IActionResult> DeleteAnswerOption(Guid id)
         {
+            var answerOption = await _answerOptionRepository.GetAnswerOptionByIDAsync(id);
+            if (answerOption == null) return NotFound();
+
             await _answerOptionRepository.DeleteAnswerOptionAsync(id);
-            int statusCode = (int)HttpStatusCode.OK;
-            return new StatusCodeResult(statusCode);
+            return NoContent();
         }
     }
 }

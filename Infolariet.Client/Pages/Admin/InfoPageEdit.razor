@@ -145,7 +145,7 @@
     private async Task Save()
     {
         // TODO (logik):
-        // Ny:  new InfoPageDTO(Guid.Empty, title, text, imagePath, Guid.Parse(stationID), new List<InfoSubPage>())
+        // Ny:  new InfoPageDTO(Guid.Empty, title, text, imagePath, Guid.Parse(stationID), new List<InfoSubPageDTO>())   (FIX B5: DTO-liste)
         //      og await infoPageService.AddInfoPage(dto)
         // Ret: samme DTO men med det rigtige ID og await infoPageService.UpdateInfoPage(dto)
         //      (PUT virker ikke endnu i API'en, se samtalen om PUT-fejlen)

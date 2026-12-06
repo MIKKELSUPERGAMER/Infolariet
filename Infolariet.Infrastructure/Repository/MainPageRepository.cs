@@ -27,11 +27,20 @@ namespace Infolariet.Infrastructure.Repository
         //READ
         public async Task<List<MainPage>> GetAllMainPagesAsync()
         {
-            return await _context.MainPages.ToListAsync();
+            // FIX B4 (se bugs.md): .Include så børne-listerne ikke altid er tomme i DTO'en
+            return await _context.MainPages
+                .Include(x => x.InfoPages)
+                .Include(x => x.Quizzes)
+                .ToListAsync();
         }
-        public async Task<MainPage> GetMainPageByIDAsync(Guid id)
+        // FIX B3 (se bugs.md): returnerer null (ikke en crash) når ID'et ikke findes - controlleren svarer så 404
+        public async Task<MainPage?> GetMainPageByIDAsync(Guid id)
         {
-            return await _context.MainPages.FindAsync(id);
+            // FIX B4 (se bugs.md): .Include så børne-listerne ikke altid er tomme i DTO'en
+            return await _context.MainPages
+                .Include(x => x.InfoPages)
+                .Include(x => x.Quizzes)
+                .FirstOrDefaultAsync(x => x.ID == id);
         }
 
         //UPDATE
@@ -45,6 +54,7 @@ namespace Infolariet.Infrastructure.Repository
         public async Task DeleteMainPageAsync(Guid id)
         {
             var mainPage = await GetMainPageByIDAsync(id);
+            if (mainPage == null) return; // FIX B3 (se bugs.md): Remove(null) gav en crash
             _context.MainPages.Remove(mainPage);
             await _context.SaveChangesAsync();
         }

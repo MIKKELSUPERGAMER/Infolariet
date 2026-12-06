@@ -33,5 +33,18 @@ namespace Infolariet.Domain.Entity
         {
             return new Question(questionText, questionOrder, quizID);
         }
+
+        // FIX B1 + B2 (se bugs.md): Update sætter felterne på en entity der allerede findes,
+        // så ID'et bevares. Bruges af PUT i controlleren, og af DTOToQuestion i mapperen,
+        // så POST også gemmer de felter Create(...) ikke tager imod.
+        // Tomme billedstier/farver ignoreres, så standardværdien fra Create(...) bliver stående.
+        public void Update(string questionText, string questionFilePath, int questionTimeSeconds, int questionOrder, int questionPointValue)
+        {
+            QuestionText = questionText;
+            QuestionFilePath = string.IsNullOrWhiteSpace(questionFilePath) ? QuestionFilePath : questionFilePath;
+            QuestionTimeSeconds = questionTimeSeconds > 0 ? questionTimeSeconds : QuestionTimeSeconds; // 0 sek. ville ødelægge timeren
+            QuestionOrder = questionOrder;
+            QuestionPointValue = questionPointValue;
+        }
     }
 }

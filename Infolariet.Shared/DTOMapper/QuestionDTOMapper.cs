@@ -18,17 +18,19 @@ namespace Infolariet.Shared.DTOMapper
                 question.QuestionOrder,
                 question.QuestionPointValue,
                 question.QuizID,
-                question.AnswerOptions
+                // FIX B5 (se bugs.md): børnene mappes til DTO'er
+                question.AnswerOptions.Select(AnswerOptionDTOMapper.ToAnswerOptionDTO).ToList()
             );
         }
 
         public static Question DTOToQuestion(QuestionDTO questionDTO)
         {
-            return Question.Create(
-                questionDTO.QuestionText,
-                questionDTO.QuestionOrder,
-                questionDTO.QuizID
-                );
+            // FIX B2 (se bugs.md): Create(...) tager ikke alle felter, så Update(...) sætter resten.
+            // Før blev fx farve, billede, tid og point smidt væk ved POST.
+            Question question = Question.Create(questionDTO.QuestionText, questionDTO.QuestionOrder, questionDTO.QuizID);
+            question.Update(questionDTO.QuestionText, questionDTO.QuestionFilePath, questionDTO.QuestionTimeSeconds,
+                questionDTO.QuestionOrder, questionDTO.QuestionPointValue);
+            return question;
         }
     }
 }

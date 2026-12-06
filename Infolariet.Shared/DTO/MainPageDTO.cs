@@ -12,7 +12,8 @@ namespace Infolariet.Shared.DTO
         string MainPageText,
         string MainPageFilePath,
         string MainPageColor,
-        List<InfoPage> InfoPages,
-        List<Quiz> Quizzes
+        // FIX B5 (se bugs.md): listen er nu DTO'er i stedet for Domain-entities (ingen JSON-løkker)
+        List<InfoPageDTO> InfoPages,
+        List<QuizDTO> Quizzes
     );
 }

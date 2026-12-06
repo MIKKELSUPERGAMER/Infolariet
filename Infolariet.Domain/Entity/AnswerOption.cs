@@ -25,5 +25,14 @@ namespace Infolariet.Domain.Entity
         {
             return new AnswerOption(answerOptionText, correct, questionID);
         }
+
+        // FIX B1 + B2 (se bugs.md): Update sætter felterne på en entity der allerede findes,
+        // så ID'et bevares. Bruges af PUT i controlleren, og af DTOToAnswerOption i mapperen,
+        // så POST også gemmer de felter Create(...) ikke tager imod.
+        public void Update(string answerOptionText, bool correct)
+        {
+            AnswerOptionText = answerOptionText;
+            Correct = correct;
+        }
     }
 }

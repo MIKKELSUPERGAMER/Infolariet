@@ -28,5 +28,17 @@ namespace Infolariet.Domain.Entity
         {
             return new MainPage(mainPageTitle, mainPageText);
         }
+
+        // FIX B1 + B2 (se bugs.md): Update sætter felterne på en entity der allerede findes,
+        // så ID'et bevares. Bruges af PUT i controlleren, og af DTOToMainPage i mapperen,
+        // så POST også gemmer de felter Create(...) ikke tager imod.
+        // Tomme billedstier/farver ignoreres, så standardværdien fra Create(...) bliver stående.
+        public void Update(string mainPageTitle, string mainPageText, string mainPageFilePath, string mainPageColor)
+        {
+            MainPageTitle = mainPageTitle;
+            MainPageText = mainPageText;
+            MainPageFilePath = string.IsNullOrWhiteSpace(mainPageFilePath) ? MainPageFilePath : mainPageFilePath;
+            MainPageColor = string.IsNullOrWhiteSpace(mainPageColor) ? MainPageColor : mainPageColor;
+        }
     }
 }

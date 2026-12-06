@@ -27,15 +27,24 @@ namespace Infolariet.Infrastructure.Repository
         //READ
         public async Task<List<InfoPage>> GetAllInfoPagesAsync()
         {
-            return await _context.InfoPages.ToListAsync();
+            // FIX B4 (se bugs.md): .Include så børne-listerne ikke altid er tomme i DTO'en
+            return await _context.InfoPages
+                .Include(x => x.InfoSubPages)
+                .ToListAsync();
         }
-        public async Task<InfoPage> GetInfoPageByIDAsync(Guid id)
+        // FIX B3 (se bugs.md): returnerer null (ikke en crash) når ID'et ikke findes - controlleren svarer så 404
+        public async Task<InfoPage?> GetInfoPageByIDAsync(Guid id)
         {
-            return await _context.InfoPages.FindAsync(id);
+            // FIX B4 (se bugs.md): .Include så børne-listerne ikke altid er tomme i DTO'en
+            return await _context.InfoPages
+                .Include(x => x.InfoSubPages)
+                .FirstOrDefaultAsync(x => x.ID == id);
         }
         public async Task<List<InfoPage>> GetInfoPagesByMainPageIDAsync(Guid mainPageID)
         {
+            // FIX B4 (se bugs.md): .Include så børne-listerne ikke altid er tomme i DTO'en
             return await _context.InfoPages
+                .Include(x => x.InfoSubPages)
                 .Where(ip => ip.MainPageID == mainPageID)
                 .ToListAsync();
         }
@@ -51,6 +60,7 @@ namespace Infolariet.Infrastructure.Repository
         public async Task DeleteInfoPageAsync(Guid id)
         {
             var infoPage = await GetInfoPageByIDAsync(id);
+            if (infoPage == null) return; // FIX B3 (se bugs.md): Remove(null) gav en crash
             _context.InfoPages.Remove(infoPage);
             await _context.SaveChangesAsync();
         }

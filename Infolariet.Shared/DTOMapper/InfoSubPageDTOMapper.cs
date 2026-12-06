@@ -21,11 +21,11 @@ namespace Infolariet.Shared.DTOMapper
 
         public static InfoSubPage DTOToInfoSubPage(InfoSubPageDTO infoSubPageDTO)
         {
-            return InfoSubPage.Create(
-                infoSubPageDTO.InfoSubPageTitle,
-                infoSubPageDTO.InfoSubPageText,
-                infoSubPageDTO.InfoPageID
-                );
+            // FIX B2 (se bugs.md): Create(...) tager ikke alle felter, så Update(...) sætter resten.
+            // Før blev fx farve, billede, tid og point smidt væk ved POST.
+            InfoSubPage infoSubPage = InfoSubPage.Create(infoSubPageDTO.InfoSubPageTitle, infoSubPageDTO.InfoSubPageText, infoSubPageDTO.InfoPageID);
+            infoSubPage.Update(infoSubPageDTO.InfoSubPageTitle, infoSubPageDTO.InfoSubPageText, infoSubPageDTO.InfoSubPageFilePath);
+            return infoSubPage;
         }
     }
 }

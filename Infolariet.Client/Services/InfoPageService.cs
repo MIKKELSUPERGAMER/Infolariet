@@ -7,7 +7,8 @@ namespace Infolariet.Client.Services
     public class InfoPageService : IInfoPageService
     {
         private readonly HttpClient httpClient;
-        private string baseAPIURL = "https://localhost:9901/";
+        // FIX B7 (se bugs.md): API-adressen stod hårdkodet her. Nu er den HttpClient.BaseAddress,
+        // som sættes ét sted (Program.cs + wwwroot/appsettings.json), så URL'erne herunder er relative.
 
         public InfoPageService(HttpClient httpClient)
         {
@@ -17,7 +18,7 @@ namespace Infolariet.Client.Services
         //CREATE
         public async Task<int> AddInfoPage(InfoPageDTO infoPage)
         {
-            var response = await httpClient.PostAsJsonAsync(baseAPIURL + "api/infopage", infoPage);
+            var response = await httpClient.PostAsJsonAsync("api/infopage", infoPage);
             var responseStatusCode = response.StatusCode;
             return (int)responseStatusCode;
         }
@@ -25,26 +26,26 @@ namespace Infolariet.Client.Services
         //READ
         public async Task<List<InfoPageDTO>> GetAllInfoPages()
         {
-            var result = await httpClient.GetFromJsonAsync<List<InfoPageDTO>>(baseAPIURL + "api/infopage/getallinfopages");
+            var result = await httpClient.GetFromJsonAsync<List<InfoPageDTO>>("api/infopage/getallinfopages");
             return result ?? new List<InfoPageDTO>();
         }
 
         public async Task<InfoPageDTO> GetInfoPageByID(Guid id)
         {
-            var result = await httpClient.GetFromJsonAsync<InfoPageDTO>(baseAPIURL + $"api/infopage/{id}");
+            var result = await httpClient.GetFromJsonAsync<InfoPageDTO>($"api/infopage/{id}");
             return result ?? throw new InvalidOperationException("The InfoPage with the specified ID was not found.");
         }
 
         public async Task<List<InfoPageDTO>> GetInfoPagesByMainPageID(Guid mainPageID)
         {
-            var result = await httpClient.GetFromJsonAsync<List<InfoPageDTO>>(baseAPIURL + $"api/infopage/mainpage/{mainPageID}");
+            var result = await httpClient.GetFromJsonAsync<List<InfoPageDTO>>($"api/infopage/mainpage/{mainPageID}");
             return result ?? new List<InfoPageDTO>();
         }
 
         //UPDATE
         public async Task<int> UpdateInfoPage(InfoPageDTO infoPage)
         {
-            var response = await httpClient.PutAsJsonAsync(baseAPIURL + "api/infopage", infoPage);
+            var response = await httpClient.PutAsJsonAsync("api/infopage", infoPage);
             var responseStatusCode = response.StatusCode;
             return (int)responseStatusCode;
         }
@@ -52,7 +53,7 @@ namespace Infolariet.Client.Services
         //DELETE
         public async Task<int> DeleteInfoPage(Guid id)
         {
-            var response = await httpClient.DeleteAsync(baseAPIURL + "api/infopage/" + id);
+            var response = await httpClient.DeleteAsync("api/infopage/" + id);
             var responseStatusCode = response.StatusCode;
             return (int)responseStatusCode;
         }

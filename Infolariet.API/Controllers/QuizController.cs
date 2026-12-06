@@ -37,9 +37,11 @@ namespace Infolariet.API.Controllers
 
         [HttpGet("{id}")]
         [EndpointSummary("Summary: Returns the Quiz with the specified ID.")]
-        public async Task<QuizDTO> GetQuizByID(Guid id)
+        // FIX B3 (se bugs.md): 404 i stedet for en crash (500) når ID'et ikke findes
+        public async Task<ActionResult<QuizDTO>> GetQuizByID(Guid id)
         {
             var quiz = await _quizRepository.GetQuizByIDAsync(id);
+            if (quiz == null) return NotFound();
             return QuizDTOMapper.ToQuizDTO(quiz);
         }
 
@@ -54,19 +56,30 @@ namespace Infolariet.API.Controllers
         //UPDATE
         [HttpPut]
         [EndpointSummary("Summary: Updates the Quiz with the ID specified in the JSON body.")]
-        public void Update(QuizDTO quiz)
+        // FIX B1 (se bugs.md): før lavede DTOToQuiz en NY entity med et nyt ID, så intet blev gemt,
+        // og metoden var 'void' uden await (fejl blev slugt og klienten fik altid 200).
+        // Nu: hent den rigtige række, opdatér felterne, gem med await, og svar 204 eller 404.
+        public async Task<IActionResult> Update(QuizDTO quizDTO)
         {
-            _quizRepository.UpdateQuizAsync(QuizDTOMapper.DTOToQuiz(quiz));
+            var quiz = await _quizRepository.GetQuizByIDAsync(quizDTO.ID);
+            if (quiz == null) return NotFound();
+
+            quiz.Update(quizDTO.QuizTitle, quizDTO.QuizText, quizDTO.QuizFilePath);
+            await _quizRepository.UpdateQuizAsync(quiz);
+            return NoContent();
         }
 
         //DELETE
         [HttpDelete("{id}")]
         [EndpointSummary("Summary: Deletes the Quiz with the specified ID.")]
-        public async Task<StatusCodeResult> DeleteQuiz(Guid id) //returnerer en statuscode... 
+        // FIX B3 (se bugs.md): 404 når ID'et ikke findes (før: crash på Remove(null)), ellers 204
+        public async Task<IActionResult> DeleteQuiz(Guid id)
         {
+            var quiz = await _quizRepository.GetQuizByIDAsync(id);
+            if (quiz == null) return NotFound();
+
             await _quizRepository.DeleteQuizAsync(id);
-            int statusCode = (int)HttpStatusCode.OK;
-            return new StatusCodeResult(statusCode);
+            return NoContent();
         }
     }
 }

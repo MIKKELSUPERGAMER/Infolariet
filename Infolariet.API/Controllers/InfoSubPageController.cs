@@ -37,9 +37,11 @@ namespace Infolariet.API.Controllers
 
         [HttpGet("{id}")]
         [EndpointSummary("Summary: Returns the InfoSubPage with the specified ID.")]
-        public async Task<InfoSubPageDTO> GetInfoSubPageByID(Guid id)
+        // FIX B3 (se bugs.md): 404 i stedet for en crash (500) når ID'et ikke findes
+        public async Task<ActionResult<InfoSubPageDTO>> GetInfoSubPageByID(Guid id)
         {
             var infoSubPage = await _infoSubPageRepository.GetInfoSubPageByIDAsync(id);
+            if (infoSubPage == null) return NotFound();
             return InfoSubPageDTOMapper.ToInfoSubPageDTO(infoSubPage);
         }
 
@@ -54,19 +56,30 @@ namespace Infolariet.API.Controllers
         //UPDATE
         [HttpPut]
         [EndpointSummary("Summary: Updates the InfoSubPage with the ID specified in the JSON body.")]
-        public void Update(InfoSubPageDTO infoSubPage)
+        // FIX B1 (se bugs.md): før lavede DTOToInfoSubPage en NY entity med et nyt ID, så intet blev gemt,
+        // og metoden var 'void' uden await (fejl blev slugt og klienten fik altid 200).
+        // Nu: hent den rigtige række, opdatér felterne, gem med await, og svar 204 eller 404.
+        public async Task<IActionResult> Update(InfoSubPageDTO infoSubPageDTO)
         {
-            _infoSubPageRepository.UpdateInfoSubPageAsync(InfoSubPageDTOMapper.DTOToInfoSubPage(infoSubPage));
+            var infoSubPage = await _infoSubPageRepository.GetInfoSubPageByIDAsync(infoSubPageDTO.ID);
+            if (infoSubPage == null) return NotFound();
+
+            infoSubPage.Update(infoSubPageDTO.InfoSubPageTitle, infoSubPageDTO.InfoSubPageText, infoSubPageDTO.InfoSubPageFilePath);
+            await _infoSubPageRepository.UpdateInfoSubPageAsync(infoSubPage);
+            return NoContent();
         }
 
         //DELETE
         [HttpDelete("{id}")]
         [EndpointSummary("Summary: Deletes the InfoSubPage with the specified ID.")]
-        public async Task<StatusCodeResult> DeleteInfoSubPage(Guid id) //returnerer en statuscode... 
+        // FIX B3 (se bugs.md): 404 når ID'et ikke findes (før: crash på Remove(null)), ellers 204
+        public async Task<IActionResult> DeleteInfoSubPage(Guid id)
         {
+            var infoSubPage = await _infoSubPageRepository.GetInfoSubPageByIDAsync(id);
+            if (infoSubPage == null) return NotFound();
+
             await _infoSubPageRepository.DeleteInfoSubPageAsync(id);
-            int statusCode = (int)HttpStatusCode.OK;
-            return new StatusCodeResult(statusCode);
+            return NoContent();
         }
     }
 }
