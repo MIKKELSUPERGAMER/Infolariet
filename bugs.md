@@ -84,8 +84,8 @@ This list was written after reviewing the API's create, read, update and delete 
 
 ## Client
 
-### [x] B7: The API address is hard-coded in every service
-**Fixed:** `Infolariet.Client/Program.cs` sets `HttpClient.BaseAddress` from `ApiBaseUrl` in `Infolariet.Client/wwwroot/appsettings.json`. The services use relative URLs. Marked `// FIX B7`.
+### [ ] B7: The API address is hard-coded in every service
+**Rolled back on `alpha`:** each service keeps Mikkel's own `baseAPIURL = "https://localhost:9901/"`, as before. (The fix, with `HttpClient.BaseAddress` read from `wwwroot/appsettings.json`, is still on `NY-BRANCHE-3/12/26` and `admin-logik`.)
 
 **Where:** `baseAPIURL = "https://localhost:9901/"` in all files in `Infolariet.Client/Services/`.
 

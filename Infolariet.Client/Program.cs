@@ -1,4 +1,4 @@
-﻿using Infolariet.Client;
+using Infolariet.Client;
 using Infolariet.Client.IServices;
 using Infolariet.Client.Services;
 using Microsoft.AspNetCore.Components.Web;
@@ -9,10 +9,7 @@ var builder = WebAssemblyHostBuilder.CreateDefault(args);
 builder.RootComponents.Add<App>("#app");
 builder.RootComponents.Add<HeadOutlet>("head::after");
 
-// FIX B7 (se bugs.md): alle services bruger denne HttpClient, så API'ens adresse står nu kun ét sted.
-// Den læses fra wwwroot/appsettings.json ("ApiBaseUrl"), med localhost:9901 som standard.
-string apiBaseUrl = builder.Configuration["ApiBaseUrl"] ?? "https://localhost:9901/";
-builder.Services.AddScoped(sp => new HttpClient { BaseAddress = new Uri(apiBaseUrl) });
+builder.Services.AddScoped(sp => new HttpClient { BaseAddress = new Uri(builder.HostEnvironment.BaseAddress) });
 
 builder.Services.AddSingleton<ScoreService>(); //DI af scoreservice
 
