@@ -1,0 +1,90 @@
+@page "/admin/stationer/{StationID}/infosider"
+@layout AdminLayout
+@using Client.IServices
+@inject NavigationManager Navigation
+
+<PageTitle>Infosider</PageTitle>
+
+@* Fanen "Infosider" for én station: de sider børnene kan læse på stationen (InfoPage)
+   og deres undersider (InfoSubPage). Samme opbygning som "station questions". *@
+
+<StationHeader StationID="@StationID" StationName="@stationName" StationColor="@stationColor" ActiveTab="info">
+    <Actions>
+        <button type="button" class="a-btn a-btn-green" @onclick="NewInfoPage">+ Ny infoside</button>
+    </Actions>
+</StationHeader>
+
+<div class="a-list info-list">
+    @if (infoPages.Count == 0)
+    {
+        <p class="a-list-empty">Stationen har ingen infosider endnu</p>
+    }
+
+    @foreach (InfoPageRow infoPage in infoPages)
+    {
+        <div class="a-list-row info-row">
+            <span class="info-thumb">
+                <img src="@infoPage.ImagePath" alt="" />
+            </span>
+
+            <span class="a-list-main">
+                <span class="a-list-title">@infoPage.Title</span>
+                <span class="a-list-meta info-text">@infoPage.Text</span>
+            </span>
+
+            <span class="a-pill">@infoPage.SubPageCount @(infoPage.SubPageCount == 1 ? "underside" : "undersider")</span>
+
+            <button type="button" class="a-link-button" @onclick="() => EditInfoPage(infoPage.ID)">Ret ›</button>
+        </div>
+    }
+</div>
+
+<p class="a-hint">Infosiderne vises som knapper på stationens side, før børnene starter quizzen</p>
+
+@code {
+    // ===================================================================
+    //  HER SKAL DIN LOGIK STÅ
+    //  Lige nu viser siden eksempel-data, så du kan se designet.
+    // ===================================================================
+
+    // StationID kommer fra URL'en (det er en MainPage's ID)
+    [Parameter] public string StationID { get; set; } = string.Empty;
+
+    [Inject] public IMainPageService mainPageService { get; set; } = default!;
+    [Inject] public IInfoPageService infoPageService { get; set; } = default!;
+    [Inject] public IInfoSubPageService infoSubPageService { get; set; } = default!;
+
+    private string stationName = "Skoven og ådalen";
+    private string stationColor = "#3e8e41";
+
+    // En række i listen. Du kan også bruge InfoPageDTO direkte i stedet.
+    private record InfoPageRow(Guid ID, string Title, string Text, string ImagePath, int SubPageCount);
+
+    private List<InfoPageRow> infoPages = new()
+    {
+        new(Guid.NewGuid(), "Træerne i skoven", "Bøg, eg og birk er de mest almindelige træer i Danmark.", "images/jotchua.jpg", 3),
+        new(Guid.NewGuid(), "Dyrene ved åen", "Ved åen bor der både odder, isfugl og frøer.", "images/jotchua.jpg", 2),
+        new(Guid.NewGuid(), "Svampe", "Svampe er hverken planter eller dyr.", "images/jotchua.jpg", 1),
+    };
+
+    protected override async Task OnInitializedAsync()
+    {
+        // TODO (logik):
+        // 1. var mainPage = await mainPageService.GetMainPageByID(Guid.Parse(StationID));
+        //    stationName = mainPage.MainPageTitle;  stationColor = mainPage.MainPageColor;
+        // 2. var dtos = await infoPageService.GetInfoPagesByMainPageID(mainPage.ID);
+        // 3. Antal undersider: (await infoSubPageService.GetInfoSubPagesByInfoPageID(dto.ID)).Count
+        //    (dto.InfoSubPages er altid tom, fordi API'en ikke bruger .Include)
+        await Task.CompletedTask;
+    }
+
+    private void NewInfoPage()
+    {
+        Navigation.NavigateTo($"admin/stationer/{StationID}/ny-infoside");
+    }
+
+    private void EditInfoPage(Guid infoPageID)
+    {
+        Navigation.NavigateTo($"admin/infosider/{infoPageID}");
+    }
+}

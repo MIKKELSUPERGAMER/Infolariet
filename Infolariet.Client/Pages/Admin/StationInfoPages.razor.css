@@ -1,0 +1,31 @@
+/* Fanen "Infosider" (samme mål som "question table") */
+
+.info-list {
+    max-width: 940px;
+    margin-top: 25px;
+}
+
+.info-row {
+    padding-left: 14px;
+}
+
+.info-thumb {
+    flex-shrink: 0;
+    width: 76px;
+    height: 52px;
+    overflow: hidden;
+    border-radius: 8px;
+    background-color: var(--a-field);
+}
+
+.info-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.info-text {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}

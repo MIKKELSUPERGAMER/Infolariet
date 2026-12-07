@@ -1,5 +1,5 @@
 @* Toppen på en stations admin-sider: "‹ Stationer", stationens ikon og navn, knapper til højre
-   og fanerne "Spørgsmål" / "Tema og skærme". Bruges af StationQuestions og StationTheme. *@
+   og fanerne "Spørgsmål" / "Infosider" / "Tema og skærme". Bruges af StationQuestions, StationInfoPages og StationTheme. *@
 
 <a class="a-back" href="admin/stationer">‹ Stationer</a>
 
@@ -17,6 +17,7 @@
 
 <nav class="a-tabs">
     <a class="a-tab @(ActiveTab == "questions" ? "a-tab-active" : "")" href="admin/stationer/@StationID">Spørgsmål</a>
+    <a class="a-tab @(ActiveTab == "info" ? "a-tab-active" : "")" href="admin/stationer/@StationID/infosider">Infosider</a>
     <a class="a-tab @(ActiveTab == "theme" ? "a-tab-active" : "")" href="admin/stationer/@StationID/tema">Tema og skærme</a>
 </nav>
 
@@ -25,6 +26,6 @@
     [Parameter] public string StationName { get; set; } = string.Empty;
     [Parameter] public string StationColor { get; set; } = "#3e8e41";
     [Parameter] public string StationIcon { get; set; } = "tree"; //tree, fish, recycle, drop eller wave
-    [Parameter] public string ActiveTab { get; set; } = "questions"; //"questions" eller "theme"
+    [Parameter] public string ActiveTab { get; set; } = "questions"; //"questions", "info" eller "theme"
     [Parameter] public RenderFragment? Actions { get; set; } //knapperne til højre, fx "+ Nyt spørgsmål" eller "Gem"
 }

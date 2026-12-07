@@ -1,0 +1,89 @@
+/* Ret quiz (samme mål som "edit question"). Forhåndsvisningen er "station start" i lille størrelse */
+
+.a-form {
+    margin-top: 22px;
+}
+
+.preview-label {
+    margin-top: 22px;
+}
+
+.quiz-preview {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    padding: 22px 20px 24px;
+    overflow: hidden;
+    border-radius: 14px;
+    background-color: var(--a-page);
+    background-image:
+        radial-gradient(circle at 0 0, color-mix(in srgb, var(--preview) 14%, transparent) 0 90px, transparent 91px),
+        radial-gradient(circle at 100% 100%, color-mix(in srgb, var(--preview) 12%, transparent) 0 110px, transparent 111px);
+}
+
+.quiz-preview-badge {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background-color: var(--preview);
+    box-shadow: 0 0 0 8px color-mix(in srgb, var(--preview) 20%, transparent);
+}
+
+.quiz-preview-badge img {
+    width: 34px;
+    height: 34px;
+}
+
+.quiz-preview-title {
+    margin-top: 10px;
+    color: var(--a-text);
+    font-size: 29px;
+    font-weight: 700;
+}
+
+.quiz-preview-text {
+    color: var(--a-muted);
+    font-size: 16px;
+}
+
+.quiz-preview-start {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 110px;
+    height: 36px;
+    margin-top: 10px;
+    border-radius: 18px;
+    background-color: var(--a-green);
+    color: #ffffff;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.score-list {
+    border: 1px solid var(--a-line);
+}
+
+.score-place {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background-color: var(--a-field);
+    color: var(--a-text);
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.score-points {
+    flex-shrink: 0;
+    color: var(--a-muted);
+    font-size: 16px;
+}

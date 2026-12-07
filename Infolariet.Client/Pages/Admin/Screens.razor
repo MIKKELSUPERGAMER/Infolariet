@@ -1,0 +1,112 @@
+@page "/admin/skaerme"
+@layout AdminLayout
+@using Client.IServices
+
+<PageTitle>Skærme</PageTitle>
+
+@* Menupunktet "Skærme" i sidebaren (Figma: "admin sidebar / active=Skærme").
+   Oversigt over touchskærmene i udstillingen, og hvilken station hver skærm viser. *@
+
+<div class="a-header">
+    <div>
+        <h1 class="a-title">Skærme</h1>
+        <p class="a-subtitle">Vælg hvilken station hver skærm i udstillingen skal vise</p>
+    </div>
+    <div class="a-actions">
+        <button type="button" class="a-btn a-btn-green" @onclick="AddScreen">+ Tilføj skærm</button>
+    </div>
+</div>
+
+<div class="screens-grid">
+    @foreach (ScreenCard screen in screens)
+    {
+        StationOption? station = stations.FirstOrDefault(s => s.ID == screen.StationID);
+
+        <div class="a-card screen-card">
+            @* Lille tegning af skærmen i stationens farve *@
+            <div class="screen-preview" style="background-color:@(station?.Color ?? "#e2dfd4")">
+                @if (station != null)
+                {
+                    <img src="images/icons/@(station.Icon).svg" alt="" />
+                }
+                else
+                {
+                    <span class="screen-preview-empty">Ingen station</span>
+                }
+            </div>
+
+            <div class="screen-info">
+                <div class="screen-top">
+                    <span class="screen-name">@screen.Name</span>
+                    <span class="a-pill a-dot @(screen.Online ? "a-pill-green" : "")">@(screen.Online ? "Online" : "Offline")</span>
+                </div>
+                <span class="screen-place">@screen.Place · sidst set @screen.LastSeen</span>
+
+                <label class="a-label screen-label" for="station-@screen.ID">Viser station</label>
+                @* TODO (logik): @bind="screen.StationID" (gør ScreenCard til en class med { get; set; }) og gem bagefter *@
+                <select id="station-@screen.ID" class="a-input screen-select">
+                    <option value="" selected="@(screen.StationID == null)">Ingen station</option>
+                    @foreach (StationOption option in stations)
+                    {
+                        <option value="@option.ID" selected="@(option.ID == screen.StationID)">@option.Name</option>
+                    }
+                </select>
+            </div>
+        </div>
+    }
+</div>
+
+<p class="a-hint">Skærmene skifter til den nye station, næste gang et barn trykker på "Start"</p>
+
+@code {
+    // ===================================================================
+    //  HER SKAL DIN LOGIK STÅ
+    //  Lige nu viser siden eksempel-data, så du kan se designet.
+    //
+    //  OBS: der findes ingen Screen-tabel i databasen endnu. Vil I gemme skærmene,
+    //  skal der laves: Domain/Entity/Screen.cs, en ScreenConfiguration, en migration,
+    //  et ScreenRepository, en ScreenController og en ScreenService i Client.
+    //  Indtil da kan siden kun vise eksempel-data.
+    // ===================================================================
+
+    // Stationerne til dropdown'en kan allerede hentes fra API'en:
+    [Inject] public IMainPageService mainPageService { get; set; } = default!;
+
+    private record StationOption(Guid ID, string Name, string Color, string Icon);
+    private record ScreenCard(Guid ID, string Name, string Place, Guid? StationID, bool Online, string LastSeen);
+
+    private static readonly Guid forest = Guid.NewGuid();
+    private static readonly Guid fjord = Guid.NewGuid();
+    private static readonly Guid recycling = Guid.NewGuid();
+    private static readonly Guid water = Guid.NewGuid();
+
+    private List<StationOption> stations = new()
+    {
+        new(forest, "Skoven og ådalen", "#3e8e41", "tree"),
+        new(fjord, "Fjord & Hav", "#1e88e5", "fish"),
+        new(recycling, "Genbrugsbyen", "#ef6c2e", "recycle"),
+        new(water, "Drikkevand", "#00acc1", "drop"),
+    };
+
+    private List<ScreenCard> screens = new()
+    {
+        new(Guid.NewGuid(), "Skærm 1", "Ved akvariet", fjord, true, "lige nu"),
+        new(Guid.NewGuid(), "Skærm 2", "Vandløbet", water, true, "lige nu"),
+        new(Guid.NewGuid(), "Skærm 3", "Skov-hjørnet", forest, true, "for 2 min siden"),
+        new(Guid.NewGuid(), "Skærm 4", "Indgangen", null, false, "i går"),
+        new(Guid.NewGuid(), "Skærm 5", "Genbrugsrummet", recycling, true, "lige nu"),
+    };
+
+    protected override async Task OnInitializedAsync()
+    {
+        // TODO (logik): hent de rigtige stationer til dropdown'en
+        //   var mainPages = await mainPageService.GetAllMainPages();
+        //   stations = mainPages.Select(m => new StationOption(m.ID, m.MainPageTitle, m.MainPageColor, "tree")).ToList();
+        await Task.CompletedTask;
+    }
+
+    private void AddScreen()
+    {
+        // TODO (logik): kræver Screen-tabellen (se kommentaren øverst)
+    }
+}

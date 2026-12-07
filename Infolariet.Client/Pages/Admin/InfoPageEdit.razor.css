@@ -1,0 +1,39 @@
+/* Ret infoside (samme mål som "edit question") */
+
+.a-form {
+    margin-top: 22px;
+}
+
+.image-preview {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover;
+}
+
+.section-header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+}
+
+.sub-list {
+    border: 1px solid var(--a-line);
+}
+
+.sub-icon {
+    flex-shrink: 0;
+    width: 24px;
+    height: 24px;
+    opacity: 0.6;
+}
+
+.sub-text {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.danger-zone {
+    max-width: 940px;
+    margin-top: 20px;
+}

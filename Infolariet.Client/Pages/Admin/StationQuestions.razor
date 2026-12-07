@@ -9,6 +9,7 @@
 
 <StationHeader StationID="@StationID" StationName="@stationName" StationColor="@stationColor" ActiveTab="questions">
     <Actions>
+        <button type="button" class="a-btn a-btn-outline" @onclick="EditQuiz">Ret quiz</button>
         <button type="button" class="a-btn a-btn-green" @onclick="NewQuestion">+ Nyt spørgsmål</button>
     </Actions>
 </StationHeader>
@@ -50,6 +51,7 @@
     // Det siden viser. Erstat eksempel-værdierne med data fra API'en.
     private string stationName = "Skoven og ådalen";
     private string stationColor = "#3e8e41";
+    private Guid quizID = Guid.Empty; // TODO (logik): sæt den til quizzes[0].ID i OnInitializedAsync
 
     // En række i tabellen. Du kan også bruge QuestionDTO direkte i stedet.
     private record QuestionRow(Guid ID, int Order, string Text, string Type, int Seconds, int Points);
@@ -79,6 +81,11 @@
     private void NewQuestion()
     {
         Navigation.NavigateTo($"admin/stationer/{StationID}/nyt-spoergsmaal");
+    }
+
+    private void EditQuiz()
+    {
+        Navigation.NavigateTo($"admin/quiz/{quizID}");
     }
 
     private void EditQuestion(Guid questionID)

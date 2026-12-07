@@ -1,7 +1,146 @@
 ﻿@page "/quiz/edit/{QuizID}/"
+@page "/admin/quiz/{QuizID}"
+@layout AdminLayout
+@using Client.IServices
+@inject NavigationManager Navigation
 
-<h3>QuizEdit</h3>
+<PageTitle>Ret quiz</PageTitle>
+
+@* Quizzens navn og tekst (det der står på start-skærmen, Figma: "station start")
+   og quizzens highscore-liste, hvor man kan fjerne upassende navne *@
+
+<a class="a-back" href="admin/stationer/@stationID">‹ @stationName</a>
+
+<div class="a-header">
+    <h1 class="a-title">Ret quiz</h1>
+    <div class="a-actions">
+        <button type="button" class="a-btn a-btn-outline" @onclick="Cancel">Annuller</button>
+        <button type="button" class="a-btn a-btn-green" @onclick="Save">Gem</button>
+    </div>
+</div>
+
+<section class="a-card a-section a-form">
+    <div>
+        <div class="a-field">
+            <label class="a-label" for="quiz-title">Quizzens navn</label>
+            @* TODO (logik): skift value="..." ud med @bind="title" *@
+            <input id="quiz-title" class="a-input" type="text" value="@title" placeholder="Fx Skov-quizzen" />
+        </div>
+
+        <div class="a-field">
+            <label class="a-label" for="quiz-text">Tekst under navnet</label>
+            @* TODO (logik): @bind="text" *@
+            <input id="quiz-text" class="a-input" type="text" value="@text" placeholder="Fx Svar på 7 spørgsmål om skoven" />
+        </div>
+
+        @* Lille forhåndsvisning af start-skærmen *@
+        <span class="a-label preview-label">Sådan ser start-skærmen ud</span>
+        <div class="quiz-preview" style="--preview:@stationColor">
+            <span class="quiz-preview-badge">
+                <img src="images/icons/@(stationIcon).svg" alt="" />
+            </span>
+            <span class="quiz-preview-title">@title</span>
+            <span class="quiz-preview-text">@text</span>
+            <span class="quiz-preview-start">Start</span>
+        </div>
+    </div>
+
+    <div>
+        <span class="a-label">Billede</span>
+        @* TODO (logik): <InputFile> til at vælge et billede (QuizFilePath) *@
+        <button type="button" class="a-image-drop">
+            <img src="images/kids/image.svg" alt="" />
+            <span>Tilføj billede</span>
+        </button>
+    </div>
+</section>
+
+@* ---------- Highscores ---------- *@
+<section class="a-card a-section">
+    <h2 class="a-section-title">Highscore-listen</h2>
+
+    <div class="a-list score-list">
+        @if (hiScores.Count == 0)
+        {
+            <p class="a-list-empty">Ingen har spillet quizzen endnu</p>
+        }
+
+        @for (int i = 0; i < hiScores.Count; i++)
+        {
+            ScoreRow score = hiScores[i];
+            <div class="a-list-row">
+                <span class="score-place">@(i + 1)</span>
+                <span class="a-list-main">
+                    <span class="a-list-title">@score.Name</span>
+                </span>
+                <span class="score-points">@score.Score point</span>
+                @* TODO (logik): await hiScoreEntryService.DeleteHiScoreEntry(score.ID) og hent listen igen *@
+                <button type="button" class="a-btn a-btn-danger a-btn-small" @onclick="() => RemoveScore(score.ID)">Fjern</button>
+            </div>
+        }
+    </div>
+</section>
 
 @code {
+    // ===================================================================
+    //  HER SKAL DIN LOGIK STÅ
+    //  Lige nu viser siden eksempel-data, så du kan se designet.
+    // ===================================================================
 
+    // QuizID kommer fra URL'en: /admin/quiz/{QuizID}
+    [Parameter] public string QuizID { get; set; } = string.Empty;
+
+    [Inject] public IQuizService quizService { get; set; } = default!;
+    [Inject] public IHiScoreEntryService hiScoreEntryService { get; set; } = default!;
+    [Inject] public IMainPageService mainPageService { get; set; } = default!;
+
+    // Det siden viser (eksempel-værdier)
+    private string stationID = "eksempel";
+    private string stationName = "Skoven og ådalen";
+    private string stationColor = "#3e8e41";
+    private string stationIcon = "tree";
+    private string title = "Skov-quizzen";
+    private string text = "Svar på 7 spørgsmål om skoven";
+
+    // En række i highscore-listen. Du kan også bruge HiScoreEntryDTO direkte.
+    private record ScoreRow(Guid ID, string Name, int Score);
+
+    private List<ScoreRow> hiScores = new()
+    {
+        new(Guid.NewGuid(), "Ida", 1450),
+        new(Guid.NewGuid(), "Noah", 1300),
+        new(Guid.NewGuid(), "Freja", 1150),
+        new(Guid.NewGuid(), "Oscar", 900),
+        new(Guid.NewGuid(), "Alma", 750),
+    };
+
+    protected override async Task OnInitializedAsync()
+    {
+        // TODO (logik):
+        // 1. var quiz = await quizService.GetQuizByID(Guid.Parse(QuizID));
+        //    title = quiz.QuizTitle;  text = quiz.QuizText;  stationID = quiz.MainPageID.ToString();
+        // 2. var mainPage = await mainPageService.GetMainPageByID(quiz.MainPageID);
+        //    stationName = mainPage.MainPageTitle;  stationColor = mainPage.MainPageColor;
+        // 3. var entries = await hiScoreEntryService.GetHiScoreEntriesByQuizID(quiz.ID);
+        //    sortér med .OrderByDescending(e => e.Score)
+        await Task.CompletedTask;
+    }
+
+    private async Task Save()
+    {
+        // TODO (logik): lav en QuizDTO med den nye title/text og kald await quizService.UpdateQuiz(dto)
+        //   (PUT virker ikke endnu i API'en, se samtalen om PUT-fejlen)
+        await Task.CompletedTask;
+        Navigation.NavigateTo($"admin/stationer/{stationID}");
+    }
+
+    private void Cancel()
+    {
+        Navigation.NavigateTo($"admin/stationer/{stationID}");
+    }
+
+    private async Task RemoveScore(Guid scoreID)
+    {
+        await Task.CompletedTask;
+    }
 }
