@@ -87,3 +87,10 @@
     color: var(--a-muted);
     font-size: 16px;
 }
+
+/* LOGIK (admin-logik): quizzens billede */
+.image-preview {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover;
+}

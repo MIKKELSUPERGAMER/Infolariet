@@ -3,6 +3,7 @@
 @layout AdminLayout
 @using Client.IServices
 @inject NavigationManager Navigation
+@inject IJSRuntime JS
 
 <PageTitle>Ret quiz</PageTitle>
 
@@ -23,14 +24,12 @@
     <div>
         <div class="a-field">
             <label class="a-label" for="quiz-title">Quizzens navn</label>
-            @* TODO (logik): skift value="..." ud med @bind="title" *@
-            <input id="quiz-title" class="a-input" type="text" value="@title" placeholder="Fx Skov-quizzen" />
+            <input id="quiz-title" class="a-input" type="text" @bind="title" @bind:event="oninput" placeholder="Fx Skov-quizzen" />
         </div>
 
         <div class="a-field">
             <label class="a-label" for="quiz-text">Tekst under navnet</label>
-            @* TODO (logik): @bind="text" *@
-            <input id="quiz-text" class="a-input" type="text" value="@text" placeholder="Fx Svar på 7 spørgsmål om skoven" />
+            <input id="quiz-text" class="a-input" type="text" @bind="text" @bind:event="oninput" placeholder="Fx Svar på 7 spørgsmål om skoven" />
         </div>
 
         @* Lille forhåndsvisning af start-skærmen *@
@@ -49,8 +48,15 @@
         <span class="a-label">Billede</span>
         @* TODO (logik): <InputFile> til at vælge et billede (QuizFilePath) *@
         <button type="button" class="a-image-drop">
-            <img src="images/kids/image.svg" alt="" />
-            <span>Tilføj billede</span>
+            @if (string.IsNullOrEmpty(imagePath))
+            {
+                <img src="images/kids/image.svg" alt="" />
+                <span>Tilføj billede</span>
+            }
+            else
+            {
+                <img class="image-preview" src="@imagePath" alt="" />
+            }
         </button>
     </div>
 </section>
@@ -67,14 +73,13 @@
 
         @for (int i = 0; i < hiScores.Count; i++)
         {
-            ScoreRow score = hiScores[i];
+            HiScoreEntryDTO score = hiScores[i];
             <div class="a-list-row">
                 <span class="score-place">@(i + 1)</span>
                 <span class="a-list-main">
                     <span class="a-list-title">@score.Name</span>
                 </span>
                 <span class="score-points">@score.Score point</span>
-                @* TODO (logik): await hiScoreEntryService.DeleteHiScoreEntry(score.ID) og hent listen igen *@
                 <button type="button" class="a-btn a-btn-danger a-btn-small" @onclick="() => RemoveScore(score.ID)">Fjern</button>
             </div>
         }
@@ -82,10 +87,7 @@
 </section>
 
 @code {
-    // ===================================================================
-    //  HER SKAL DIN LOGIK STÅ
-    //  Lige nu viser siden eksempel-data, så du kan se designet.
-    // ===================================================================
+    // LOGIK (admin-logik): Mikkels QuizEdit-stub + de samme kald som MainPageEdit bruger
 
     // QuizID kommer fra URL'en: /admin/quiz/{QuizID}
     [Parameter] public string QuizID { get; set; } = string.Empty;
@@ -94,43 +96,41 @@
     [Inject] public IHiScoreEntryService hiScoreEntryService { get; set; } = default!;
     [Inject] public IMainPageService mainPageService { get; set; } = default!;
 
-    // Det siden viser (eksempel-værdier)
-    private string stationID = "eksempel";
-    private string stationName = "Skoven og ådalen";
+    private QuizDTO? quiz;
+    private string stationID = string.Empty;
+    private string stationName = string.Empty;
     private string stationColor = "#3e8e41";
-    private string stationIcon = "tree";
-    private string title = "Skov-quizzen";
-    private string text = "Svar på 7 spørgsmål om skoven";
+    private string stationIcon = "tree"; // ikonet findes ikke i databasen endnu
+    private string title = string.Empty;
+    private string text = string.Empty;
+    private string imagePath = string.Empty;
+    private List<HiScoreEntryDTO> hiScores = new();
 
-    // En række i highscore-listen. Du kan også bruge HiScoreEntryDTO direkte.
-    private record ScoreRow(Guid ID, string Name, int Score);
-
-    private List<ScoreRow> hiScores = new()
+    protected override async Task OnParametersSetAsync()
     {
-        new(Guid.NewGuid(), "Ida", 1450),
-        new(Guid.NewGuid(), "Noah", 1300),
-        new(Guid.NewGuid(), "Freja", 1150),
-        new(Guid.NewGuid(), "Oscar", 900),
-        new(Guid.NewGuid(), "Alma", 750),
-    };
+        quiz = await quizService.GetQuizByID(Guid.Parse(QuizID));
+        title = quiz.QuizTitle;
+        text = quiz.QuizText;
+        imagePath = quiz.QuizFilePath;
+        stationID = quiz.MainPageID.ToString();
 
-    protected override async Task OnInitializedAsync()
+        MainPageDTO mainPage = await mainPageService.GetMainPageByID(quiz.MainPageID);
+        stationName = mainPage.MainPageTitle;
+        stationColor = mainPage.MainPageColor;
+
+        await LoadHiScores();
+    }
+
+    private async Task LoadHiScores()
     {
-        // TODO (logik):
-        // 1. var quiz = await quizService.GetQuizByID(Guid.Parse(QuizID));
-        //    title = quiz.QuizTitle;  text = quiz.QuizText;  stationID = quiz.MainPageID.ToString();
-        // 2. var mainPage = await mainPageService.GetMainPageByID(quiz.MainPageID);
-        //    stationName = mainPage.MainPageTitle;  stationColor = mainPage.MainPageColor;
-        // 3. var entries = await hiScoreEntryService.GetHiScoreEntriesByQuizID(quiz.ID);
-        //    sortér med .OrderByDescending(e => e.Score)
-        await Task.CompletedTask;
+        List<HiScoreEntryDTO> entries = await hiScoreEntryService.GetHiScoreEntriesByQuizID(quiz!.ID);
+        hiScores = entries.OrderByDescending(e => e.Score).ToList();
     }
 
     private async Task Save()
     {
-        // TODO (logik): lav en QuizDTO med den nye title/text og kald await quizService.UpdateQuiz(dto)
-        //   (PUT virker ikke endnu i API'en, se samtalen om PUT-fejlen)
-        await Task.CompletedTask;
+        QuizDTO updatedQuiz = quiz! with { QuizTitle = title, QuizText = text };
+        await quizService.UpdateQuiz(updatedQuiz);
         Navigation.NavigateTo($"admin/stationer/{stationID}");
     }
 
@@ -141,6 +141,10 @@
 
     private async Task RemoveScore(Guid scoreID)
     {
-        await Task.CompletedTask;
+        bool sure = await JS.InvokeAsync<bool>("confirm", "Fjern navnet fra highscore-listen?");
+        if (!sure) return;
+
+        await hiScoreEntryService.DeleteHiScoreEntry(scoreID);
+        await LoadHiScores();
     }
 }

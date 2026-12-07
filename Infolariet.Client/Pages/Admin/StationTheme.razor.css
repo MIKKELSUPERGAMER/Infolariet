@@ -286,3 +286,13 @@
 /* Cirklerne i forhåndsvisningen */
 .preview-circle-1 { left: -40px; top: -40px; width: 140px; height: 140px; }
 .preview-circle-2 { left: 300px; top: 140px; width: 160px; height: 160px; }
+
+/* LOGIK (admin-logik): navn/tekst øverst og "Slet station" nederst */
+.theme-settings .a-field {
+    margin-bottom: 14px;
+}
+
+.danger-zone {
+    max-width: 940px;
+    margin-top: 20px;
+}

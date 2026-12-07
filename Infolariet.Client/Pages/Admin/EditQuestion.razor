@@ -3,12 +3,13 @@
 @layout AdminLayout
 @using Client.IServices
 @inject NavigationManager Navigation
+@inject IJSRuntime JS
 
 <PageTitle>@(IsNew ? "Nyt spørgsmål" : "Ret spørgsmål")</PageTitle>
 
 @* Figma: "edit question". Samme side bruges til at rette et spørgsmål og til at lave et nyt *@
 
-<a class="a-back" href="admin/stationer/@StationID">‹ @stationName</a>
+<a class="a-back" href="admin/stationer/@stationID">‹ @stationName</a>
 
 <div class="a-header">
     <h1 class="a-title">@(IsNew ? "Nyt spørgsmål" : "Ret spørgsmål")</h1>
@@ -24,7 +25,7 @@
     <div class="type-options">
         @foreach (QuestionType type in questionTypes)
         {
-            @* TODO (logik): @onclick="() => selectedType = type.Name" så man kan skifte type *@
+            @* Spørgsmålstypen findes ikke i databasen endnu, så den kan ikke gemmes *@
             <button type="button" class="type-option @(type.Name == selectedType ? "a-selected" : "")">
                 <img src="@type.Icon" alt="" />
                 <span>@type.Name</span>
@@ -37,12 +38,11 @@
 <section class="a-card question-form">
     <div class="form-main">
         <label class="a-label" for="question-text">Spørgsmål</label>
-        @* TODO (logik): skift value="..." ud med @bind="questionText" så det man skriver gemmes i variablen *@
-        <input id="question-text" class="a-input" type="text" value="@questionText" />
+        <input id="question-text" class="a-input" type="text" @bind="questionText" />
 
         <div class="read-aloud">
             <span>Læs spørgsmålet højt for børnene</span>
-            @* TODO (logik): @onclick="() => readAloud = !readAloud" *@
+            @* "Læs højt" findes ikke i databasen endnu *@
             <button type="button" class="a-toggle @(readAloud ? "a-on" : "")" aria-label="Læs højt"></button>
         </div>
 
@@ -56,11 +56,9 @@
                     <span class="answer-badge-icon" style="-webkit-mask-image:url('/images/kids/answer-@(style.Icon).svg'); mask-image:url('/images/kids/answer-@(style.Icon).svg')"></span>
                 </span>
 
-                @* TODO (logik): @bind="answer.Text" (gør AnswerRow til en class med { get; set; } først) *@
-                <input class="a-input answer-input" type="text" value="@answer.Text" placeholder="Svar @(i + 1)" />
+                <input class="a-input answer-input" type="text" @bind="answer.Text" placeholder="Svar @(i + 1)" />
 
-                @* TODO (logik): @onclick som sætter Correct = true på dette svar og false på de andre *@
-                <button type="button" class="correct-mark @(answer.Correct ? "is-correct" : "")" title="Markér som det rigtige svar">
+                <button type="button" class="correct-mark @(answer.Correct ? "is-correct" : "")" title="Markér som det rigtige svar" @onclick="() => MarkCorrect(answer)">
                     @if (answer.Correct)
                     {
                         <img src="images/admin/check-white.svg" alt="Rigtigt svar" />
@@ -84,26 +82,38 @@
         </button>
 
         <label class="a-label fact-label" for="fact">Vidste du? (vises efter svaret)</label>
+        @* "Vidste du?" findes ikke i databasen endnu, så teksten gemmes ikke *@
         <textarea id="fact" class="a-input" rows="4">@fact</textarea>
 
         <div class="number-fields">
             <div>
                 <label class="a-label" for="time">Tid</label>
-                <input id="time" class="a-input" type="number" min="5" value="@seconds" />
+                <input id="time" class="a-input" type="number" min="5" @bind="seconds" />
             </div>
             <div>
                 <label class="a-label" for="points">Point</label>
-                <input id="points" class="a-input" type="number" min="0" step="10" value="@points" />
+                <input id="points" class="a-input" type="number" min="0" step="10" @bind="points" />
             </div>
         </div>
     </div>
 </section>
 
+@if (message != null)
+{
+    <p class="a-hint">@message</p>
+}
+
+@if (!IsNew)
+{
+    <div class="danger-zone">
+        @* Svarene slettes automatisk med (cascade delete i databasen) *@
+        <button type="button" class="a-btn a-btn-danger" @onclick="Delete">Slet spørgsmål</button>
+    </div>
+}
+
 @code {
-    // ===================================================================
-    //  HER SKAL DIN LOGIK STÅ
-    //  Lige nu viser siden eksempel-data, så du kan se designet.
-    // ===================================================================
+    // LOGIK (admin-logik): samme mønster som Mikkels Add...Handler/UpdateMainPageHandler,
+    // men for et spørgsmål og dets svar (AnswerOption).
 
     // Kun én af dem er sat, afhængigt af URL'en:
     //   /admin/spoergsmaal/{QuestionID}               -> ret et eksisterende spørgsmål
@@ -113,29 +123,35 @@
 
     private bool IsNew => QuestionID == null;
 
-    // Services du kan bruge:
     [Inject] public IQuestionService questionService { get; set; } = default!;
     [Inject] public IAnswerOptionService answerOptionService { get; set; } = default!;
     [Inject] public IQuizService quizService { get; set; } = default!;
     [Inject] public IMainPageService mainPageService { get; set; } = default!;
 
-    // ----- Det der vises på siden (eksempel-værdier) -----
-    private string stationName = "Skoven og ådalen";
-    private string selectedType = "Flere valg";
-    private string questionText = "Hvilket dyr bor i skoven?";
-    private bool readAloud = true;
-    private string fact = "Egern gemmer nødder til vinteren og glemmer tit hvor.";
-    private int seconds = 20;
-    private int points = 300;
+    // ----- Det der vises på siden -----
+    private string stationID = string.Empty;
+    private string stationName = string.Empty;
+    private Guid quizID;
+    private int order;
+    private string imagePath = string.Empty;
+    private string questionText = string.Empty;
+    private int seconds = 30;
+    private int points = 100;
+    private string? message;
 
-    private record AnswerRow(string Text, bool Correct);
-    private List<AnswerRow> answers = new()
+    // Kun til designet (findes ikke i databasen endnu)
+    private string selectedType = "Flere valg";
+    private bool readAloud = true;
+    private string fact = string.Empty;
+
+    // Et svar på siden. ID er null for et nyt svar, der ikke er gemt endnu
+    private class AnswerRow
     {
-        new("Egern", true),
-        new("Fisk", false),
-        new("Ko", false),
-        new("Pingvin", false),
-    };
+        public Guid? ID { get; set; }
+        public string Text { get; set; } = string.Empty;
+        public bool Correct { get; set; }
+    }
+    private List<AnswerRow> answers = new();
 
     // ----- Faste lister til designet -----
     private record QuestionType(string Name, string Icon);
@@ -158,32 +174,109 @@
         new("#e5484d", "flower"),
     };
 
-    protected override async Task OnInitializedAsync()
+    protected override async Task OnParametersSetAsync()
     {
-        // TODO (logik):
-        // Ret et spørgsmål (IsNew == false):
-        //   var question = await questionService.GetQuestionByID(Guid.Parse(QuestionID!));
-        //   questionText = question.QuestionText;  seconds = question.QuestionTimeSeconds;  points = question.QuestionPointValue;
-        //   var options = await answerOptionService.GetAnswerOptionsByQuestionID(question.ID);
-        //   answers = options.Select(o => new AnswerRow(o.AnswerOptionText, o.Correct)).ToList();
-        //   Find også stationen (quiz -> mainPage) så stationName og "‹ Tilbage"-linket passer.
-        // Nyt spørgsmål (IsNew == true):
-        //   Start med tomme felter og 4 tomme svar.
-        await Task.CompletedTask;
+        message = null;
+
+        if (IsNew)
+        {
+            stationID = StationID!;
+            List<QuizDTO> quizzes = await quizService.GetQuizzesByMainPageID(Guid.Parse(stationID));
+            quizID = quizzes.First().ID; // "+ Nyt spørgsmål" vises kun når stationen har en quiz
+            List<QuestionDTO> existing = await questionService.GetQuestionsByQuizID(quizID);
+            order = existing.Count == 0 ? 1 : existing.Max(q => q.QuestionOrder) + 1;
+
+            questionText = string.Empty;
+            seconds = 30;
+            points = 100;
+            imagePath = string.Empty;
+            answers = Enumerable.Range(0, 4).Select(_ => new AnswerRow()).ToList();
+            answers[0].Correct = true;
+        }
+        else
+        {
+            // FIX B4: spørgsmålet kommer med sine svar (AnswerOptions)
+            QuestionDTO question = await questionService.GetQuestionByID(Guid.Parse(QuestionID!));
+            quizID = question.QuizID;
+            order = question.QuestionOrder;
+            questionText = question.QuestionText;
+            seconds = question.QuestionTimeSeconds;
+            points = question.QuestionPointValue;
+            imagePath = question.QuestionFilePath;
+            answers = question.AnswerOptions
+                .Select(o => new AnswerRow { ID = o.ID, Text = o.AnswerOptionText, Correct = o.Correct })
+                .ToList();
+            while (answers.Count < 4) answers.Add(new AnswerRow()); // altid 4 felter, som i Figma
+
+            QuizDTO quiz = await quizService.GetQuizByID(quizID);
+            stationID = quiz.MainPageID.ToString();
+        }
+
+        MainPageDTO mainPage = await mainPageService.GetMainPageByID(Guid.Parse(stationID));
+        stationName = mainPage.MainPageTitle;
+    }
+
+    // Kun ét svar kan være det rigtige
+    private void MarkCorrect(AnswerRow correctAnswer)
+    {
+        foreach (AnswerRow answer in answers)
+            answer.Correct = answer == correctAnswer;
     }
 
     private void Cancel()
     {
-        // TODO (logik): gå tilbage til stationens spørgsmål
-        //   Navigation.NavigateTo($"admin/stationer/{StationID}");
+        Navigation.NavigateTo($"admin/stationer/{stationID}");
     }
 
     private async Task Save()
     {
-        // TODO (logik):
-        //   Nyt:   await questionService.AddQuestion(new QuestionDTO(...)); og AddAnswerOption for hvert svar
-        //   Ret:   await questionService.UpdateQuestion(...); og UpdateAnswerOption for hvert svar
-        //   Bagefter: gå tilbage til listen
-        await Task.CompletedTask;
+        if (string.IsNullOrWhiteSpace(questionText))
+        {
+            message = "Skriv et spørgsmål";
+            return;
+        }
+
+        Guid questionID;
+        if (IsNew)
+        {
+            // POST giver spørgsmålet et nyt ID i API'en, og servicen returnerer kun statuskoden.
+            // Derfor husker vi de ID'er der fandtes før, og finder det nye bagefter.
+            List<QuestionDTO> before = await questionService.GetQuestionsByQuizID(quizID);
+            await questionService.AddQuestion(new QuestionDTO(Guid.NewGuid(), questionText, imagePath, seconds, order, points,
+                quizID, new List<AnswerOptionDTO>()));
+            List<QuestionDTO> after = await questionService.GetQuestionsByQuizID(quizID);
+            questionID = after.First(q => before.All(b => b.ID != q.ID)).ID;
+        }
+        else
+        {
+            questionID = Guid.Parse(QuestionID!);
+            await questionService.UpdateQuestion(new QuestionDTO(questionID, questionText, imagePath, seconds, order, points,
+                quizID, new List<AnswerOptionDTO>()));
+        }
+
+        // Svarene: nye gemmes, rettede opdateres, og tømte felter slettes
+        foreach (AnswerRow answer in answers)
+        {
+            bool empty = string.IsNullOrWhiteSpace(answer.Text);
+            AnswerOptionDTO dto = new AnswerOptionDTO(answer.ID ?? Guid.NewGuid(), answer.Text, answer.Correct, questionID);
+
+            if (answer.ID == null && !empty)
+                await answerOptionService.AddAnswerOption(dto);
+            else if (answer.ID != null && !empty)
+                await answerOptionService.UpdateAnswerOption(dto);
+            else if (answer.ID != null && empty)
+                await answerOptionService.DeleteAnswerOption(answer.ID.Value);
+        }
+
+        Navigation.NavigateTo($"admin/stationer/{stationID}");
+    }
+
+    private async Task Delete()
+    {
+        bool sure = await JS.InvokeAsync<bool>("confirm", "Slet spørgsmålet og dets svar?");
+        if (!sure) return;
+
+        await questionService.DeleteQuestion(Guid.Parse(QuestionID!));
+        Navigation.NavigateTo($"admin/stationer/{stationID}");
     }
 }

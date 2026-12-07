@@ -189,3 +189,9 @@
 .number-fields .a-input {
     height: 42px;
 }
+
+/* LOGIK (admin-logik): "Slet spørgsmål" nederst */
+.danger-zone {
+    max-width: 940px;
+    margin-top: 20px;
+}
