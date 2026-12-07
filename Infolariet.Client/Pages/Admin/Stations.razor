@@ -2,6 +2,7 @@
 @layout AdminLayout
 @inject NavigationManager Navigation
 @using Client.IServices
+@using Infolariet.Domain.Entity @* FIX B9 (se bugs.md): MainPageDTO's lister er Domain-typer (InfoPage, Quiz) *@
 @inject IMainPageService mainPageService
 
 <PageTitle>Stationer</PageTitle>
@@ -14,20 +15,46 @@
     <button type="button" class="new-station-button" @onclick="NewStation">+ Ny station</button>
 </div>
 
+@if (showNewForm)
+{
+    <section class="a-card new-station-form">
+        <label class="a-label" for="new-title">Navn</label>
+        <input id="new-title" class="a-input" @bind="newTitle" placeholder="Fx Skoven og ådalen" />
+
+        <label class="a-label" for="new-text">Tekst</label>
+        <input id="new-text" class="a-input" @bind="newText" placeholder="Fx Velkommen til skoven!" />
+
+        <label class="a-label" for="new-color">Farve</label>
+        <input id="new-color" type="color" @bind="newColor" />
+
+        <div class="a-actions">
+            <button type="button" class="a-btn a-btn-outline" @onclick="() => showNewForm = false">Annuller</button>
+            <button type="button" class="a-btn a-btn-green" @onclick="SaveNewStation">Gem station</button>
+        </div>
+    </section>
+}
+
+@if (message != null)
+{
+    <p class="a-hint">@message</p>
+}
+
 <div class="stations-grid">
     @foreach (var station in stations)
     {
+        @* FIX B9 (se bugs.md): kortet brugte de gamle StationCard-felter (Color, Icon, Name, ...),
+           som MainPageDTO ikke har. Nu bruges MainPageDTO's felter. Ikon og status findes ikke
+           i databasen endnu, så de er faste indtil videre. Stationens tekst vises under navnet
+           (antal quizzer/infosider kan ikke vises: API'en sender listerne tomme, se B4). *@
         <div class="station-card">
-            <div class="station-color" style="background-color: @station.Color">
-                <img src="images/icons/@(station.Icon).svg" alt="" class="station-icon" />
+            <div class="station-color" style="background-color: @station.MainPageColor">
+                <img src="images/icons/tree.svg" alt="" class="station-icon" />
             </div>
 
             <div class="station-info">
-                <h2 class="station-name">@station.Name</h2>
-                <p class="station-meta">@station.QuestionCount spørgsmål · @station.Screen</p>
-                <span class="station-status @(station.IsActive ? "status-active" : "status-draft")">
-                    @(station.IsActive ? "Aktiv" : "Kladde")
-                </span>
+                <h2 class="station-name">@station.MainPageTitle</h2>
+                <p class="station-meta">@station.MainPageText</p>
+                <span class="station-status status-active">Aktiv</span>
             </div>
 
             <button type="button" class="station-edit" @onclick="() => EditStation(station)">Ret ›</button>
@@ -36,9 +63,52 @@
 </div>
 
 @code {
-    // Kun et kort over hvad hvert station-kort viser.
-    // TODO: hent stationerne fra API'en (IMainPageService) i stedet for testdata.
-    private record StationCard(string Name, int QuestionCount, string Screen, bool IsActive, string Color, string Icon);
+
+    private async Task SaveNewStation()
+    {
+        // 1. A small check, so you can't save an empty station
+        if (string.IsNullOrWhiteSpace(newTitle))
+        {
+            message = "Skriv et navn til stationen";
+            return;
+        }
+
+        // 2. Build a DTO. The ID doesn't matter: the API creates a new one
+        MainPageDTO newStation = new MainPageDTO(
+            Guid.Empty,
+            newTitle,
+            newText,
+            string.Empty,       // no image yet
+            newColor,
+            new List<InfoPage>(),   // FIX B9 (se bugs.md): kræver @using Infolariet.Domain.Entity øverst
+            new List<Quiz>());
+
+        // 3. Send it to the API: POST api/mainpage
+        int statusCode = await mainPageService.AddMainPage(newStation);
+
+        // 4. Check the answer and update the page
+        if (statusCode == 200)
+        {
+            message = $"Stationen \"{newTitle}\" er gemt";
+            newTitle = string.Empty;
+            newText = string.Empty;
+            showNewForm = false;
+            await LoadStations();       // fetch the list again, so the new station appears
+        }
+        else
+        {
+            message = $"Noget gik galt (statuskode {statusCode})";
+        }
+    }
+
+    // FIX B9 (se bugs.md): felterne manglede, og "ShowNewForm" hed noget andet end
+    // "showNewForm" i HTML'en (C# skelner mellem store og små bogstaver).
+    // Den ubrugte StationCard-record er fjernet.
+    private bool showNewForm = false;
+    private string newTitle = string.Empty;
+    private string newText = string.Empty;
+    private string newColor = "#3e8e41";
+    private string? message;
 
     private List<MainPageDTO> stations = new();
 
@@ -54,16 +124,14 @@
 
     private void NewStation()
     {
-        // TODO: opret ny station
+        showNewForm = true; // FIX B9: samme navn som i HTML'en
+        message = null;
     }
 
     private void EditStation(MainPageDTO station)
     {
-        Navigation.NavigateTo($"admin/station/{station.ID}");
-        // TODO (logik): når kortene kommer fra databasen, brug stationens rigtige ID:
-        //   Navigation.NavigateTo($"admin/stationer/{station.ID}");
-        // Indtil da går alle kort til eksempel-siden, så du kan se designet:
-        Navigation.NavigateTo("admin/stationer/eksempel");
+        // FIX B9 (se bugs.md): før blev der navigeret to gange (og den første adresse
+        // "admin/station/" findes ikke), så alle kort endte på eksempel-siden.
+        Navigation.NavigateTo($"admin/stationer/{station.ID}");
     }
 }
-*@

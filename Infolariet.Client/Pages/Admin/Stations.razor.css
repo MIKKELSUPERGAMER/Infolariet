@@ -131,3 +131,11 @@
 .station-edit:hover {
     text-decoration: underline;
 }
+
+/* FIX B9 (se bugs.md): formularen til "+ Ny station" havde ingen opstilling */
+.new-station-form {
+    display: grid;
+    gap: 8px;
+    max-width: 940px;
+    margin-top: 20px;
+}

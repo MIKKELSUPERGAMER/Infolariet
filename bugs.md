@@ -83,7 +83,9 @@ This list was written after reviewing the API's create, read, update and delete 
 - The button has no text.
 - The save also hits B1.
 
-### [ ] B9: Stations.razor doesn't compile
+### [x] B9: Stations.razor doesn't compile
+**Fixed (only fix on this branch):** fixed `showNewForm` and the missing fields, made the cards use the `MainPageDTO` fields (title, color, text), made `EditStation` navigate once to `admin/stationer/{ID}`, removed `StationCard` and added the form CSS. Marked `FIX B9`. B1–B8 and B10 are NOT fixed here, so saving a new station works, but its color is ignored (B2).
+
 **Where:** `Infolariet.Client/Pages/Admin/Stations.razor`. Work in progress since the commit "working on stations".
 
 **What goes wrong:**
