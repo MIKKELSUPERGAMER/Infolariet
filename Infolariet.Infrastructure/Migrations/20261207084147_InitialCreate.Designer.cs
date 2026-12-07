@@ -12,7 +12,7 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace Infolariet.Infrastructure.Migrations
 {
     [DbContext(typeof(InfolarietDbContext))]
-    [Migration("20261204083404_InitialCreate")]
+    [Migration("20261207084147_InitialCreate")]
     partial class InitialCreate
     {
         /// <inheritdoc />
@@ -65,45 +65,45 @@ namespace Infolariet.Infrastructure.Migrations
                     b.HasData(
                         new
                         {
-                            ID = new Guid("3dfebbcd-5ecb-4b3a-85f1-ddbbf58260a9"),
+                            ID = new Guid("5c54ac53-55aa-40dc-a9c7-dff6ffbfa883"),
                             AnswerOptionText = "Sandt",
                             Correct = false,
-                            QuestionID = new Guid("418e540f-1186-4f69-a1c1-443e6636a97f")
+                            QuestionID = new Guid("1547dbbd-bf0d-427f-802e-b927889a1b3b")
                         },
                         new
                         {
-                            ID = new Guid("736a03bd-189d-46bb-9d0e-44351a5487dc"),
+                            ID = new Guid("2f38e3ed-3ce1-4103-9661-5f2774f4a019"),
                             AnswerOptionText = "Falskt",
                             Correct = true,
-                            QuestionID = new Guid("418e540f-1186-4f69-a1c1-443e6636a97f")
+                            QuestionID = new Guid("1547dbbd-bf0d-427f-802e-b927889a1b3b")
                         },
                         new
                         {
-                            ID = new Guid("be1f09d3-3a65-4a21-b6c6-96ec41ad25fa"),
+                            ID = new Guid("cefc381b-a9ae-4760-8a84-89ddc08d19e2"),
                             AnswerOptionText = "Bredsten",
                             Correct = false,
-                            QuestionID = new Guid("99e71c14-9658-43b4-a454-5b24f0666c85")
+                            QuestionID = new Guid("5632d789-9596-4c01-8ee9-901f14d9f4b5")
                         },
                         new
                         {
-                            ID = new Guid("62cca9e8-2a2a-42d5-afc3-9b2f0a3a7196"),
+                            ID = new Guid("b006b8f7-17fe-4e4d-b691-fb6204e29b20"),
                             AnswerOptionText = "Vejle",
                             Correct = true,
-                            QuestionID = new Guid("99e71c14-9658-43b4-a454-5b24f0666c85")
+                            QuestionID = new Guid("5632d789-9596-4c01-8ee9-901f14d9f4b5")
                         },
                         new
                         {
-                            ID = new Guid("27babe98-d23f-46cc-b8ee-d78e4ce9929e"),
+                            ID = new Guid("24dc126a-10b2-4ccf-a269-505a97db1a41"),
                             AnswerOptionText = "Kolding",
                             Correct = false,
-                            QuestionID = new Guid("99e71c14-9658-43b4-a454-5b24f0666c85")
+                            QuestionID = new Guid("5632d789-9596-4c01-8ee9-901f14d9f4b5")
                         },
                         new
                         {
-                            ID = new Guid("abd46271-113f-45ac-aad9-98450f9fed8a"),
+                            ID = new Guid("7a0ec5ff-82c8-43fc-819b-ff2a0e789af2"),
                             AnswerOptionText = "Horsens",
                             Correct = false,
-                            QuestionID = new Guid("99e71c14-9658-43b4-a454-5b24f0666c85")
+                            QuestionID = new Guid("5632d789-9596-4c01-8ee9-901f14d9f4b5")
                         });
                 });
 
@@ -136,10 +136,10 @@ namespace Infolariet.Infrastructure.Migrations
                     b.HasData(
                         new
                         {
-                            ID = new Guid("4bfa1f17-8578-42b1-985e-cfd61109ba8f"),
+                            ID = new Guid("d00c5397-2cf1-48fe-8492-f32ca0583009"),
                             AvatarFilePath = "images/jotchua.jpg",
                             Name = "Mikkel Hedegaard",
-                            QuizID = new Guid("dcc297b4-bbd6-41d9-8e5f-237c22c4142d"),
+                            QuizID = new Guid("f1317067-f606-40f1-90aa-2248803fe186"),
                             Score = 100
                         });
                 });
@@ -174,11 +174,11 @@ namespace Infolariet.Infrastructure.Migrations
                     b.HasData(
                         new
                         {
-                            ID = new Guid("81b295f3-1270-4ff1-8357-b18cbdba6d37"),
+                            ID = new Guid("f0a15a55-4068-4ffc-850b-1b5ffb52e7b1"),
                             InfoPageFilePath = "images/jotchua.jpg",
                             InfoPageText = "På denne side kan du læse om affaldssortering.",
                             InfoPageTitle = "Affaldssortering",
-                            MainPageID = new Guid("b7b8f998-04bc-4073-8e8f-303a98ef9c55")
+                            MainPageID = new Guid("9e07678c-beed-4c63-92cf-cbb4d7e1ba8c")
                         });
                 });
 
@@ -212,16 +212,16 @@ namespace Infolariet.Infrastructure.Migrations
                     b.HasData(
                         new
                         {
-                            ID = new Guid("7db49d13-50f3-4d00-b6d5-30cf077e94fd"),
-                            InfoPageID = new Guid("81b295f3-1270-4ff1-8357-b18cbdba6d37"),
+                            ID = new Guid("ad6668ca-2d6a-4d0d-bab1-d16c3fe6a94a"),
+                            InfoPageID = new Guid("f0a15a55-4068-4ffc-850b-1b5ffb52e7b1"),
                             InfoSubPageFilePath = "images/jotchua.jpg",
                             InfoSubPageText = "Dette er en kort beskrivelse af Undermenu 1.",
                             InfoSubPageTitle = "Undermenu 1"
                         },
                         new
                         {
-                            ID = new Guid("2a0a739d-2140-45c9-8c70-7eb385dbdc76"),
-                            InfoPageID = new Guid("81b295f3-1270-4ff1-8357-b18cbdba6d37"),
+                            ID = new Guid("41f31be8-dc3b-41b5-a377-861829d76f8d"),
+                            InfoPageID = new Guid("f0a15a55-4068-4ffc-850b-1b5ffb52e7b1"),
                             InfoSubPageFilePath = "images/jotchua.jpg",
                             InfoSubPageText = "Dette er en kort beskrivelse af Undermenu 2.",
                             InfoSubPageTitle = "Undermenu 2"
@@ -257,7 +257,7 @@ namespace Infolariet.Infrastructure.Migrations
                     b.HasData(
                         new
                         {
-                            ID = new Guid("b7b8f998-04bc-4073-8e8f-303a98ef9c55"),
+                            ID = new Guid("9e07678c-beed-4c63-92cf-cbb4d7e1ba8c"),
                             MainPageColor = "forestgreen",
                             MainPageFilePath = "images/jotchua.jpg",
                             MainPageText = "Velkommen til Genbrugsbyen!",
@@ -300,23 +300,23 @@ namespace Infolariet.Infrastructure.Migrations
                     b.HasData(
                         new
                         {
-                            ID = new Guid("418e540f-1186-4f69-a1c1-443e6636a97f"),
+                            ID = new Guid("1547dbbd-bf0d-427f-802e-b927889a1b3b"),
                             QuestionFilePath = "images/jotchua.jpg",
                             QuestionOrder = 1,
                             QuestionPointValue = 100,
                             QuestionText = "Sandt eller falskt, papirservietter SKAL i restaffald (sort pose).",
                             QuestionTimeSeconds = 30,
-                            QuizID = new Guid("dcc297b4-bbd6-41d9-8e5f-237c22c4142d")
+                            QuizID = new Guid("f1317067-f606-40f1-90aa-2248803fe186")
                         },
                         new
                         {
-                            ID = new Guid("99e71c14-9658-43b4-a454-5b24f0666c85"),
+                            ID = new Guid("5632d789-9596-4c01-8ee9-901f14d9f4b5"),
                             QuestionFilePath = "images/jotchua.jpg",
                             QuestionOrder = 2,
                             QuestionPointValue = 100,
                             QuestionText = "I hvilken by ligger Økolariet?",
                             QuestionTimeSeconds = 30,
-                            QuizID = new Guid("dcc297b4-bbd6-41d9-8e5f-237c22c4142d")
+                            QuizID = new Guid("f1317067-f606-40f1-90aa-2248803fe186")
                         });
                 });
 
@@ -350,8 +350,8 @@ namespace Infolariet.Infrastructure.Migrations
                     b.HasData(
                         new
                         {
-                            ID = new Guid("dcc297b4-bbd6-41d9-8e5f-237c22c4142d"),
-                            MainPageID = new Guid("b7b8f998-04bc-4073-8e8f-303a98ef9c55"),
+                            ID = new Guid("f1317067-f606-40f1-90aa-2248803fe186"),
+                            MainPageID = new Guid("9e07678c-beed-4c63-92cf-cbb4d7e1ba8c"),
                             QuizFilePath = "images/jotchua.jpg",
                             QuizText = "Denne quiz tester din viden om affaldssortering.",
                             QuizTitle = "Sorteringsquiz"
