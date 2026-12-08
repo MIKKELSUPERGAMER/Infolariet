@@ -69,8 +69,14 @@ This list was written after reviewing the API's create, read, update and delete 
 
 **Fix:** use DTO lists, such as `List<QuizDTO>`, or remove the lists.
 
-### [ ] B6: No authentication
-**Still open:** this needs JWT login, a database change for the admin user and login in the client. It's a feature of its own, not a quick fix.
+### [x] B6: No authentication
+**Fixed on `alpha`:** JWT login has been added.
+- **Login:** `POST api/admin/login` in `AdminController` checks the username and hashed password and returns a token that lasts 8 hours. The code is in `Infolariet.API/Auth/`, and the settings are in the `Jwt` section of `appsettings.json`.
+- **Protected endpoints:** every POST, PUT and DELETE has `[Authorize]`, except the high-score POST, which the kids' quiz uses. All GETs stay open.
+- **Admin user:** the `Admin` entity now has `Username` and `PasswordHash` (hashed with `PasswordHasher`). Migration `AddAdminLogin` seeds one admin.
+- **Login details:** username `admin`, password `admin123` (see `AdminConfiguration.cs`). Change them before going to production.
+- **Client:** `AuthService` saves the token in sessionStorage and sends it with every request. `AdminLayout` sends you to the login page when you're not logged in, and "Log ud" logs you out.
+- **Note:** the `Jwt:Key` in `appsettings.json` belongs in user secrets or an environment variable in production.
 
 **Where:** `AdminController.cs` is empty, and no endpoint has `[Authorize]`.
 

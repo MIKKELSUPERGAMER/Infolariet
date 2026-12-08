@@ -9,6 +9,7 @@ namespace Infolariet.Infrastructure.IRepository
     {
         Task<List<Admin>> GetAllAdminsAsync();
         Task<Admin> GetAdminByIDAsync(Guid id);
+        Task<Admin?> GetAdminByUsernameAsync(string username); // JWT (se bugs.md B6): bruges af login
         Task AddAdminAsync(Admin admin);
         Task UpdateAdminAsync(Admin admin);
         Task DeleteAdminAsync(Guid id);

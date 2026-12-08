@@ -1,6 +1,7 @@
 ﻿using Infolariet.Infrastructure.IRepository;
 using Infolariet.Shared.DTO;
 using Infolariet.Shared.DTOMapper;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using System.Net;
 
@@ -17,6 +18,7 @@ namespace Infolariet.API.Controllers
         }
         
         //CREATE
+        // JWT (se bugs.md B6): ingen [Authorize] her, børnene gemmer deres highscore uden login
         [HttpPost]
         [EndpointSummary("Summary: Adds a new HiScoreEntry.")]
         public async Task<IActionResult> AddHiScoreEntry(HiScoreEntryDTO hiScoreEntryDTO)
@@ -64,6 +66,7 @@ namespace Infolariet.API.Controllers
         }*/
 
         //DELETE
+        [Authorize] // JWT (se bugs.md B6): kun en logget-ind admin må ændre data
         [HttpDelete("{id}")]
         [EndpointSummary("Summary: Deletes the HiScoreEntry with the specified ID.")]
         // FIX B3 (se bugs.md): 404 når ID'et ikke findes (før: crash på Remove(null)), ellers 204

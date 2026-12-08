@@ -20,5 +20,6 @@ builder.Services.AddScoped<IInfoSubPageService, InfoSubPageService>();
 builder.Services.AddScoped<IMainPageService, MainPageService>();
 builder.Services.AddScoped<IQuestionService, QuestionService>();
 builder.Services.AddScoped<IQuizService, QuizService>();
+builder.Services.AddScoped<IAuthService, AuthService>(); // JWT (se bugs.md B6): admin-login
 
 await builder.Build().RunAsync();

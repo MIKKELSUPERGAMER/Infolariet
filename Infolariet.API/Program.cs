@@ -1,3 +1,4 @@
+using Infolariet.API.Auth;
 using Infolariet.Infrastructure;
 using Infolariet.Infrastructure.Data;
 using Infolariet.Infrastructure.IRepository;
@@ -41,6 +42,9 @@ builder.Services.AddScoped<IMainPageRepository, MainPageRepository>();
 builder.Services.AddScoped<IQuestionRepository, QuestionRepository>();
 builder.Services.AddScoped<IQuizRepository, QuizRepository>();
 
+// JWT (se bugs.md B6): login med token. Opsætningen står i Auth/JwtSetup.cs, nøglen i appsettings.json ("Jwt")
+builder.Services.AddJwtAuth(builder.Configuration);
+
 builder.Services.AddCors(options =>
 {
     options.AddPolicy("AllowBlazorOrigin", policy =>
@@ -69,6 +73,7 @@ app.UseHttpsRedirection();
 
 app.UseCors("AllowBlazorOrigin");
 
+app.UseAuthentication(); // JWT (se bugs.md B6): læser token'et fra "Authorization: Bearer ..." (skal stå før UseAuthorization)
 app.UseAuthorization();
 
 app.MapControllers();

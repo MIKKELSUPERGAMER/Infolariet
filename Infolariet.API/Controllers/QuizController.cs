@@ -1,6 +1,7 @@
 ﻿using Infolariet.Infrastructure.IRepository;
 using Infolariet.Shared.DTO;
 using Infolariet.Shared.DTOMapper;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using System.Net;
 
@@ -17,6 +18,7 @@ namespace Infolariet.API.Controllers
         }
 
         //CREATE
+        [Authorize] // JWT (se bugs.md B6): kun en logget-ind admin må ændre data
         [HttpPost]
         [EndpointSummary("Summary: Adds a new Quiz.")]
         public async Task<IActionResult> AddQuiz(QuizDTO quizDTO)
@@ -54,6 +56,7 @@ namespace Infolariet.API.Controllers
         }
 
         //UPDATE
+        [Authorize] // JWT (se bugs.md B6): kun en logget-ind admin må ændre data
         [HttpPut]
         [EndpointSummary("Summary: Updates the Quiz with the ID specified in the JSON body.")]
         // FIX B1 (se bugs.md): før lavede DTOToQuiz en NY entity med et nyt ID, så intet blev gemt,
@@ -70,6 +73,7 @@ namespace Infolariet.API.Controllers
         }
 
         //DELETE
+        [Authorize] // JWT (se bugs.md B6): kun en logget-ind admin må ændre data
         [HttpDelete("{id}")]
         [EndpointSummary("Summary: Deletes the Quiz with the specified ID.")]
         // FIX B3 (se bugs.md): 404 når ID'et ikke findes (før: crash på Remove(null)), ellers 204

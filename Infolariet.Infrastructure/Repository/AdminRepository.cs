@@ -34,6 +34,12 @@ namespace Infolariet.Infrastructure.Repository
             return await _context.Admins.FindAsync(id);
         }
 
+        // JWT (se bugs.md B6): login slår admin op på brugernavn
+        public async Task<Admin?> GetAdminByUsernameAsync(string username)
+        {
+            return await _context.Admins.FirstOrDefaultAsync(a => a.Username == username);
+        }
+
         //UPDATE
         public async Task UpdateAdminAsync(Admin admin)
         {

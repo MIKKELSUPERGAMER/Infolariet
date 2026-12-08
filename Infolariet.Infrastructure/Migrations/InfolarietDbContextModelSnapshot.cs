@@ -28,13 +28,28 @@ namespace Infolariet.Infrastructure.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uniqueidentifier");
 
-                    b.Property<string>("Password")
+                    b.Property<string>("PasswordHash")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<string>("Username")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(450)");
+
                     b.HasKey("ID");
 
+                    b.HasIndex("Username")
+                        .IsUnique();
+
                     b.ToTable("Admins");
+
+                    b.HasData(
+                        new
+                        {
+                            ID = new Guid("550dd150-4d16-43ab-97f4-d36bd4c4cfb0"),
+                            PasswordHash = "AQAAAAIAAYagAAAAEFo15t5li3dtMxcwRkXJ/4vds2XJkHTz8hHVfVmm4h6Yodkd4xngBAqG+lssNNWt7Q==",
+                            Username = "admin"
+                        });
                 });
 
             modelBuilder.Entity("Infolariet.Domain.Entity.AnswerOption", b =>
