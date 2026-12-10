@@ -56,31 +56,31 @@ else
 
         @if (question.QuestionType == QuestionType.PictureChoice)
         {
-            <ProgressLeaves Done="question.QuestionOrder" Total="questions.Count" Top="240" />
+            <ProgressLeaves Done="Position" Total="questions.Count" Top="240" />
             <PictureChoiceScreen AnswerOptions="answerOptions" OnSelect="SelectAnswerOption" />
         }
         else if (question.QuestionType == QuestionType.Slider)
         {
-            <ProgressLeaves Done="question.QuestionOrder" Total="questions.Count" Top="240" />
+            <ProgressLeaves Done="Position" Total="questions.Count" Top="240" />
             <SliderScreen Max="question.SliderMax" Unit="@question.SliderUnit" OnAnswer="AnswerSlider" />
         }
         else if (question.QuestionType == QuestionType.Sorting)
         {
-            <ProgressLeaves Done="question.QuestionOrder" Total="questions.Count" Top="210" />
+            <ProgressLeaves Done="Position" Total="questions.Count" Top="210" />
             <SortingScreen Items="answerOptions" OnSorted="AnswerSorting" />
         }
         else if (IsTrueFalse)
         {
-            <ProgressLeaves Done="question.QuestionOrder" Total="questions.Count" Top="260" />
+            <ProgressLeaves Done="Position" Total="questions.Count" Top="260" />
 
             <div class="k-pos k-image k-pop question-image-truefalse">
                 <QuestionImage FilePath="@question.QuestionFilePath" />
             </div>
 
             <div class="k-answers">
-                @for (int i = 0; i < answerOptions.Count; i++)
+                @for (int i = 0; i < TrueFalseAnswers.Count; i++)
                 {
-                    AnswerOptionDTO answerOption = answerOptions[i];
+                    AnswerOptionDTO answerOption = TrueFalseAnswers[i];
                     bool isFirst = i == 0;
                     <button type="button" class="k-answer k-answer-big k-enter" style="--d:@(300 + i * 100)ms; background-color:@(isFirst ? "#43a047" : "#e5484d")" @onclick="() => SelectAnswerOption(answerOption)">
                         <span class="k-answer-badge">
@@ -94,7 +94,7 @@ else
         else
         {
             <p class="k-points k-enter question-points">@question.QuestionPointValue point</p>
-            <ProgressLeaves Done="question.QuestionOrder" Total="questions.Count" Top="490" />
+            <ProgressLeaves Done="Position" Total="questions.Count" Top="490" />
 
             <div class="k-pos k-image k-pop question-image">
                 <QuestionImage FilePath="@question.QuestionFilePath" />
@@ -168,6 +168,16 @@ else
 
     //præcis 2 svar = sandt/falsk-layoutet
     private bool IsTrueFalse => answerOptions.Count == 2;
+
+    // Hvilket spørgsmål i rækken det er (1, 2, 3 ...). Bruges af bladene i stedet for QuestionOrder,
+    // fordi numrene kan have huller når et spørgsmål er slettet
+    private int Position => questions.FindIndex(q => q.ID == question.ID) + 1;
+
+    // FIX: svarene kommer også i tilfældig rækkefølge, og den første knap er den grønne med flueben.
+    // Så "Falsk" sættes altid sidst, ellers kunne "Falsk" få den grønne knap og "Sandt" den røde.
+    private List<AnswerOptionDTO> TrueFalseAnswers => answerOptions
+        .OrderBy(a => a.AnswerOptionText.Trim().StartsWith("Falsk", StringComparison.OrdinalIgnoreCase))
+        .ToList();
 
     protected override async Task OnInitializedAsync()
     {
@@ -285,17 +295,12 @@ else
 
     async Task GetNextQuestionHandler()
     {
-        questions = await questionService.GetQuestionsByQuizID(quiz.ID);
+        // FIX: API'en sender spørgsmålene i tilfældig rækkefølge (databasen sorterer ikke efter QuestionOrder),
+        // så de sorteres her. Ellers kunne "næste" springe et spørgsmål over, fx 1 -> 3, så 2 aldrig blev vist.
+        // Næste er det første med et højere nummer, så det virker også når et nummer mangler efter en sletning.
+        questions = (await questionService.GetQuestionsByQuizID(quiz.ID)).OrderBy(q => q.QuestionOrder).ToList();
         int currentQuestionOrder = question.QuestionOrder;
-        int questionsCount = questions.Count;
-        if (questions.Count == currentQuestionOrder)
-        {
-            nextQuestion = null;
-        }
-        else
-        {
-            nextQuestion = questions.FirstOrDefault(q => q.QuestionOrder > currentQuestionOrder);
-        }
+        nextQuestion = questions.FirstOrDefault(q => q.QuestionOrder > currentQuestionOrder);
     }
 
     async Task GetAnswerOptionsHandler()

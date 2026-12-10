@@ -310,6 +310,49 @@ public class QuestionTypeTests : BunitContext
         _questions.DidNotReceive().AddQuestion(Arg.Any<QuestionDTO>());
     }
 
+    // Fejlen: ved Billedvalg vælger man et billede til hvert svar, men svar uden tekst blev ikke gemt,
+    // så spørgsmålet endte uden svar, og børnene så ingen billedknapper
+    [Fact]
+    public void Editor_PictureChoice_PicturesWithoutText_AreSaved()
+    {
+        var page = RenderNewQuestionEditor();
+
+        page.Find("#question-text").Change("Hvilket dyr er en odder?");
+        ChooseType(page, "Billedvalg");
+        PickAnswerImage(page, 0, "odder.png");
+        PickAnswerImage(page, 1, "bæver.png");
+        page.FindAll("button").Single(b => b.TextContent == "Gem").Click();
+
+        _questions.Received().AddQuestion(Arg.Is<QuestionDTO>(q => q.QuestionType == QuestionType.PictureChoice));
+        _answers.Received(2).AddAnswerOption(Arg.Is<AnswerOptionDTO>(a => a.AnswerOptionFilePath.StartsWith("data:image/png;base64,")));
+        _answers.Received(1).AddAnswerOption(Arg.Is<AnswerOptionDTO>(a => a.Correct));
+    }
+
+    [Fact]
+    public void Editor_PictureChoice_OnlyOnePicture_ShowsMessage_AndSavesNothing()
+    {
+        var page = RenderNewQuestionEditor();
+
+        page.Find("#question-text").Change("Hvilket dyr er en odder?");
+        ChooseType(page, "Billedvalg");
+        PickAnswerImage(page, 0, "odder.png");
+        page.FindAll("button").Single(b => b.TextContent == "Gem").Click();
+
+        Assert.Contains("mindst 2 billeder", page.Find(".a-hint").TextContent);
+        _questions.DidNotReceive().AddQuestion(Arg.Any<QuestionDTO>());
+    }
+
+    // Vælger et billede til svar nummer "row" (0 = det første)
+    private static void PickAnswerImage(IRenderedComponent<EditQuestion> page, int row, string fileName)
+    {
+        var inputs = page.FindAll("input[type=file]").ToList();
+        int index = inputs.Select((input, i) => (input, i))
+            .Where(x => x.input.ParentElement!.ClassList.Contains("answer-image"))
+            .ElementAt(row).i;
+        page.FindComponents<Microsoft.AspNetCore.Components.Forms.InputFile>()[index]
+            .UploadFiles(InputFileContent.CreateFromBinary(new byte[] { 1, 2, 3 }, fileName, contentType: "image/png"));
+    }
+
     [Fact]
     public void Editor_TrueFalse_FillsSandtAndFalsk_AndSavesOnlyTwoAnswers()
     {

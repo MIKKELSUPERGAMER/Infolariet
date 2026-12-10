@@ -343,11 +343,20 @@
             return;
         }
 
-        // De svarfelter typen bruger og har tekst i
-        List<AnswerRow> used = answers.Take(AnswerCount).Where(a => !string.IsNullOrWhiteSpace(a.Text)).ToList();
+        // De svarfelter typen bruger og har tekst i.
+        // FIX: ved Billedvalg og Sortér tæller et billede også, så et svar med kun et billede ikke bliver smidt væk
+        bool usesPictures = Kind == QuestionKind.PictureChoice || Kind == QuestionKind.Sorting;
+        List<AnswerRow> used = answers.Take(AnswerCount)
+            .Where(a => !string.IsNullOrWhiteSpace(a.Text) || (usesPictures && !string.IsNullOrEmpty(a.ImagePath)))
+            .ToList();
         if (Kind == QuestionKind.Slider && (sliderMax <= 0 || sliderAnswer < 0 || sliderAnswer > sliderMax))
         {
             message = "Det rigtige tal skal ligge mellem 0 og det højeste tal";
+            return;
+        }
+        if (Kind == QuestionKind.PictureChoice && (used.Count < 2 || !used.Any(a => a.Correct)))
+        {
+            message = "Vælg mindst 2 billeder, og markér det rigtige";
             return;
         }
         if (Kind == QuestionKind.Sorting && (used.Count < 2 || used.Any(a => string.IsNullOrWhiteSpace(a.Category))))

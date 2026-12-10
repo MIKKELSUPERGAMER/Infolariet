@@ -130,6 +130,60 @@ public class QuestionTests : BunitContext
         Assert.EndsWith($"/quizslut/{Quiz.ID}", CurrentUrl);
     }
 
+    // ---------- rækkefølgen fra API'en ----------
+
+    // Fejlen: API'en sender spørgsmålene i tilfældig rækkefølge (fx 3, 1, 2), og så sprang "Næste" fra 1 til 3,
+    // så spørgsmål 2 (et sandt/falsk-spørgsmål) aldrig blev vist
+    [Fact]
+    public void Next_FollowsQuestionOrder_EvenWhenTheAPISendsThemShuffled()
+    {
+        QuestionDTO question3 = new(Guid.NewGuid(), "Hvilket dyr er en odder?", "", 30, 3, 100, Quiz.ID, new());
+        _questions.GetQuestionByID(question3.ID).Returns(question3);
+        _questions.GetQuestionsByQuizID(Quiz.ID).Returns(new List<QuestionDTO> { question3, Question1, Question2 });
+
+        var page = RenderQuestion(Question1);
+        ClickAnswer(page, "Mus");
+        page.Find(".fb-next").Click();
+
+        Assert.EndsWith($"/question/{Question2.ID}", CurrentUrl);
+    }
+
+    // Numrene kan have huller når et spørgsmål er slettet (1, 3, 4). Spørgsmål 4 må ikke blive sprunget over
+    [Fact]
+    public void Next_WorksWhenANumberIsMissing_AfterADeletedQuestion()
+    {
+        QuestionDTO question3 = Question2 with { QuestionOrder = 3 };
+        QuestionDTO question4 = new(Guid.NewGuid(), "Hvilket dyr er en odder?", "", 30, 4, 100, Quiz.ID, new());
+        _questions.GetQuestionByID(Question2.ID).Returns(question3);
+        _questions.GetQuestionsByQuizID(Quiz.ID).Returns(new List<QuestionDTO> { Question1, question3, question4 });
+
+        var page = RenderQuestion(Question2);
+        ClickAnswer(page, "Sandt");
+
+        Assert.Equal("Næste", page.Find(".fb-next").TextContent.Trim());
+        page.Find(".fb-next").Click();
+        Assert.EndsWith($"/question/{question4.ID}", CurrentUrl);
+    }
+
+    // Svarene kommer også i tilfældig rækkefølge. "Sandt" skal stadig stå på den grønne knap med flueben
+    [Fact]
+    public void TrueFalse_FalskFirstFromTheAPI_SandtIsStillTheGreenButton()
+    {
+        _answers.GetAnswerOptionsByQuestionID(Question2.ID).Returns(new List<AnswerOptionDTO>
+        {
+            new(Guid.NewGuid(), "Falsk", false, Question2.ID),
+            new(Guid.NewGuid(), "Sandt", true, Question2.ID),
+        });
+
+        var page = RenderQuestion(Question2);
+        var buttons = page.FindAll(".k-answer-big");
+
+        Assert.Contains("Sandt", buttons[0].TextContent);
+        Assert.Contains("answer-check", buttons[0].InnerHtml);
+        Assert.Contains("Falsk", buttons[1].TextContent);
+        Assert.Contains("answer-cross", buttons[1].InnerHtml);
+    }
+
     // ---------- nedtælling og "Tiden er gået" ----------
 
     private void WaitSeconds(int seconds)
