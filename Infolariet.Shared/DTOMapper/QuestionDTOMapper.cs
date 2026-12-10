@@ -24,7 +24,8 @@ namespace Infolariet.Shared.DTOMapper
                 question.SliderMax,
                 question.SliderAnswer,
                 question.SliderUnit,
-                question.QuestionFact
+                question.QuestionFact,
+                question.Version
             );
         }
 

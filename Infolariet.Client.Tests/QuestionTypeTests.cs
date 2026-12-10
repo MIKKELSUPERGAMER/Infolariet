@@ -1,4 +1,4 @@
-using Infolariet.Client.Pages.Admin;
+﻿using Infolariet.Client.Pages.Admin;
 using Infolariet.Client.Services;
 using Microsoft.AspNetCore.Components;
 using Microsoft.Extensions.DependencyInjection;
@@ -323,5 +323,44 @@ public class QuestionTypeTests : BunitContext
         _answers.Received().AddAnswerOption(Arg.Is<AnswerOptionDTO>(a => a.AnswerOptionText == "Sandt" && a.Correct));
         _answers.Received().AddAnswerOption(Arg.Is<AnswerOptionDTO>(a => a.AnswerOptionText == "Falsk" && !a.Correct));
         _answers.Received(2).AddAnswerOption(Arg.Any<AnswerOptionDTO>());
+    }
+
+    // ---------- Concurrency token (Version) ----------
+
+    private IRenderedComponent<EditQuestion> RenderExistingQuestionEditor(QuestionDTO question)
+    {
+        _questions.GetQuestionByID(question.ID).Returns(question);
+        _answers.GetAnswerOptionsByQuestionID(question.ID).Returns(new List<AnswerOptionDTO>
+        {
+            new(Guid.NewGuid(), "Krabbe", true, question.ID),
+            new(Guid.NewGuid(), "Kamel", false, question.ID),
+        });
+        return Render<EditQuestion>(p => p.Add(x => x.QuestionID, question.ID.ToString()));
+    }
+
+    [Fact]
+    public void Editor_SendsTheQuestionsVersionBack_WhenSaving()
+    {
+        QuestionDTO q = NewQuestion(QuestionType.MultipleChoice) with { Version = Guid.NewGuid() };
+        _questions.UpdateQuestion(Arg.Any<QuestionDTO>()).Returns(204);
+        var page = RenderExistingQuestionEditor(q);
+
+        page.FindAll("button").Single(b => b.TextContent == "Gem").Click();
+
+        _questions.Received().UpdateQuestion(Arg.Is<QuestionDTO>(d => d.ID == q.ID && d.Version == q.Version));
+    }
+
+    [Fact]
+    public void Editor_SomeoneElseSavedMeanwhile_ShowsAMessageAndSavesNothingMore()
+    {
+        QuestionDTO q = NewQuestion(QuestionType.MultipleChoice) with { Version = Guid.NewGuid() };
+        _questions.UpdateQuestion(Arg.Any<QuestionDTO>()).Returns(409); // API'en: Version passer ikke
+        var page = RenderExistingQuestionEditor(q);
+
+        page.FindAll("button").Single(b => b.TextContent == "Gem").Click();
+
+        Assert.Contains(page.FindAll(".a-hint"), h => h.TextContent.Contains("En anden har gemt spørgsmålet imens"));
+        _answers.DidNotReceive().UpdateAnswerOption(Arg.Any<AnswerOptionDTO>());
+        Assert.DoesNotContain("admin/stationer", Services.GetRequiredService<NavigationManager>().Uri);
     }
 }

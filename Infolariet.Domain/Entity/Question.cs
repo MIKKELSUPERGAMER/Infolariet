@@ -22,6 +22,10 @@ namespace Infolariet.Domain.Entity
         // "Vidste du?"-teksten der vises efter svaret (tom = ingen boks)
         public string QuestionFact { get; private set; } = string.Empty;
 
+        // Concurrency token (optimistic concurrency): får en ny værdi hver gang spørgsmålet ændres.
+        // Har en anden admin gemt spørgsmålet imens, passer værdien ikke, og API'en svarer 409 Conflict
+        public Guid Version { get; private set; } = Guid.NewGuid();
+
         //EF
         public virtual Quiz Quiz { get; private set; }
         public Guid QuizID { get; private set; }
@@ -54,6 +58,7 @@ namespace Infolariet.Domain.Entity
             QuestionTimeSeconds = questionTimeSeconds > 0 ? questionTimeSeconds : QuestionTimeSeconds; // 0 sek. ville ødelægge timeren
             QuestionOrder = questionOrder;
             QuestionPointValue = questionPointValue;
+            Version = Guid.NewGuid(); // ny version, så en anden der har den gamle ikke kan overskrive denne ændring
         }
 
         public void SetFact(string fact)

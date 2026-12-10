@@ -3,6 +3,7 @@ using Infolariet.Shared.DTO;
 using Infolariet.Shared.DTOMapper;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 using System.Net;
 
 namespace Infolariet.API.Controllers
@@ -67,10 +68,21 @@ namespace Infolariet.API.Controllers
             var question = await _questionRepository.GetQuestionByIDAsync(questionDTO.ID);
             if (question == null) return NotFound();
 
+            // Optimistic concurrency: har en anden gemt spørgsmålet siden klienten hentede det,
+            // er Version ændret, og så overskriver vi ikke deres ændring (409 Conflict)
+            if (question.Version != questionDTO.Version) return Conflict();
+
             question.Update(questionDTO.QuestionText, questionDTO.QuestionFilePath, questionDTO.QuestionTimeSeconds, questionDTO.QuestionOrder, questionDTO.QuestionPointValue);
             question.SetQuestionType(questionDTO.QuestionType, questionDTO.SliderMax, questionDTO.SliderAnswer, questionDTO.SliderUnit);
             question.SetFact(questionDTO.QuestionFact);
-            await _questionRepository.UpdateQuestionAsync(question);
+            try
+            {
+                await _questionRepository.UpdateQuestionAsync(question);
+            }
+            catch (DbUpdateConcurrencyException)
+            {
+                return Conflict(); // en anden gemte lige imellem vores hentning og SaveChanges
+            }
             return NoContent();
         }
 

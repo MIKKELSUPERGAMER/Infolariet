@@ -340,6 +340,10 @@ namespace Infolariet.Infrastructure.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<Guid>("Version")
+                        .IsConcurrencyToken()
+                        .HasColumnType("uniqueidentifier");
+
                     b.HasKey("ID");
 
                     b.HasIndex("QuizID");
@@ -360,7 +364,8 @@ namespace Infolariet.Infrastructure.Migrations
                             QuizID = new Guid("f1317067-f606-40f1-90aa-2248803fe186"),
                             SliderAnswer = 0,
                             SliderMax = 0,
-                            SliderUnit = ""
+                            SliderUnit = "",
+                            Version = new Guid("e3ca2f22-f6d8-4778-bf4a-09f93ee5bfad")
                         },
                         new
                         {
@@ -375,7 +380,8 @@ namespace Infolariet.Infrastructure.Migrations
                             QuizID = new Guid("f1317067-f606-40f1-90aa-2248803fe186"),
                             SliderAnswer = 0,
                             SliderMax = 0,
-                            SliderUnit = ""
+                            SliderUnit = "",
+                            Version = new Guid("3c551278-85d9-4532-8dfb-0ebd542fd504")
                         });
                 });
 

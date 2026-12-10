@@ -190,6 +190,9 @@
     // "Vidste du?"-teksten (QuestionFact), vises på feedback-skærmen efter svaret
     private string fact = string.Empty;
 
+    // Spørgsmålets concurrency token, sendes med tilbage når der gemmes (se QuestionController.Update)
+    private Guid version;
+
     // Kun til designet (findes ikke i databasen endnu)
     private bool readAloud = true;
 
@@ -283,6 +286,7 @@
             sliderAnswer = question.QuestionType == QuestionKind.Slider ? question.SliderAnswer : 50;
             sliderUnit = question.SliderUnit;
             fact = question.QuestionFact;
+            version = question.Version;
             while (answers.Count < 4) answers.Add(new AnswerRow()); // altid 4 felter, som i Figma
 
             QuizDTO quiz = await quizService.GetQuizByID(quizID);
@@ -366,8 +370,13 @@
         else
         {
             questionID = Guid.Parse(QuestionID!);
-            await questionService.UpdateQuestion(new QuestionDTO(questionID, questionText, imagePath, seconds, order, points,
-                quizID, new List<AnswerOptionDTO>(), Kind, sliderMax, sliderAnswer, sliderUnit, fact));
+            int status = await questionService.UpdateQuestion(new QuestionDTO(questionID, questionText, imagePath, seconds, order, points,
+                quizID, new List<AnswerOptionDTO>(), Kind, sliderMax, sliderAnswer, sliderUnit, fact, version));
+            if (status == 409) // en anden har gemt spørgsmålet imens, så vi overskriver ikke deres ændring
+            {
+                message = "En anden har gemt spørgsmålet imens. Genindlæs siden og prøv igen.";
+                return;
+            }
         }
 
         // Svarene: nye gemmes, rettede opdateres, og tømte felter slettes

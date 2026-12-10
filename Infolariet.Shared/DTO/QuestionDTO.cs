@@ -20,6 +20,7 @@ namespace Infolariet.Shared.DTO
         int SliderMax = 0,
         int SliderAnswer = 0,
         string SliderUnit = "",
-        string QuestionFact = "" // "Vidste du?" efter svaret
+        string QuestionFact = "", // "Vidste du?" efter svaret
+        Guid Version = default // concurrency token: sendes med tilbage ved PUT, så API'en kan se om en anden har gemt imens
         );
 }
