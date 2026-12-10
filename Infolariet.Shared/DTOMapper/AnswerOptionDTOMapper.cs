@@ -14,15 +14,25 @@ namespace Infolariet.Shared.DTOMapper
                 answerOption.ID,
                 answerOption.AnswerOptionText,
                 answerOption.Correct,
-                answerOption.QuestionID
+                answerOption.QuestionID,
+                answerOption.AnswerOptionFilePath,
+                answerOption.Category
             );
         }
 
         public static AnswerOption DTOToAnswerOption(AnswerOptionDTO answerOptionDTO)
         {
-            return AnswerOption.Create(
+            AnswerOption answerOption = AnswerOption.Create(
+                answerOptionDTO.AnswerOptionText,
+                answerOptionDTO.Correct,
                 answerOptionDTO.QuestionID
                 );
+            answerOption.SetPictureAndCategory(answerOptionDTO.AnswerOptionFilePath, answerOptionDTO.Category);
+            return answerOption;
         }
+
+        // FIX B1 (se bugs.md, merge med Mikkels PUT-fix): DTOToAnswerOptionUpdate(...) er fjernet.
+        // Den lavede et nyt AnswerOption-objekt med det gamle ID, men smed fx farve/billedsti væk.
+        // PUT bruger nu AnswerOption.Update(...) på rækken fra databasen (se AnswerOptionController.Update).
     }
 }

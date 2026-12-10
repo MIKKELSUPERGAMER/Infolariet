@@ -1,0 +1,53 @@
+﻿@page "/edit"
+@using Client.IServices
+@inject NavigationManager Navigation
+
+<PageTitle>Home</PageTitle>
+
+@if (mainPages != null)
+{
+    @foreach (MainPageDTO mainPage in mainPages)
+    {
+        <div style="@($"background-color: {mainPage.MainPageColor}")">
+            <p>@mainPage.MainPageTitle</p>
+            <button class="btn btn-primary" @onclick="() => NavigateToMainPageEdit(mainPage.ID)">Rediger</button>
+        </div>
+    }
+}
+else
+{
+    <p>Loading...</p>
+}
+<button class="btn btn-primary" @onclick="() => AddMainPageHandler()">Opret ny Station</button>
+
+@code {
+    [Inject]
+    public IMainPageService mainPageService { get; set; }
+
+    string mainPageIDString = string.Empty;
+
+    private List<MainPageDTO> mainPages = new List<MainPageDTO>();
+
+    protected override async Task OnInitializedAsync()
+    {
+        await GetAllMainPagesHandler();
+    }
+
+    private async Task GetAllMainPagesHandler()
+    {
+        mainPages = await mainPageService.GetAllMainPages();
+    }
+
+    private async Task NavigateToMainPageEdit(Guid mainPageID)
+    {
+        Navigation.NavigateTo("/mainpage/edit/" + mainPageID.ToString());
+    }
+
+    async Task<int> AddMainPageHandler()
+    {
+        MainPageDTO mainPage = new MainPageDTO(Guid.NewGuid(), "Placeholder Title", "Placeholder Text", "images/jotchua.jpg", "green", [], []);
+        int ReturnCode = await mainPageService.AddMainPage(mainPage);
+        await OnInitializedAsync();
+        return ReturnCode;
+    }
+}

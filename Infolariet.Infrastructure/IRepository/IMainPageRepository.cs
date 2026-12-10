@@ -8,7 +8,7 @@ namespace Infolariet.Infrastructure.IRepository
     public interface IMainPageRepository
     {
         Task<List<MainPage>> GetAllMainPagesAsync();
-        Task<MainPage> GetMainPageByIDAsync(Guid id);
+        Task<MainPage?> GetMainPageByIDAsync(Guid id); // FIX B3: null hvis ID'et ikke findes
         Task AddMainPageAsync(MainPage mainPage);
         Task UpdateMainPageAsync(MainPage mainPage);
         Task DeleteMainPageAsync(Guid id);

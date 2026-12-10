@@ -1,0 +1,164 @@
+﻿@page "/quiz/edit/{QuizID}/"
+@page "/admin/quiz/{QuizID}"
+@layout AdminLayout
+@using Client.IServices
+@using Client.Services
+@inject NavigationManager Navigation
+@inject IJSRuntime JS
+
+<PageTitle>Ret quiz</PageTitle>
+
+@* Quizzens navn og tekst (det der står på start-skærmen, Figma: "station start")
+   og quizzens highscore-liste, hvor man kan fjerne upassende navne *@
+
+<a class="a-back" href="admin/stationer/@stationID">‹ @stationName</a>
+
+<div class="a-header">
+    <h1 class="a-title">Ret quiz</h1>
+    <div class="a-actions">
+        <button type="button" class="a-btn a-btn-outline" @onclick="Cancel">Annuller</button>
+        <button type="button" class="a-btn a-btn-green" @onclick="Save">Gem</button>
+    </div>
+</div>
+
+<section class="a-card a-section a-form">
+    <div>
+        <div class="a-field">
+            <label class="a-label" for="quiz-title">Quizzens navn</label>
+            <input id="quiz-title" class="a-input" type="text" @bind="title" @bind:event="oninput" placeholder="Fx Skov-quizzen" />
+        </div>
+
+        <div class="a-field">
+            <label class="a-label" for="quiz-text">Tekst under navnet</label>
+            <input id="quiz-text" class="a-input" type="text" @bind="text" @bind:event="oninput" placeholder="Fx Svar på 7 spørgsmål om skoven" />
+        </div>
+
+        @* Lille forhåndsvisning af start-skærmen *@
+        <span class="a-label preview-label">Sådan ser start-skærmen ud</span>
+        <div class="quiz-preview" style="--preview:@stationColor">
+            <span class="quiz-preview-badge">
+                <img src="images/icons/@(stationIcon).svg" alt="" />
+            </span>
+            <span class="quiz-preview-title">@title</span>
+            <span class="quiz-preview-text">@text</span>
+            <span class="quiz-preview-start">Start</span>
+        </div>
+    </div>
+
+    <div>
+        <span class="a-label">Billede</span>
+        @* Tryk på feltet for at vælge et billede. Det gemmes i QuizFilePath når der trykkes "Gem" (se Services/ImageFile.cs) *@
+        <label class="a-image-drop">
+            <InputFile accept="image/*" hidden OnChange="PickImage" />
+            @if (string.IsNullOrEmpty(imagePath))
+            {
+                <img src="images/kids/image.svg" alt="" />
+                <span>Tilføj billede</span>
+            }
+            else
+            {
+                <img class="image-preview" src="@imagePath" alt="" />
+            }
+        </label>
+        @if (imageError != null)
+        {
+            <p class="a-hint">@imageError</p>
+        }
+    </div>
+</section>
+
+@* ---------- Highscores ---------- *@
+<section class="a-card a-section">
+    <h2 class="a-section-title">Highscore-listen</h2>
+
+    <div class="a-list score-list">
+        @if (hiScores.Count == 0)
+        {
+            <p class="a-list-empty">Ingen har spillet quizzen endnu</p>
+        }
+
+        @for (int i = 0; i < hiScores.Count; i++)
+        {
+            HiScoreEntryDTO score = hiScores[i];
+            <div class="a-list-row">
+                <span class="score-place">@(i + 1)</span>
+                <span class="a-list-main">
+                    <span class="a-list-title">@score.Name</span>
+                </span>
+                <span class="score-points">@score.Score point</span>
+                <button type="button" class="a-btn a-btn-danger a-btn-small" @onclick="() => RemoveScore(score.ID)">Fjern</button>
+            </div>
+        }
+    </div>
+</section>
+
+@code {
+    // LOGIK (admin-logik): Mikkels QuizEdit-stub + de samme kald som MainPageEdit bruger
+
+    // QuizID kommer fra URL'en: /admin/quiz/{QuizID}
+    [Parameter] public string QuizID { get; set; } = string.Empty;
+
+    [Inject] public IQuizService quizService { get; set; } = default!;
+    [Inject] public IHiScoreEntryService hiScoreEntryService { get; set; } = default!;
+    [Inject] public IMainPageService mainPageService { get; set; } = default!;
+
+    private QuizDTO? quiz;
+    private string stationID = string.Empty;
+    private string stationName = string.Empty;
+    private string stationColor = "#3e8e41";
+    private string stationIcon = "tree"; // ikonet findes ikke i databasen endnu
+    private string title = string.Empty;
+    private string text = string.Empty;
+    private string imagePath = string.Empty;
+    private string? imageError;
+
+    private async Task PickImage(InputFileChangeEventArgs e)
+    {
+        string? image = await ImageFile.ToDataUrl(e.File);
+        imageError = image == null ? ImageFile.ErrorText : null;
+        if (image != null) imagePath = image;
+    }
+    private List<HiScoreEntryDTO> hiScores = new();
+
+    protected override async Task OnParametersSetAsync()
+    {
+        quiz = await quizService.GetQuizByID(Guid.Parse(QuizID));
+        title = quiz.QuizTitle;
+        text = quiz.QuizText;
+        imagePath = quiz.QuizFilePath;
+        stationID = quiz.MainPageID.ToString();
+
+        MainPageDTO mainPage = await mainPageService.GetMainPageByID(quiz.MainPageID);
+        stationName = mainPage.MainPageTitle;
+        stationColor = mainPage.MainPageColor;
+
+        await LoadHiScores();
+    }
+
+    private async Task LoadHiScores()
+    {
+        List<HiScoreEntryDTO> entries = await hiScoreEntryService.GetHiScoreEntriesByQuizID(quiz!.ID);
+        hiScores = entries.OrderByDescending(e => e.Score).ToList();
+    }
+
+    private async Task Save()
+    {
+        QuizDTO updatedQuiz = quiz! with { QuizTitle = title, QuizText = text, QuizFilePath = imagePath };
+        await quizService.UpdateQuiz(updatedQuiz);
+        Navigation.NavigateTo($"admin/stationer/{stationID}");
+    }
+
+    private void Cancel()
+    {
+        Navigation.NavigateTo($"admin/stationer/{stationID}");
+    }
+
+    private async Task RemoveScore(Guid scoreID)
+    {
+        bool sure = await JS.InvokeAsync<bool>("confirm", "Fjern navnet fra highscore-listen?");
+        if (!sure) return;
+
+        await hiScoreEntryService.DeleteHiScoreEntry(scoreID);
+        await LoadHiScores();
+    }
+}

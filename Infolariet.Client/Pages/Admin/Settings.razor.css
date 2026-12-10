@@ -1,0 +1,36 @@
+/* Indstillinger (samme mål som de andre admin-sider) */
+
+.a-section:first-of-type {
+    margin-top: 28px;
+}
+
+.number-with-unit {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 10px;
+    color: var(--a-muted);
+    font-size: 18px;
+}
+
+.number-with-unit .a-input {
+    width: 110px;
+    height: 42px;
+}
+
+.quiz-color {
+    flex-shrink: 0;
+    width: 14px;
+    height: 40px;
+    border-radius: 4px;
+}
+
+.password-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+}
+
+.change-password {
+    margin-top: 18px;
+}

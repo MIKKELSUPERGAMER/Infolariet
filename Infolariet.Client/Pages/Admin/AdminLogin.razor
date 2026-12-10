@@ -1,6 +1,8 @@
 @page "/admin"
 @layout BlankLayout
 @inject NavigationManager Navigation
+@using Infolariet.Client.IServices
+@inject IAuthService AuthService
 
 <PageTitle>Admin login</PageTitle>
 
@@ -21,7 +23,12 @@
         <label class="login-label" for="password">Kode</label>
         <input id="password" class="login-input" type="password" autocomplete="current-password" @bind="password" />
 
-        <button type="submit" class="login-button">Log ind</button>
+        @if (errorMessage != null)
+        {
+            <p class="login-error" role="alert">@errorMessage</p>
+        }
+
+        <button type="submit" class="login-button" disabled="@isLoggingIn">@(isLoggingIn ? "Logger ind..." : "Log ind")</button>
     </form>
 </div>
 
@@ -29,9 +36,45 @@
     private string username = string.Empty;
     private string password = string.Empty;
 
-    private void LogIn()
+    private string? errorMessage;
+    private bool isLoggingIn;
+
+    // JWT (se bugs.md B6): er man allerede logget ind (fx efter genindlæsning), springes login over
+    protected override async Task OnInitializedAsync()
     {
-        // TODO: tjek brugernavn og kode mod API'en (Admin-tabellen). Lige nu går den bare videre.
-        Navigation.NavigateTo("admin/stationer");
+        if (await AuthService.TryRestoreLogin())
+            Navigation.NavigateTo("admin/stationer");
+    }
+
+    // JWT (se bugs.md B6): tjekker brugernavn og kode mod API'en (POST api/admin/login)
+    private async Task LogIn()
+    {
+        errorMessage = null;
+
+        if (string.IsNullOrWhiteSpace(username) || string.IsNullOrEmpty(password))
+        {
+            errorMessage = "Skriv brugernavn og kode";
+            return;
+        }
+
+        isLoggingIn = true;
+        try
+        {
+            if (await AuthService.Login(username, password))
+            {
+                Navigation.NavigateTo("admin/stationer");
+                return;
+            }
+            errorMessage = "Forkert brugernavn eller kode";
+            password = string.Empty;
+        }
+        catch (HttpRequestException)
+        {
+            errorMessage = "Kan ikke få forbindelse til serveren";
+        }
+        finally
+        {
+            isLoggingIn = false;
+        }
     }
 }

@@ -1,0 +1,14 @@
+@* Billedet til et spørgsmål. Er der intet billede, vises det grå billed-ikon fra designet *@
+
+@if (string.IsNullOrEmpty(FilePath))
+{
+    <img class="k-placeholder" src="images/kids/image.svg" alt="" />
+}
+else
+{
+    <img class="k-photo" src="@FilePath" alt="" />
+}
+
+@code {
+    [Parameter] public string? FilePath { get; set; }
+}

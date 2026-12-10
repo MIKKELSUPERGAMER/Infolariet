@@ -1,28 +1,60 @@
-﻿@page "/mainpage/{MainPageID}"
+@page "/mainpage/{MainPageID}"
+@layout BlankLayout
 @using Client.IServices
 @inject NavigationManager Navigation
 
-@if (mainPage != null) //giver den en Loading "ting", fordi den loader denne side før at den før hentet mainPage data, hvilket giver en error...
-{
-    <div style="@($"background-color: {mainPage.MainPageColor}")">
-        <h3>@mainPage.MainPageTitle</h3>
-        <img src="@mainPage.MainPageFilePath"/>
-        <p>@mainPage.MainPageText</p>
-    </div>
-}
-else
-{
-    <p>Loading...</p>
-}
+@* Stationens side: billede, titel, tekst og knapper til infosiderne og quizzerne (samme stil som "station start") *@
 
-@foreach (InfoPageDTO infoPage in infoPages)
-{
-    <button class="btn btn-primary" @onclick="() => NavigateToInfoPage(infoPage.ID)">@infoPage.InfoPageTitle</button>
-}
-@foreach (QuizDTO quiz in quizzes)
-{
-    <button class="btn btn-primary" @onclick="() => NavigateToQuiz(quiz.ID)">@quiz.QuizTitle</button>
-}
+<KidsStage ThemeColor="@ColorTheme">
+    <DecoBackground />
+
+    @if (mainPage == null) //giver den en Loading "ting", fordi den loader denne side før at den før hentet mainPage data, hvilket giver en error...
+    {
+        <p class="k-center k-hint k-muted k-loading">Indlæser...</p>
+    }
+    else
+    {
+        @* Stationsmærket er "Tilbage" til forsiden *@
+        <button type="button" class="k-chip k-drop-in main-chip" title="Tilbage til alle stationer" @onclick="NavigateToHome">
+            <img src="images/kids/chip-tree.svg" alt="" />
+            <span>Alle stationer</span>
+        </button>
+
+        <button type="button" class="k-pos k-speaker k-drop-in main-speaker" title="Læs højt" @onclick="ReadAloud">
+            <img src="images/kids/speaker.svg" alt="Læs højt" />
+        </button>
+
+        <div class="k-pos k-circle k-pop main-badge-ring"></div>
+        @if (string.IsNullOrEmpty(mainPage.MainPageFilePath))
+        {
+            <div class="k-pos k-circle k-pop main-badge-circle"></div>
+            <img class="k-pos k-pop-bob main-badge-icon" src="images/kids/badge-tree.svg" alt="" />
+        }
+        else
+        {
+            <div class="k-pos k-badge-photo k-pop main-badge-photo">
+                <img src="@mainPage.MainPageFilePath" alt="" />
+            </div>
+        }
+
+        <h1 class="k-center k-start-title k-enter main-title">@mainPage.MainPageTitle</h1>
+        <p class="k-page-text k-muted k-enter main-text">@mainPage.MainPageText</p>
+
+        int buttonIndex = 0; //bruges til at knapperne kommer ind én ad gangen
+        <div class="k-choice-row main-choices">
+            @foreach (InfoPageDTO infoPage in infoPages)
+            {
+                <button type="button" class="k-btn k-btn-outline k-choice k-enter" style="--d:@(400 + buttonIndex++ * 100)ms" @onclick="() => NavigateToInfoPage(infoPage.ID)">@infoPage.InfoPageTitle</button>
+            }
+            @foreach (QuizDTO quiz in quizzes)
+            {
+                <button type="button" class="k-btn k-btn-green k-choice k-pulse" style="--d:@(400 + buttonIndex++ * 100)ms" @onclick="() => NavigateToQuiz(quiz.ID)">@quiz.QuizTitle</button>
+            }
+        </div>
+
+        <p class="k-center k-hint k-muted k-enter main-hint">Læs om emnet, eller prøv quizzen</p>
+    }
+</KidsStage>
 
 @code {
     [Inject]
@@ -50,6 +82,11 @@ else
         ColorTheme = mainPage.MainPageColor;
     }
 
+    private void NavigateToHome()
+    {
+        Navigation.NavigateTo("/");
+    }
+
     private void NavigateToInfoPage(Guid infoPageID)
     {
         Navigation.NavigateTo("/infopage/" + infoPageID.ToString());
@@ -58,6 +95,11 @@ else
     private void NavigateToQuiz(Guid quizID)
     {
         Navigation.NavigateTo("/quiz/" + quizID.ToString());
+    }
+
+    private void ReadAloud()
+    {
+        // TODO: læs stationens tekst højt
     }
 
     async Task GetMainPageHandler()

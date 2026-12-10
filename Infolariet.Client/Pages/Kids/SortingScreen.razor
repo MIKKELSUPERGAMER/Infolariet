@@ -1,0 +1,83 @@
+@* Figma: "question / sorting". Vises af Question.razor når spørgsmålet er af typen Sortér.
+   Hvert svar er en ting, og dets Category er spanden den hører i. Barnet trykker på en ting og så på en spand
+   (træk-og-slip virker ikke på touchskærme). Når alt er sorteret, sendes antallet af rigtige tilbage. *@
+
+@for (int i = 0; i < Items.Count; i++)
+{
+    AnswerOptionDTO item = Items[i];
+    if (placed.ContainsKey(item.ID))
+    {
+        @* Tingen ligger i en spand, så der er en tom plads tilbage *@
+        <div class="k-pos k-slot sorting-slot" style="--x:@(670 + i * 320)"></div>
+        continue;
+    }
+    <button type="button" class="k-pos k-item sorting-item @(selectedItem == item.ID ? "k-item-dragging" : "")" style="--x:@(670 + i * 320)" @onclick="() => selectedItem = item.ID">
+        <span class="k-item-picture">
+            @if (string.IsNullOrEmpty(item.AnswerOptionFilePath))
+            {
+                <img src="images/kids/so-image.svg" alt="" />
+            }
+            else
+            {
+                <img class="sorting-photo" src="@item.AnswerOptionFilePath" alt="@item.AnswerOptionText" />
+            }
+        </span>
+        <span class="k-item-label">@item.AnswerOptionText</span>
+    </button>
+}
+
+<p class="k-center k-hint-lg k-muted sorting-hint">
+    @(selectedItem == null ? "Tryk på en ting, og tryk så på den spand den skal i" : "Tryk nu på den rigtige spand")
+</p>
+
+@for (int i = 0; i < Bins.Count; i++)
+{
+    string bin = Bins[i];
+    BinStyle style = binStyles[i % binStyles.Length];
+    int count = placed.Values.Count(b => b == bin);
+    <button type="button" class="k-pos k-bin sorting-bin" style="--x:@BinX(i); background-color:@style.Color; color:@style.TextColor" @onclick="() => PutIn(bin)">
+        <img src="images/kids/bin-@(style.Icon).svg" alt="" />
+        <span class="k-bin-label">@bin</span>
+        @if (count > 0)
+        {
+            <span class="sorting-count">@count</span>
+        }
+    </button>
+}
+
+@code {
+    [Parameter] public List<AnswerOptionDTO> Items { get; set; } = new();
+    [Parameter] public EventCallback<int> OnSorted { get; set; } // antal ting der kom i den rigtige spand
+
+    private Guid? selectedItem;
+    private readonly Dictionary<Guid, string> placed = new(); // ting -> den spand barnet valgte
+
+    // Spandene er de forskellige Category-værdier (højst 4 passer på skærmen)
+    private List<string> Bins => Items.Select(i => i.Category).Where(c => !string.IsNullOrWhiteSpace(c)).Distinct().Take(4).ToList();
+
+    // Farverne fra Figma i rækkefølge: blå, gul, grøn, grå
+    private record BinStyle(string Color, string TextColor, string Icon);
+    private readonly BinStyle[] binStyles =
+    {
+        new("#1e88e5", "#ffffff", "white"),
+        new("#ffc21a", "#1f1f1f", "dark"),
+        new("#43a047", "#ffffff", "white"),
+        new("#78828c", "#ffffff", "white"),
+    };
+
+    // Spandene centreres, så 2 eller 3 spande ikke klumper sig sammen i venstre side
+    private int BinX(int i) => (2560 - (Bins.Count * 520 + (Bins.Count - 1) * 60)) / 2 + i * 580;
+
+    private async Task PutIn(string bin)
+    {
+        if (selectedItem == null) return;
+        placed[selectedItem.Value] = bin;
+        selectedItem = null;
+
+        if (placed.Count == Items.Count)
+        {
+            int right = Items.Count(item => placed[item.ID] == item.Category);
+            await OnSorted.InvokeAsync(right);
+        }
+    }
+}

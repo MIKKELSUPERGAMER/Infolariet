@@ -8,17 +8,14 @@ namespace Infolariet.Shared.DTOMapper
 {
     public class AdminDTOMapper
     {
+        // JWT (se bugs.md B6): DTO'en har kun ID og brugernavn. En Admin oprettes med
+        // Admin.Create(username, passwordHash) i API'en, fordi hashen laves dér.
         public static AdminDTO ToAdminDTO(Admin admin)
         {
             return new AdminDTO(
                 admin.ID,
-                admin.Password
+                admin.Username
             );
-        }
-
-        public static Admin DTOToAdmin(AdminDTO adminDTO)
-        {
-            return Admin.Create();
         }
     }
 }

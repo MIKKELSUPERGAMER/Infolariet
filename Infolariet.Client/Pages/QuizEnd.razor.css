@@ -1,0 +1,68 @@
+/* Figma: "end / badge"
+   Placering i Figma-pixels (--x, --y, --w, --h, se .k-pos i kids.css), --d = forsinkelse på ind-animationen */
+
+.end-title {
+    --y: 110;
+}
+
+.end-badge-ring {
+    --x: 1090; --y: 300; --w: 380; --h: 380;
+    --d: 200ms;
+    opacity: 0.2;
+}
+
+.end-badge-circle {
+    --x: 1130; --y: 340; --w: 300; --h: 300;
+    --d: 300ms;
+}
+
+.end-badge-icon {
+    --x: 1195; --y: 405; --w: 170; --h: 170;
+    --d: 450ms;
+}
+
+.end-badge-text-pos {
+    --y: 720;
+    --d: 600ms;
+}
+
+.end-points-pos {
+    --y: 815;
+    --d: 700ms;
+}
+
+.end-hint-pos {
+    --y: 920;
+    --d: 800ms;
+}
+
+.end-collect-1 {
+    --x: 910; --y: 990; --w: 140; --h: 140;
+    --d: 900ms;
+    background-color: var(--theme); /* denne stations mærke er farvet */
+}
+
+.end-collect-2 {
+    --x: 1110; --y: 990; --w: 140; --h: 140;
+    --d: 1000ms;
+}
+
+.end-collect-3 {
+    --x: 1310; --y: 990; --w: 140; --h: 140;
+    --d: 1100ms;
+}
+
+.end-collect-4 {
+    --x: 1510; --y: 990; --w: 140; --h: 140;
+    --d: 1200ms;
+}
+
+.end-play-again {
+    --x: 790; --y: 1220; --w: 480; --h: 140;
+    --d: 1300ms;
+}
+
+.end-finish {
+    --x: 1290; --y: 1220; --w: 480; --h: 140;
+    --d: 1400ms;
+}

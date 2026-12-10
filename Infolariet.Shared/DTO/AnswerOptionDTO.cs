@@ -9,6 +9,8 @@ namespace Infolariet.Shared.DTO
         Guid ID,
         string AnswerOptionText,
         bool Correct,
-        Guid QuestionID
+        Guid QuestionID,
+        string AnswerOptionFilePath = "", // billede (Billedvalg og Sortér)
+        string Category = ""              // spanden tingen hører til (Sortér)
         );
 }

@@ -11,6 +11,7 @@ namespace Infolariet.Shared.DTO
         string InfoPageText,
         string InfoPageFilePath,
         Guid MainPageID,
-        List<InfoSubPage> InfoSubPages
+        // FIX B5 (se bugs.md): listen er nu DTO'er i stedet for Domain-entities (ingen JSON-løkker)
+        List<InfoSubPageDTO> InfoSubPages
         );
 }

@@ -1,0 +1,81 @@
+/* "Tiden er gået"-skærmen. Samme opbygning som feedback-skærmene (Figma: "feedback / try again"), men rød.
+   Placering i Figma-pixels (--x, --y, --w, --h, se .k-pos i kids.css), --d = forsinkelse på ind-animationen */
+
+.tu-leaf-1 {
+    --x: 127.8; --y: 1122.5; --w: 160; --h: 160;
+    --d: -1s;
+    transform: rotate(20deg);
+}
+
+.tu-leaf-2 {
+    --x: 2269.7; --y: 171.8; --w: 140; --h: 140;
+    --d: -3s;
+    transform: rotate(-20deg);
+}
+
+.tu-leaf-3 {
+    --x: 2122.5; --y: 1001.8; --w: 110; --h: 110;
+    --d: -5s;
+    transform: rotate(-40deg);
+}
+
+.tu-leaf-4 {
+    --x: 307.9; --y: 250.6; --w: 100; --h: 100;
+    --d: -2s;
+    transform: rotate(-10deg);
+}
+
+/* Hvid cirkel med sekunderne der er tilbage */
+.tu-clock {
+    --x: 1150; --y: 130; --w: 260; --h: 260;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    border: calc(16 * var(--u)) solid rgba(255, 255, 255, 0.35);
+    background-color: #ffffff;
+    background-clip: padding-box;
+    color: #e5484d;
+    font-size: calc(120 * var(--u));
+    font-weight: 700;
+}
+
+.tu-title {
+    --y: 440;
+    --d: 0.15s;
+}
+
+.tu-question {
+    --y: 650;
+    --d: 0.3s;
+    color: #ffffff;
+    font-size: calc(56 * var(--u));
+    font-weight: 600;
+}
+
+.tu-next {
+    --x: 700; --y: 880; --w: 560; --h: 150;
+    --d: 0.45s;
+    color: #e5484d;
+}
+
+.tu-quit {
+    --x: 1300; --y: 880; --w: 560; --h: 150;
+    --d: 0.55s;
+    border-radius: calc(75 * var(--u));
+    border: calc(4 * var(--u)) solid #ffffff !important;
+    background-color: transparent;
+    color: #ffffff;
+    font-size: calc(52 * var(--u));
+}
+
+.tu-quit:hover {
+    background-color: rgba(255, 255, 255, 0.15);
+}
+
+.tu-hint {
+    --y: 1150;
+    --d: 0.7s;
+    color: rgba(255, 255, 255, 0.85);
+    font-size: calc(40 * var(--u));
+}

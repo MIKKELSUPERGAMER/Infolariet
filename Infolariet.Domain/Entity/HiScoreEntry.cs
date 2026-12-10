@@ -26,5 +26,15 @@ namespace Infolariet.Domain.Entity
         {
             return new HiScoreEntry(Name, AvatarFilePath, Score, quizID);
         }
+
+        // FIX B1 + B2 (se bugs.md): Update sætter felterne på en entity der allerede findes,
+        // så ID'et bevares. Bruges af PUT i controlleren, og af DTOToHiScoreEntry i mapperen,
+        // så POST også gemmer de felter Create(...) ikke tager imod.
+        public void Update(string name, string avatarFilePath, int score)
+        {
+            Name = name;
+            AvatarFilePath = avatarFilePath;
+            Score = score;
+        }
     }
 }

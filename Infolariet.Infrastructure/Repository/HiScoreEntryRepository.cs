@@ -29,7 +29,8 @@ namespace Infolariet.Infrastructure.Repository
         {
             return await _context.HiScoreEntries.ToListAsync();
         }
-        public async Task<HiScoreEntry> GetHiScoreEntryByIDAsync(Guid id)
+        // FIX B3 (se bugs.md): returnerer null (ikke en crash) når ID'et ikke findes - controlleren svarer så 404
+        public async Task<HiScoreEntry?> GetHiScoreEntryByIDAsync(Guid id)
         {
             return await _context.HiScoreEntries.FindAsync(id);
         }
@@ -51,6 +52,7 @@ namespace Infolariet.Infrastructure.Repository
         public async Task DeleteHiScoreEntryAsync(Guid id)
         {
             var hiScoreEntry = await GetHiScoreEntryByIDAsync(id);
+            if (hiScoreEntry == null) return; // FIX B3 (se bugs.md): Remove(null) gav en crash
             _context.HiScoreEntries.Remove(hiScoreEntry);
             await _context.SaveChangesAsync();
         }

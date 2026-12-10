@@ -1,24 +1,44 @@
-﻿@page "/"
+@page "/"
+@layout BlankLayout
 @using Client.IServices
 @inject NavigationManager Navigation
 
-<PageTitle>Home</PageTitle>
+<PageTitle>Vælg en station</PageTitle>
 
-@if (mainPages != null)
-{
-    @foreach (MainPageDTO mainPage in mainPages)
+@* Forsiden: et kort per station, i stationens farve (stil fra Figma: "station themes") *@
+
+<KidsStage>
+    <DecoBackground />
+
+    <h1 class="k-center k-page-title k-drop-in home-title">Vælg en station</h1>
+
+    @if (mainPages == null || mainPages.Count == 0)
     {
-        <div style="@($"background-color: {mainPage.MainPageColor}")">
-            <p>@mainPage.MainPageTitle</p>
-            <button class="btn btn-primary" @onclick="() => NavigateToMainPage(mainPage.ID)">Vælg</button>
-            <button class="btn btn-primary">Rediger</button>
+        <p class="k-center k-hint k-muted k-loading">Indlæser...</p>
+    }
+    else
+    {
+        <div class="k-station-grid">
+            @for (int i = 0; i < mainPages.Count; i++)
+            {
+                MainPageDTO mainPage = mainPages[i];
+                @* Kortene kommer ind ét ad gangen (--d), og træet i hvert kort vipper med sin egen rytme *@
+                <button type="button" class="k-station-card k-enter home-card" style="--d:@(150 + i * 120)ms; background-color:@mainPage.MainPageColor" @onclick="() => NavigateToMainPage(mainPage.ID)">
+                    <span class="k-pos k-circle k-breathe home-card-circle-1"></span>
+                    <span class="k-pos k-circle k-breathe home-card-circle-2"></span>
+                    <span class="k-pos k-mask k-float home-card-leaf-1"></span>
+                    <span class="k-pos k-mask k-float home-card-leaf-2"></span>
+
+                    <span class="k-pos k-circle home-card-icon-ring"></span>
+                    <img class="k-pos k-bob home-card-icon" style="--d:-@(i * 700)ms" src="images/kids/badge-tree.svg" alt="" />
+
+                    <span class="k-station-name">@mainPage.MainPageTitle</span>
+                    <span class="k-station-pick" style="color:@mainPage.MainPageColor">Vælg</span>
+                </button>
+            }
         </div>
     }
-}
-else
-{
-    <p>Loading...</p>
-}
+</KidsStage>
 
 @code {
     [Inject]

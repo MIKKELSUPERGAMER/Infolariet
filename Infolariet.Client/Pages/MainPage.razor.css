@@ -1,0 +1,49 @@
+/* Stationens side (samme stil som start-skærmen)
+   Placering i Figma-pixels (--x, --y, --w, --h, se .k-pos i kids.css), --d = forsinkelse på ind-animationen */
+
+.main-chip {
+    --x: 80; --y: 70;
+}
+
+.main-speaker {
+    --x: 2360; --y: 60; --w: 120; --h: 120;
+}
+
+.main-badge-ring {
+    --x: 1100; --y: 130; --w: 360; --h: 360;
+    opacity: 0.18;
+}
+
+.main-badge-circle {
+    --x: 1130; --y: 160; --w: 300; --h: 300;
+    --d: 100ms;
+}
+
+.main-badge-icon {
+    --x: 1190; --y: 220; --w: 180; --h: 180;
+    --d: 250ms;
+}
+
+.main-badge-photo {
+    --x: 1130; --y: 160; --w: 300; --h: 300;
+    --d: 100ms;
+}
+
+.main-title {
+    --y: 540;
+    --d: 200ms;
+}
+
+.main-text {
+    --y: 720;
+    --d: 300ms;
+}
+
+.main-choices {
+    --y: 930;
+}
+
+.main-hint {
+    --y: 1240;
+    --d: 700ms;
+}

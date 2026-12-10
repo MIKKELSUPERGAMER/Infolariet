@@ -1,0 +1,121 @@
+@page "/admin/stationer/{StationID}"
+@layout AdminLayout
+@using Client.IServices
+@inject NavigationManager Navigation
+
+<PageTitle>Spørgsmål</PageTitle>
+
+@* Figma: "station questions". Fanen "Spørgsmål" for én station: listen over quizzens spørgsmål *@
+
+<StationHeader StationID="@StationID" StationName="@stationName" StationColor="@stationColor" ActiveTab="questions">
+    <Actions>
+        @if (quiz != null)
+        {
+            <button type="button" class="a-btn a-btn-outline" @onclick="EditQuiz">Ret quiz</button>
+            <button type="button" class="a-btn a-btn-green" @onclick="NewQuestion">+ Nyt spørgsmål</button>
+        }
+    </Actions>
+</StationHeader>
+
+@if (loading)
+{
+    <p class="a-hint">Henter spørgsmål...</p>
+}
+else if (quiz == null)
+{
+    @* LOGIK: en ny station har ingen quiz endnu. Knappen bruger Mikkels AddQuizHandler (fra MainPageEdit) *@
+    <section class="a-card a-section">
+        <p class="a-list-empty">Stationen har ingen quiz endnu</p>
+        <button type="button" class="a-btn a-btn-green" @onclick="AddQuizHandler">+ Opret quiz</button>
+    </section>
+}
+else
+{
+    <div class="question-table">
+        @if (questions.Count == 0)
+        {
+            <p class="a-list-empty">Quizzen har ingen spørgsmål endnu</p>
+        }
+
+        @foreach (QuestionDTO question in questions)
+        {
+            <div class="question-row">
+                @* TODO (logik): træk-og-slip for at ændre rækkefølgen (QuestionOrder) *@
+                <img class="drag-handle" src="images/admin/drag.svg" alt="" title="Træk for at flytte" />
+
+                <span class="question-order">@question.QuestionOrder</span>
+                <span class="question-text">@question.QuestionText</span>
+                @* Spørgsmålstypen findes ikke i databasen, så her vises antallet af svar i stedet *@
+                <span class="question-type">@question.AnswerOptions.Count svar</span>
+                <span class="question-meta">@question.QuestionTimeSeconds sek · @question.QuestionPointValue point</span>
+
+                <button type="button" class="a-link-button question-edit" @onclick="() => EditQuestion(question.ID)">Ret ›</button>
+            </div>
+        }
+    </div>
+
+    <p class="a-hint">Træk i prikkerne for at ændre rækkefølgen børnene får spørgsmålene i</p>
+}
+
+@code {
+    // LOGIK (admin-logik): samme service-kald som Mikkels MainPageEdit
+    // (GetMainPageHandler, GetQuizzesHandler, AddQuizHandler), bare i Figma-designet.
+
+    // StationID kommer fra URL'en: /admin/stationer/{StationID}  (det er en MainPage's ID)
+    [Parameter]
+    public string StationID { get; set; } = string.Empty;
+
+    [Inject] public IMainPageService mainPageService { get; set; } = default!;
+    [Inject] public IQuizService quizService { get; set; } = default!;
+    [Inject] public IQuestionService questionService { get; set; } = default!;
+
+    private bool loading = true;
+    private string stationName = string.Empty;
+    private string stationColor = "#3e8e41";
+    private QuizDTO? quiz;                 // Figma-designet har én quiz pr. station, så vi bruger den første
+    private List<QuestionDTO> questions = new();
+
+    protected override async Task OnParametersSetAsync()
+    {
+        loading = true;
+
+        MainPageDTO mainPage = await mainPageService.GetMainPageByID(Guid.Parse(StationID));
+        stationName = mainPage.MainPageTitle;
+        stationColor = mainPage.MainPageColor;
+
+        List<QuizDTO> quizzes = await quizService.GetQuizzesByMainPageID(mainPage.ID);
+        quiz = quizzes.FirstOrDefault();
+
+        if (quiz != null)
+        {
+            List<QuestionDTO> dtos = await questionService.GetQuestionsByQuizID(quiz.ID);
+            questions = dtos.OrderBy(q => q.QuestionOrder).ToList();
+        }
+
+        loading = false;
+    }
+
+    // Mikkels AddQuizHandler fra MainPageEdit. Titlen kan rettes bagefter på "Ret quiz"
+    private async Task AddQuizHandler()
+    {
+        QuizDTO newQuiz = new QuizDTO(Guid.NewGuid(), stationName, "Svar på spørgsmålene", string.Empty,
+            Guid.Parse(StationID), new List<QuestionDTO>(), new List<HiScoreEntryDTO>());
+        await quizService.AddQuiz(newQuiz);
+        await OnParametersSetAsync();
+    }
+
+    private void NewQuestion()
+    {
+        Navigation.NavigateTo($"admin/stationer/{StationID}/nyt-spoergsmaal");
+    }
+
+    private void EditQuiz()
+    {
+        Navigation.NavigateTo($"admin/quiz/{quiz!.ID}");
+    }
+
+    private void EditQuestion(Guid questionID)
+    {
+        Navigation.NavigateTo($"admin/spoergsmaal/{questionID}");
+    }
+}

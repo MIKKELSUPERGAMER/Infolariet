@@ -1,0 +1,14 @@
+﻿@page "/question/edit/{QuestionID}/"
+@inject NavigationManager Navigation
+
+@* FIX B10 (se bugs.md): denne side var en tom kopi af EditQuestion.razor.
+   Den gamle adresse virker stadig, men sender videre til den rigtige side. *@
+
+@code {
+    [Parameter] public string QuestionID { get; set; } = string.Empty;
+
+    protected override void OnInitialized()
+    {
+        Navigation.NavigateTo($"admin/spoergsmaal/{QuestionID}", replace: true);
+    }
+}

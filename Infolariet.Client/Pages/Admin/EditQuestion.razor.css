@@ -1,0 +1,242 @@
+/* Figma: "edit question" (målene halveret) */
+
+/* ---------- spørgsmålstype ---------- */
+
+.type-picker {
+    max-width: 940px;
+    margin-top: 22px;
+}
+
+.type-options {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 12px;
+    margin-top: 6px;
+}
+
+.type-option {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    height: 58px;
+    padding: 0 14px;
+    border: 2px solid var(--a-line);
+    border-radius: 10px;
+    background-color: #ffffff;
+    color: var(--a-text);
+    font-family: inherit;
+    font-size: 17px;
+    font-weight: 600;
+    text-align: left;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.type-option:hover {
+    background-color: var(--a-field);
+}
+
+.type-option img {
+    flex-shrink: 0;
+    width: 24px;
+    height: 24px;
+}
+
+/* ---------- selve spørgsmålet ---------- */
+
+.question-form {
+    display: grid;
+    grid-template-columns: 1fr 206px;
+    gap: 35px;
+    max-width: 940px;
+    margin-top: 15px;
+}
+
+.read-aloud {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-top: 16px;
+    color: var(--a-text);
+    font-size: 20px;
+}
+
+.answers-label {
+    margin-top: 24px;
+}
+
+.answer-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-top: 8px;
+}
+
+.answer-badge {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+}
+
+/* Svarikonet (blad/dråbe/sol/blomst) farvet hvidt med en maske */
+.answer-badge-icon {
+    width: 19px;
+    height: 19px;
+    background-color: #ffffff;
+    -webkit-mask-size: contain;
+    mask-size: contain;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    -webkit-mask-position: center;
+    mask-position: center;
+}
+
+.answer-input {
+    flex: 1;
+    height: 42px;
+}
+
+.correct-mark {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    padding: 0;
+    border: 2px solid var(--a-line);
+    border-radius: 50%;
+    background-color: #ffffff;
+    cursor: pointer;
+}
+
+.correct-mark:hover {
+    border-color: var(--a-green);
+}
+
+.correct-mark.is-correct {
+    border-color: var(--a-green);
+    background-color: var(--a-green);
+}
+
+.correct-mark img {
+    width: 16px;
+    height: 16px;
+}
+
+.answer-image {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 56px;
+    height: 42px;
+    padding: 0;
+    border: none;
+    border-radius: 8px;
+    background-color: var(--a-field);
+    cursor: pointer;
+}
+
+.answer-image img {
+    width: 20px;
+    height: 20px;
+}
+
+/* ---------- højre kolonne ---------- */
+
+.image-drop {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    height: 150px;
+    border: 2px dashed var(--a-line);
+    border-radius: 12px;
+    background-color: var(--a-field);
+    color: var(--a-muted);
+    font-family: inherit;
+    font-size: 18px;
+    cursor: pointer;
+}
+
+.image-drop:hover {
+    border-color: var(--a-green);
+}
+
+.image-drop img {
+    width: 36px;
+    height: 36px;
+}
+
+/* Det valgte billede fylder hele feltet */
+.image-drop {
+    overflow: hidden;
+}
+
+.image-drop .image-preview {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.fact-label {
+    margin-top: 18px;
+}
+
+.number-fields {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 18px;
+}
+
+.number-fields .a-input {
+    height: 42px;
+}
+
+/* LOGIK (admin-logik): "Slet spørgsmål" nederst */
+.danger-zone {
+    max-width: 940px;
+    margin-top: 20px;
+}
+
+/* ---------- Billedvalg, Sortér og Gæt tallet ---------- */
+
+/* Spanden under hvert svar ved Sortér */
+.answer-extra {
+    display: flex;
+    gap: 14px;
+    margin: 6px 0 0 46px;
+}
+
+.answer-extra .a-input {
+    flex: 1;
+    height: 38px;
+    font-size: 16px;
+}
+
+/* Billedet vises i knappen, når der er valgt et */
+.answer-image img:not([src="images/kids/image.svg"]) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.slider-fields {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 12px;
+    margin-top: 24px;
+}
+
+.slider-fields .a-input {
+    height: 42px;
+}

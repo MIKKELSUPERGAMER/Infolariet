@@ -1,0 +1,22 @@
+@* Række af blade der viser hvor langt man er i quizzen: farvede = nået, grå = mangler.
+   Det nyeste farvede blad popper frem *@
+
+<div class="k-leaves" style="--y:@Top">
+    @for (int i = 0; i < Total; i++)
+    {
+        if (i < Done)
+        {
+            <span class="k-leaf k-mask k-leaf-on @(i == Done - 1 ? "k-leaf-new" : "")"></span>
+        }
+        else
+        {
+            <img class="k-leaf" src="images/kids/progress-leaf-off.svg" alt="" />
+        }
+    }
+</div>
+
+@code {
+    [Parameter] public int Done { get; set; }
+    [Parameter] public int Total { get; set; }
+    [Parameter] public int Top { get; set; } = 490;
+}

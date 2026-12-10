@@ -1,0 +1,76 @@
+@page "/quizslut/{QuizID}"
+@layout BlankLayout
+@using Client.IServices
+@inject NavigationManager Navigation
+
+@* Figma: "end / badge". Vises efter sidste spørgsmål *@
+
+<KidsStage ThemeColor="@ColorTheme">
+    <DecoBackground />
+
+    <h1 class="k-center k-end-title k-zoom end-title">Godt klaret!</h1>
+
+    <div class="k-pos k-circle k-pop end-badge-ring"></div>
+    <div class="k-pos k-circle k-pop end-badge-circle"></div>
+    <img class="k-pos k-pop-bob end-badge-icon" src="images/kids/end-tree.svg" alt="" />
+
+    <p class="k-center k-end-badge-text k-enter end-badge-text-pos">Du har fået @(mainPage?.MainPageTitle)-mærket!</p>
+    <p class="k-center k-end-points k-muted k-enter end-points-pos">@ScoreService.Score point</p>
+
+    <p class="k-center k-end-hint k-muted k-enter end-hint-pos">Find flere mærker ved de andre stationer</p>
+
+    @* TODO: vis hvilke mærker barnet faktisk har samlet. Lige nu er det kun denne stations mærke der er farvet *@
+    <div class="k-pos k-collect k-pop end-collect-1">
+        <img src="images/kids/collect-tree.svg" alt="" />
+    </div>
+    <div class="k-pos k-collect k-pop end-collect-2">
+        <img src="images/kids/collect-fish.svg" alt="" />
+    </div>
+    <div class="k-pos k-collect k-pop end-collect-3">
+        <img src="images/kids/collect-recycle.svg" alt="" />
+    </div>
+    <div class="k-pos k-collect k-pop end-collect-4">
+        <img src="images/kids/collect-drop.svg" alt="" />
+    </div>
+
+    <button type="button" class="k-pos k-btn k-btn-green k-end-button k-enter end-play-again" @onclick="PlayAgain">
+        Spil igen
+    </button>
+    <button type="button" class="k-pos k-btn k-btn-outline k-end-button k-enter end-finish" @onclick="Finish">
+        Færdig
+    </button>
+</KidsStage>
+
+@code {
+    [Inject]
+    public IQuizService quizService { get; set; } = default!;
+    [Inject]
+    public IMainPageService mainPageService { get; set; } = default!;
+
+    [Parameter]
+    public string QuizID { get; set; } = string.Empty;
+
+    [CascadingParameter]
+    public Client.Services.ScoreService ScoreService { get; set; } = default!;
+
+    public string ColorTheme { get; set; } = "#3e8e41";
+
+    MainPageDTO? mainPage { get; set; }
+
+    protected override async Task OnInitializedAsync()
+    {
+        QuizDTO quiz = await quizService.GetQuizByID(Guid.Parse(QuizID));
+        mainPage = await mainPageService.GetMainPageByID(quiz.MainPageID);
+        ColorTheme = mainPage.MainPageColor;
+    }
+
+    private void PlayAgain()
+    {
+        Navigation.NavigateTo("/quiz/" + QuizID); //quiz-siden nulstiller selv scoren
+    }
+
+    private void Finish()
+    {
+        Navigation.NavigateTo("/hiscoreentryform/" + QuizID); //videre til at skrive sit navn på highscore-listen
+    }
+}

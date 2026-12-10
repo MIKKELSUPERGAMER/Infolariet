@@ -1,0 +1,85 @@
+/* Skærme: samme kort-stil som "stations" (målene halveret) */
+
+.screens-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    max-width: 940px;
+    margin-top: 28px;
+}
+
+.screen-card {
+    display: flex;
+    gap: 22px;
+    padding: 18px;
+}
+
+/* Lille "skærm" med stationens farve og ikon */
+.screen-preview {
+    position: relative;
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 150px;
+    height: 96px;
+    margin-top: 4px;
+    border: 5px solid var(--a-text);
+    border-radius: 10px;
+}
+
+/* Foden under skærmen */
+.screen-preview::after {
+    content: "";
+    position: absolute;
+    bottom: -17px;
+    left: 50%;
+    width: 40px;
+    height: 7px;
+    border-radius: 0 0 4px 4px;
+    background-color: var(--a-text);
+    translate: -50% 0;
+}
+
+.screen-preview img {
+    width: 44px;
+    height: 44px;
+}
+
+.screen-preview-empty {
+    color: var(--a-muted);
+    font-size: 14px;
+}
+
+.screen-info {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.screen-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.screen-name {
+    color: var(--a-text);
+    font-size: 24px;
+    font-weight: 700;
+}
+
+.screen-place {
+    color: var(--a-muted);
+    font-size: 16px;
+}
+
+.screen-label {
+    margin-top: 12px;
+}
+
+.screen-select {
+    height: 42px;
+}

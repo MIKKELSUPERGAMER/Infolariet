@@ -1,0 +1,36 @@
+@* Figma: "question / picture choice". Vises af Question.razor når spørgsmålet er af typen Billedvalg.
+   Et kort med billede og tekst for hvert svar. Kortene står til højre for timeren, så 2, 3 eller 4 svar passer. *@
+
+@for (int i = 0; i < AnswerOptions.Count; i++)
+{
+    AnswerOptionDTO answerOption = AnswerOptions[i];
+    <button type="button" class="k-pos k-picture-card picture-card" style="--x:@CardX(i); --w:@CardWidth" @onclick="() => OnSelect.InvokeAsync(answerOption)">
+        <span class="k-picture">
+            @if (string.IsNullOrEmpty(answerOption.AnswerOptionFilePath))
+            {
+                <img src="images/kids/pc-image.svg" alt="" />
+            }
+            else
+            {
+                <img class="picture-photo" src="@answerOption.AnswerOptionFilePath" alt="@answerOption.AnswerOptionText" />
+            }
+        </span>
+        <span class="k-picture-label">@answerOption.AnswerOptionText</span>
+    </button>
+}
+
+<p class="k-center k-hint-lg k-muted picture-hint">Tryk på det rigtige billede</p>
+
+@code {
+    [Parameter] public List<AnswerOptionDTO> AnswerOptions { get; set; } = new();
+    [Parameter] public EventCallback<AnswerOptionDTO> OnSelect { get; set; }
+
+    // Området til kortene i Figma-pixels (til højre for timeren)
+    private const int AreaX = 480;
+    private const int AreaWidth = 2000;
+    private const int Gap = 60;
+
+    private int Count => Math.Max(1, AnswerOptions.Count);
+    private int CardWidth => Math.Min(720, (AreaWidth - (Count - 1) * Gap) / Count);
+    private int CardX(int i) => AreaX + (AreaWidth - (Count * CardWidth + (Count - 1) * Gap)) / 2 + i * (CardWidth + Gap);
+}

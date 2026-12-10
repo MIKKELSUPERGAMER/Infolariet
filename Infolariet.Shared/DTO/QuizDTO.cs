@@ -11,7 +11,8 @@ namespace Infolariet.Shared.DTO
         string QuizText,
         string QuizFilePath,
         Guid MainPageID,
-        List<Question> Questions,
-        List<HiScoreEntry> HiScoreEntries
+        // FIX B5 (se bugs.md): listen er nu DTO'er i stedet for Domain-entities (ingen JSON-løkker)
+        List<QuestionDTO> Questions,
+        List<HiScoreEntryDTO> HiScoreEntries
         );
 }

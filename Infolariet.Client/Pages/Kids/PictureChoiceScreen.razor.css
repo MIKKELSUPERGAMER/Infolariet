@@ -1,0 +1,18 @@
+/* Figma: "question / picture choice". Hvert korts --x står i HTML, fordi det regnes ud i løkken
+   Placering i Figma-pixels (--x, --y, --w, --h, se .k-pos i kids.css), --d = forsinkelse på ind-animationen */
+
+.picture-card {
+    --y: 340; --w: 720; --h: 880;
+}
+
+.picture-hint {
+    --y: 1290;
+}
+
+/* Et rigtigt billede fylder hele billedfeltet (pladsholder-ikonet er lille og centreret) */
+.picture-photo {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover;
+    border-radius: inherit;
+}

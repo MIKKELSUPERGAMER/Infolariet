@@ -1,4 +1,7 @@
 @inherits LayoutComponentBase
+@using Infolariet.Client.IServices
+@inject IAuthService AuthService
+@inject NavigationManager Navigation
 @* Layout til admin-siderne: hvid sidebar til venstre (Figma: "admin sidebar") og indholdet til højre *@
 
 <div class="admin-page">
@@ -15,11 +18,34 @@
             <NavLink class="admin-nav-link" href="admin/indstillinger">Indstillinger</NavLink>
         </nav>
 
-        @* TODO: rigtig log ud, når der er login-logik *@
-        <NavLink class="admin-logout" href="admin" Match="NavLinkMatch.All">Log ud</NavLink>
+        @* JWT (se bugs.md B6): sletter token'et og går til login *@
+        <button type="button" class="admin-logout" @onclick="LogOut">Log ud</button>
     </aside>
 
     <main class="admin-content">
-        @Body
+        @* JWT (se bugs.md B6): siden vises først når vi ved at man er logget ind *@
+        @if (loggedIn)
+        {
+            @Body
+        }
     </main>
 </div>
+
+@code {
+    // JWT (se bugs.md B6): alle sider med @layout AdminLayout kræver login.
+    // Uden gyldigt token sendes man til login-siden (/admin).
+    private bool loggedIn;
+
+    protected override async Task OnParametersSetAsync()
+    {
+        loggedIn = await AuthService.TryRestoreLogin();
+        if (!loggedIn)
+            Navigation.NavigateTo("admin");
+    }
+
+    private async Task LogOut()
+    {
+        await AuthService.Logout();
+        Navigation.NavigateTo("admin");
+    }
+}

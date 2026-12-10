@@ -1,0 +1,56 @@
+@page "/hiscoreentryform/{QuizID}"
+@layout BlankLayout
+@using Client.IServices
+@inject NavigationManager Navigation
+
+@* Efter quizzen: skriv dit navn til highscore-listen (samme stil som slut-skærmen) *@
+
+<KidsStage>
+    <DecoBackground />
+
+    <h1 class="k-center k-page-title k-drop-in form-title">Skriv dit navn</h1>
+
+    <div class="k-pos k-value-pill k-pop form-score">@ScoreService.Score point</div>
+
+    <form @onsubmit="AddHiScoreEntryHandler">
+        <input class="k-pos k-name-input k-enter form-name" type="text" maxlength="30"
+               placeholder="Dit navn" aria-label="Dit navn" @bind="Name" @bind:event="oninput" />
+
+        <button type="submit" class="k-pos k-btn k-btn-green k-start-button k-pulse form-save">
+            Gem
+        </button>
+    </form>
+
+    <p class="k-center k-hint k-muted form-hint">Dit navn kommer på highscore-listen</p>
+</KidsStage>
+
+@code {
+    [Inject]
+    public IHiScoreEntryService hiScoreEntryService { get; set; } = default!;
+
+    [Parameter]
+    public string QuizID { get; set; }
+
+    [CascadingParameter]
+    public Client.Services.ScoreService ScoreService { get; set; }
+
+    public string Name { get; set; } = string.Empty;
+    public string AvatarFilePath { get; set; } = "images/jotchua.jpg";
+
+    protected override async Task OnInitializedAsync()
+    {
+    }
+
+    private void NavigateToHiScores()
+    {
+        Navigation.NavigateTo("/hiscores/" + QuizID + "?navn=" + Uri.EscapeDataString(Name) + "&point=" + ScoreService.Score); //navn og point i URL'en, så listen kan fremhæve "dig"
+    }
+
+    async Task<int> AddHiScoreEntryHandler()
+    {
+        HiScoreEntryDTO hiScoreEntry = new HiScoreEntryDTO(Guid.NewGuid(), Name, AvatarFilePath, ScoreService.Score, Guid.Parse(QuizID));
+        int ReturnCode = await hiScoreEntryService.AddHiScoreEntry(hiScoreEntry);
+        NavigateToHiScores();
+        return ReturnCode;
+    }
+}

@@ -1,6 +1,7 @@
 ﻿using Infolariet.Infrastructure.IRepository;
 using Infolariet.Shared.DTO;
 using Infolariet.Shared.DTOMapper;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using System.Net;
 
@@ -15,8 +16,9 @@ namespace Infolariet.API.Controllers
         {
             _hiScoreEntryRepository = hiScoreEntryRepository;
         }
-
+        
         //CREATE
+        // JWT (se bugs.md B6): ingen [Authorize] her, børnene gemmer deres highscore uden login
         [HttpPost]
         [EndpointSummary("Summary: Adds a new HiScoreEntry.")]
         public async Task<IActionResult> AddHiScoreEntry(HiScoreEntryDTO hiScoreEntryDTO)
@@ -37,9 +39,11 @@ namespace Infolariet.API.Controllers
 
         [HttpGet("{id}")]
         [EndpointSummary("Summary: Returns the HiScoreEntry with the specified ID.")]
-        public async Task<HiScoreEntryDTO> GetHiScoreEntryByID(Guid id)
+        // FIX B3 (se bugs.md): 404 i stedet for en crash (500) når ID'et ikke findes
+        public async Task<ActionResult<HiScoreEntryDTO>> GetHiScoreEntryByID(Guid id)
         {
             var hiScoreEntry = await _hiScoreEntryRepository.GetHiScoreEntryByIDAsync(id);
+            if (hiScoreEntry == null) return NotFound();
             return HiScoreEntryDTOMapper.ToHiScoreEntryDTO(hiScoreEntry);
         }
 
@@ -52,21 +56,27 @@ namespace Infolariet.API.Controllers
         }
 
         //UPDATE
-        [HttpPut]
+        // FIX B1 (se bugs.md): PUT for highscores er bevidst slået fra af Mikkel (man skal ikke kunne ændre en score).
+        // Skal den bruges igen, så gør som de andre controllere: hent rækken, kald hiScoreEntry.Update(...), await, NoContent().
+        /*[HttpPut] MAN SKAL UMIDDELBART IKKE KUNNE OPDATERE EN HIGHSCORE ENTRY!
         [EndpointSummary("Summary: Updates the HiScoreEntry with the ID specified in the JSON body.")]
-        public void Update(HiScoreEntryDTO hiScoreEntry)
+        public async Task Update(HiScoreEntryDTO hiScoreEntry)
         {
-            _hiScoreEntryRepository.UpdateHiScoreEntryAsync(HiScoreEntryDTOMapper.DTOToHiScoreEntry(hiScoreEntry));
-        }
+            await _hiScoreEntryRepository.UpdateHiScoreEntryAsync(HiScoreEntryDTOMapper.DTOToHiScoreEntryUpdate(hiScoreEntry));
+        }*/
 
         //DELETE
+        [Authorize] // JWT (se bugs.md B6): kun en logget-ind admin må ændre data
         [HttpDelete("{id}")]
         [EndpointSummary("Summary: Deletes the HiScoreEntry with the specified ID.")]
-        public async Task<StatusCodeResult> DeleteHiScoreEntry(Guid id) //returnerer en statuscode... 
+        // FIX B3 (se bugs.md): 404 når ID'et ikke findes (før: crash på Remove(null)), ellers 204
+        public async Task<IActionResult> DeleteHiScoreEntry(Guid id)
         {
+            var hiScoreEntry = await _hiScoreEntryRepository.GetHiScoreEntryByIDAsync(id);
+            if (hiScoreEntry == null) return NotFound();
+
             await _hiScoreEntryRepository.DeleteHiScoreEntryAsync(id);
-            int statusCode = (int)HttpStatusCode.OK;
-            return new StatusCodeResult(statusCode);
+            return NoContent();
         }
     }
 }

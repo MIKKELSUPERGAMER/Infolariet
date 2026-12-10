@@ -1,0 +1,27 @@
+@* Den hvide linje øverst på alle spørgsmålsskærme: stationsmærke, spørgsmålet og højttaler-knappen *@
+
+<div class="k-qbar k-drop-in">
+    <button type="button" class="k-chip qbar-chip" title="Tilbage" @onclick="OnChipClick">
+        <img src="images/kids/chip-@(StationIcon).svg" alt="" />
+        <span>@StationName</span>
+    </button>
+
+    <h1 class="k-qbar-text" style="@(TextSize > 0 ? $"font-size: calc({TextSize} * var(--u))" : "")">@QuestionText</h1>
+
+    <button type="button" class="k-pos k-speaker qbar-speaker" title="Læs højt" @onclick="ReadAloud">
+        <img src="images/kids/speaker.svg" alt="Læs højt" />
+    </button>
+</div>
+
+@code {
+    [Parameter] public string StationName { get; set; } = string.Empty;
+    [Parameter] public string StationIcon { get; set; } = "tree"; //tree, fish, recycle eller drop
+    [Parameter] public string QuestionText { get; set; } = string.Empty;
+    [Parameter] public int TextSize { get; set; } //0 = standard (68)
+    [Parameter] public EventCallback OnChipClick { get; set; }
+
+    private void ReadAloud()
+    {
+        // TODO: læs spørgsmålet højt
+    }
+}

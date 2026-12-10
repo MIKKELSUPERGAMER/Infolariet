@@ -1,0 +1,10 @@
+/* Den hvide bjælke øverst på spørgsmåls- og infosider
+   Placering i Figma-pixels (--x, --y, --w, --h, se .k-pos i kids.css), --d = forsinkelse på ind-animationen */
+
+.qbar-chip {
+    --x: 60; --y: 62;
+}
+
+.qbar-speaker {
+    --x: 2380; --y: 40; --w: 120; --h: 120;
+}

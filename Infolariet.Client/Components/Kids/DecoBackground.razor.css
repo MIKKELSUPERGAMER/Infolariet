@@ -1,0 +1,52 @@
+/* Placering i Figma-pixels (--x, --y, --w, --h), se .k-pos i kids.css.
+   --d er hvor langt inde i animationen hvert element starter, så de ikke bevæger sig i takt */
+
+.deco-circle-top-left {
+    --x: -220; --y: -220; --w: 760; --h: 760;
+    opacity: 0.1;
+}
+
+.deco-circle-bottom-right {
+    --x: 1960; --y: 980; --w: 900; --h: 900;
+    --d: -4s;
+    opacity: 0.1;
+}
+
+.deco-leaf-1 {
+    --x: 229.8; --y: 1101.1; --w: 150; --h: 150;
+    --d: -1s;
+    transform: rotate(20deg);
+    -webkit-mask-image: url('/images/kids/deco-leaf-1.svg');
+    mask-image: url('/images/kids/deco-leaf-1.svg');
+}
+
+.deco-leaf-2 {
+    --x: 2214.6; --y: 201; --w: 130; --h: 130;
+    --d: -3s;
+    transform: rotate(-15deg);
+    -webkit-mask-image: url('/images/kids/deco-leaf-2.svg');
+    mask-image: url('/images/kids/deco-leaf-2.svg');
+}
+
+.deco-leaf-3 {
+    --x: 446.5; --y: 331.5; --w: 90; --h: 90;
+    --d: -5s;
+    transform: rotate(-30deg);
+    -webkit-mask-image: url('/images/kids/deco-leaf-3.svg');
+    mask-image: url('/images/kids/deco-leaf-3.svg');
+}
+
+.deco-leaf-4 {
+    --x: 2070.6; --y: 767.9; --w: 100; --h: 100;
+    --d: -2s;
+    transform: rotate(10deg);
+    -webkit-mask-image: url('/images/kids/deco-leaf-4.svg');
+    mask-image: url('/images/kids/deco-leaf-4.svg');
+}
+
+.deco-leaf-5 {
+    --x: 120; --y: 640; --w: 70; --h: 70;
+    --d: -6s;
+    -webkit-mask-image: url('/images/kids/deco-leaf-5.svg');
+    mask-image: url('/images/kids/deco-leaf-5.svg');
+}

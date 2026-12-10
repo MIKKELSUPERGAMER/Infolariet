@@ -1,29 +1,49 @@
-﻿@page "/quiz/{QuizID}"
+@page "/quiz/{QuizID}"
+@layout BlankLayout
 @using Client.IServices
 @inject NavigationManager Navigation
 
-@if (mainPage != null)
-{
-    <button class="btn btn-primary" @onclick="() => NavigateToMainPage(mainPage.ID)">Tilbage</button>
-}
-else
-{
-    <p> Loading...</p>
-}
-@if (quiz != null)
-{
-    <div style="@($"background-color: {ColorTheme}")">
-        <h3>@quiz.QuizTitle</h3>
-        <img src="@quiz.QuizFilePath" />
-        <p>@quiz.QuizText</p>
-    </div>
-}
-else
-{
-    <p> Loading...</p>
-}
+@* Figma: "station start" *@
 
-<button class="btn btn-primary" @onclick="() => NavigateToQuestion(question.ID)">Start Quiz!</button>
+<KidsStage ThemeColor="@ColorTheme">
+    <DecoBackground />
+
+    @if (quiz == null)
+    {
+        <p class="k-center k-hint k-muted k-loading">Indlæser...</p>
+    }
+    else
+    {
+        @* Stationsmærket i hjørnet er også "Tilbage" til stationens forside *@
+        @if (mainPage != null)
+        {
+            <button type="button" class="k-chip k-drop-in quiz-chip" title="Tilbage" @onclick="() => NavigateToMainPage(mainPage.ID)">
+                <img src="images/kids/chip-tree.svg" alt="" />
+                <span>@mainPage.MainPageTitle</span>
+            </button>
+        }
+
+        <button type="button" class="k-pos k-speaker k-drop-in quiz-speaker" title="Læs højt" @onclick="ReadAloud">
+            <img src="images/kids/speaker.svg" alt="Læs højt" />
+        </button>
+
+        <div class="k-pos k-circle k-pop quiz-badge-ring"></div>
+        <div class="k-pos k-circle k-pop quiz-badge-circle"></div>
+        <img class="k-pos k-pop-bob quiz-badge-icon" src="images/kids/badge-tree.svg" alt="" />
+
+        <h1 class="k-center k-start-title k-enter quiz-title">@quiz.QuizTitle</h1>
+        <p class="k-center k-start-subtitle k-muted k-enter quiz-subtitle">@quiz.QuizText</p>
+
+        @if (question != null)
+        {
+            <button type="button" class="k-pos k-btn k-btn-green k-start-button k-pulse quiz-start" @onclick="() => NavigateToQuestion(question.ID)">
+                Start
+            </button>
+        }
+
+        <p class="k-center k-hint k-muted k-enter quiz-hint">Tryk på højtaleren for at høre spørgsmålene</p>
+    }
+</KidsStage>
 
 @code {
     [Inject]
@@ -36,6 +56,9 @@ else
     [Parameter]
     public string QuizID { get; set; }
 
+    [CascadingParameter]
+    public Client.Services.ScoreService ScoreService { get; set; }
+
     public string ColorTheme { get; set; } = "cyan";
 
     QuizDTO quiz { get; set; }
@@ -45,6 +68,7 @@ else
 
     protected override async Task OnInitializedAsync()
     {
+        ScoreService.Score = 0; //resetter scoren når man loader quiz
         await GetQuizHandler();
         await GetQuestionsHandler();
         await GetMainPageHandler();
@@ -61,6 +85,11 @@ else
         Navigation.NavigateTo("/question/" + questionID.ToString());
     }
 
+    private void ReadAloud()
+    {
+        // TODO: læs quizzens titel og tekst højt
+    }
+
     async Task GetQuizHandler()
     {
         quiz = await quizService.GetQuizByID(Guid.Parse(QuizID));
@@ -69,7 +98,8 @@ else
     async Task GetQuestionsHandler()
     {
         questions = await questionService.GetQuestionsByQuizID(Guid.Parse(QuizID));
-        question = questions.First();
+        List<QuestionDTO> questionsInOrder = questions.OrderBy(q => q.QuestionOrder).ToList();
+        question = questionsInOrder.FirstOrDefault();
     }
 
     async Task GetMainPageHandler()

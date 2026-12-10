@@ -1,0 +1,21 @@
+/* Highscore-siden (podiet og listen står i kids.css)
+   Placering i Figma-pixels (--x, --y, --w, --h, se .k-pos i kids.css), --d = forsinkelse på ind-animationen */
+
+.hs-title {
+    --y: 70;
+}
+
+.hs-subtitle-pos {
+    --y: 200;
+    --d: 100ms;
+}
+
+.hs-empty-pos {
+    --y: 640;
+    --d: 200ms;
+}
+
+.hs-play-again {
+    --x: 980; --y: 1200; --w: 600; --h: 170;
+    --d: 1000ms;
+}

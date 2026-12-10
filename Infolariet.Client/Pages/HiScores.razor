@@ -1,5 +1,128 @@
-﻿<h3>HiScores</h3>
+@page "/hiscores/{QuizID}"
+@layout BlankLayout
+@using Client.IServices
+@inject NavigationManager Navigation
+
+@* Highscore: de 3 bedste står på et podie (guld, sølv, bronze), resten i en liste ved siden af.
+   Den der lige har spillet bliver fremhævet med "Dig!" (navn og point kommer fra URL'en) *@
+
+<KidsStage ThemeColor="@ColorTheme">
+    <DecoBackground />
+
+    <h1 class="k-center k-page-title k-drop-in hs-title">Highscore</h1>
+    @if (quiz != null)
+    {
+        <p class="k-center k-hs-subtitle k-muted k-enter hs-subtitle-pos">@quiz.QuizTitle</p>
+    }
+
+    @if (sortedEntries.Count == 0)
+    {
+        <p class="k-center k-hs-empty k-muted k-enter hs-empty-pos">Ingen har spillet endnu. Bliv den første!</p>
+    }
+    else
+    {
+        @* Podiet: 2. plads til venstre, 1. i midten, 3. til højre *@
+        <div class="k-podium">
+            @foreach (int place in new[] { 2, 1, 3 })
+            {
+                if (place <= sortedEntries.Count)
+                {
+                    HiScoreEntryDTO entry = sortedEntries[place - 1];
+                    Podium podium = PodiumPlaces[place - 1];
+                    <div class="k-podium-place @(place == 1 ? "k-podium-first" : "") @(IsMe(entry) ? "k-me" : "")">
+                        <span class="k-podium-medal k-pop" style="--medal:@podium.Medal; --d:@(podium.DelayMs + 500)ms">@place</span>
+                        <p class="k-podium-name k-enter" style="--d:@(podium.DelayMs + 600)ms">
+                            @entry.Name
+                            @if (IsMe(entry))
+                            {
+                                <span class="k-me-tag">Dig!</span>
+                            }
+                        </p>
+                        <p class="k-podium-points k-muted k-enter" style="--d:@(podium.DelayMs + 650)ms">@entry.Score point</p>
+                        <div class="k-podium-block" style="--h:@podium.Height; --d:@(podium.DelayMs)ms"></div>
+                    </div>
+                }
+            }
+        </div>
+
+        @* Resten af listen (4. plads og ned) *@
+        @if (sortedEntries.Count > 3)
+        {
+            <div class="k-hs-list">
+                @for (int i = 3; i < sortedEntries.Count; i++)
+                {
+                    HiScoreEntryDTO entry = sortedEntries[i];
+                    <div class="k-score-row k-enter @(IsMe(entry) ? "k-me" : "")" style="--d:@(900 + (i - 3) * 80)ms">
+                        <span class="k-score-rank">@(i + 1)</span>
+                        <span class="k-score-name">@entry.Name</span>
+                        @if (IsMe(entry))
+                        {
+                            <span class="k-me-tag">Dig!</span>
+                        }
+                        <span class="k-score-points">@entry.Score point</span>
+                    </div>
+                }
+            </div>
+        }
+    }
+
+    <button type="button" class="k-pos k-btn k-btn-green k-start-button k-enter hs-play-again" @onclick="() => NavigateToQuiz()">
+        Spil igen
+    </button>
+</KidsStage>
 
 @code {
+    [Inject]
+    public IHiScoreEntryService hiScoreEntryService { get; set; }
+    [Inject]
+    public IQuizService quizService { get; set; } = default!;
+    [Inject]
+    public IMainPageService mainPageService { get; set; } = default!;
 
+    [Parameter]
+    public string QuizID { get; set; }
+
+    //sat af hiscore-formularen, så vi kan fremhæve den der lige har spillet
+    [SupplyParameterFromQuery(Name = "navn")]
+    public string? NewName { get; set; }
+    [SupplyParameterFromQuery(Name = "point")]
+    public int? NewScore { get; set; }
+
+    List<HiScoreEntryDTO> hiScoreEntries = new List<HiScoreEntryDTO>();
+    List<HiScoreEntryDTO> sortedEntries = new List<HiScoreEntryDTO>();
+    HiScoreEntryDTO? myEntry;
+    QuizDTO? quiz;
+    string ColorTheme = "#3e8e41";
+
+    //podiets farver, højder og hvornår hver blok vokser op (3. plads først, 1. plads sidst)
+    private record Podium(string Medal, int Height, int DelayMs);
+    private static readonly Podium[] PodiumPlaces =
+    {
+        new("#f2b51c", 360, 500), //1. plads: guld
+        new("#a9b0bb", 260, 300), //2. plads: sølv
+        new("#cd7f45", 190, 100), //3. plads: bronze
+    };
+
+    protected override async Task OnInitializedAsync()
+    {
+        await GetHiScoreEntriesHandler();
+
+        sortedEntries = hiScoreEntries.OrderByDescending(e => e.Score).ToList();
+        myEntry = sortedEntries.FirstOrDefault(e => e.Name == NewName && e.Score == NewScore);
+
+        quiz = await quizService.GetQuizByID(Guid.Parse(QuizID));
+        ColorTheme = (await mainPageService.GetMainPageByID(quiz.MainPageID)).MainPageColor;
+    }
+
+    private bool IsMe(HiScoreEntryDTO entry) => myEntry != null && ReferenceEquals(entry, myEntry);
+
+    private void NavigateToQuiz()
+    {
+        Navigation.NavigateTo("/quiz/" + QuizID);
+    }
+
+    async Task GetHiScoreEntriesHandler()
+    {
+        hiScoreEntries = await hiScoreEntryService.GetHiScoreEntriesByQuizID(Guid.Parse(QuizID));
+    }
 }

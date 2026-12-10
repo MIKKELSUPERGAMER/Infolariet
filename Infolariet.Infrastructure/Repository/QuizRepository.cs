@@ -27,15 +27,27 @@ namespace Infolariet.Infrastructure.Repository
         //READ
         public async Task<List<Quiz>> GetAllQuizzesAsync()
         {
-            return await _context.Quizzes.ToListAsync();
+            // FIX B4 (se bugs.md): .Include så børne-listerne ikke altid er tomme i DTO'en
+            return await _context.Quizzes
+                .Include(x => x.Questions)
+                .Include(x => x.HiScoreEntries)
+                .ToListAsync();
         }
-        public async Task<Quiz> GetQuizByIDAsync(Guid id)
+        // FIX B3 (se bugs.md): returnerer null (ikke en crash) når ID'et ikke findes - controlleren svarer så 404
+        public async Task<Quiz?> GetQuizByIDAsync(Guid id)
         {
-            return await _context.Quizzes.FindAsync(id);
+            // FIX B4 (se bugs.md): .Include så børne-listerne ikke altid er tomme i DTO'en
+            return await _context.Quizzes
+                .Include(x => x.Questions)
+                .Include(x => x.HiScoreEntries)
+                .FirstOrDefaultAsync(x => x.ID == id);
         }
         public async Task<List<Quiz>> GetQuizzesByMainPageIDAsync(Guid mainPageID)
         {
+            // FIX B4 (se bugs.md): .Include så børne-listerne ikke altid er tomme i DTO'en
             return await _context.Quizzes
+                .Include(x => x.Questions)
+                .Include(x => x.HiScoreEntries)
                 .Where(q => q.MainPageID == mainPageID)
                 .ToListAsync();
         }
@@ -51,6 +63,7 @@ namespace Infolariet.Infrastructure.Repository
         public async Task DeleteQuizAsync(Guid id)
         {
             var quiz = await GetQuizByIDAsync(id);
+            if (quiz == null) return; // FIX B3 (se bugs.md): Remove(null) gav en crash
             _context.Quizzes.Remove(quiz);
             await _context.SaveChangesAsync();
         }

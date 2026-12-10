@@ -1,0 +1,25 @@
+/* Figma: "question / multiple choice" og "question / true or false"
+   Placering i Figma-pixels (--x, --y, --w, --h, se .k-pos i kids.css), --d = forsinkelse på ind-animationen */
+
+.question-image-truefalse {
+    --x: 730; --y: 250; --w: 1100; --h: 520;
+    --d: 150ms;
+}
+
+.question-timer {
+    --x: 160; --y: 390; --w: 240; --h: 240;
+    --d: 150ms;
+}
+
+.question-timer-label {
+    --d: 250ms;
+}
+
+.question-points {
+    --d: 200ms;
+}
+
+.question-image {
+    --x: 830; --y: 260; --w: 900; --h: 500;
+    --d: 150ms;
+}

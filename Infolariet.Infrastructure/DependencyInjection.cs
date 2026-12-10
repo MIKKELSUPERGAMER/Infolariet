@@ -13,7 +13,7 @@ namespace Infolariet.Infrastructure
         public static IServiceCollection AddInfrastructure(this IServiceCollection services, IConfiguration config)
         {
             services.AddDbContext<InfolarietDbContext>(opts =>
-                opts.UseSqlServer(config.GetConnectionString("Default"))); //de andre connectionstrings er til entity framework, burde nok også ændres så de også tager connectionstring fra appsettings.json....
+                opts.UseSqlServer(config.GetConnectionString("Default"))); //connectionstringen står kun i appsettings.json (EF-værktøjerne læser den samme fil, se InfolarietDbContextFactory.cs)
 
             return services;
         }
