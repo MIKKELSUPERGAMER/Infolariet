@@ -68,6 +68,8 @@ namespace Infolariet.API.Controllers
             if (question == null) return NotFound();
 
             question.Update(questionDTO.QuestionText, questionDTO.QuestionFilePath, questionDTO.QuestionTimeSeconds, questionDTO.QuestionOrder, questionDTO.QuestionPointValue);
+            question.SetQuestionType(questionDTO.QuestionType, questionDTO.SliderMax, questionDTO.SliderAnswer, questionDTO.SliderUnit);
+            question.SetFact(questionDTO.QuestionFact);
             await _questionRepository.UpdateQuestionAsync(question);
             return NoContent();
         }

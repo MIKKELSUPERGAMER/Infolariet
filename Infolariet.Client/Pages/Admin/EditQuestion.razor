@@ -2,6 +2,8 @@
 @page "/admin/stationer/{StationID}/nyt-spoergsmaal"
 @layout AdminLayout
 @using Client.IServices
+@using Client.Services
+@using QuestionKind = Infolariet.Domain.Entity.QuestionType
 @inject NavigationManager Navigation
 @inject IJSRuntime JS
 
@@ -25,8 +27,7 @@
     <div class="type-options">
         @foreach (QuestionType type in questionTypes)
         {
-            @* Spørgsmålstypen findes ikke i databasen endnu, så den kan ikke gemmes *@
-            <button type="button" class="type-option @(type.Name == selectedType ? "a-selected" : "")">
+            <button type="button" class="type-option @(type.Name == selectedType ? "a-selected" : "")" @onclick="() => SelectType(type)">
                 <img src="@type.Icon" alt="" />
                 <span>@type.Name</span>
             </button>
@@ -46,8 +47,29 @@
             <button type="button" class="a-toggle @(readAloud ? "a-on" : "")" aria-label="Læs højt"></button>
         </div>
 
-        <span class="a-label answers-label">Svar · markér det rigtige</span>
-        @for (int i = 0; i < answers.Count; i++)
+        @if (Kind == QuestionKind.Slider)
+        {
+            @* Gæt tallet: ingen svarknapper, kun tallene til slideren *@
+            <div class="slider-fields">
+                <div>
+                    <label class="a-label" for="slider-max">Højeste tal</label>
+                    <input id="slider-max" class="a-input" type="number" min="1" @bind="sliderMax" />
+                </div>
+                <div>
+                    <label class="a-label" for="slider-answer">Rigtigt tal</label>
+                    <input id="slider-answer" class="a-input" type="number" min="0" @bind="sliderAnswer" />
+                </div>
+                <div>
+                    <label class="a-label" for="slider-unit">Enhed (fx liter)</label>
+                    <input id="slider-unit" class="a-input" type="text" @bind="sliderUnit" />
+                </div>
+            </div>
+            <p class="a-hint">Barnet får point, hvis gættet er højst 10 % af skalaen fra det rigtige tal.</p>
+        }
+        else
+        {
+        <span class="a-label answers-label">@AnswersLabel</span>
+        @for (int i = 0; i < AnswerCount; i++)
         {
             AnswerRow answer = answers[i];
             AnswerStyle style = answerStyles[i % answerStyles.Length];
@@ -58,32 +80,52 @@
 
                 <input class="a-input answer-input" type="text" @bind="answer.Text" placeholder="Svar @(i + 1)" />
 
+                @if (Kind != QuestionKind.Sorting) // ved Sortér er der ikke ét rigtigt svar, men en spand til hver ting
+                {
                 <button type="button" class="correct-mark @(answer.Correct ? "is-correct" : "")" title="Markér som det rigtige svar" @onclick="() => MarkCorrect(answer)">
                     @if (answer.Correct)
                     {
                         <img src="images/admin/check-white.svg" alt="Rigtigt svar" />
                     }
                 </button>
+                }
 
-                @* TODO (logik): vælg et billede til svaret (bruges af "Billedvalg") *@
-                <button type="button" class="answer-image" title="Tilføj billede">
-                    <img src="images/kids/image.svg" alt="" />
-                </button>
+                @* Billede til svaret (bruges af "Billedvalg" og "Sortér"). Tryk for at vælge et *@
+                <label class="answer-image" title="Tilføj billede">
+                    <InputFile accept="image/*" hidden OnChange="e => PickAnswerImage(e, answer)" />
+                    <img src="@(string.IsNullOrEmpty(answer.ImagePath) ? "images/kids/image.svg" : answer.ImagePath)" alt="" />
+                </label>
             </div>
+
+            @* Sortér: spanden tingen skal i *@
+            @if (Kind == QuestionKind.Sorting)
+            {
+                <div class="answer-extra">
+                    <input class="a-input" type="text" @bind="answer.Category" placeholder="Spand (fx Plast)" />
+                </div>
+            }
+        }
         }
     </div>
 
     <div class="form-side">
         <span class="a-label">Billede</span>
-        @* TODO (logik): <InputFile> til at vælge et billede, og vis det her bagefter *@
-        <button type="button" class="image-drop">
-            <img src="images/kids/image.svg" alt="" />
-            <span>Tilføj billede</span>
-        </button>
+        @* Tryk på feltet for at vælge et billede. Det gemmes i QuestionFilePath når der trykkes "Gem" (se Services/ImageFile.cs) *@
+        <label class="image-drop">
+            <InputFile accept="image/*" hidden OnChange="PickImage" />
+            @if (string.IsNullOrEmpty(imagePath))
+            {
+                <img src="images/kids/image.svg" alt="" />
+                <span>Tilføj billede</span>
+            }
+            else
+            {
+                <img class="image-preview" src="@imagePath" alt="" />
+            }
+        </label>
 
         <label class="a-label fact-label" for="fact">Vidste du? (vises efter svaret)</label>
-        @* "Vidste du?" findes ikke i databasen endnu, så teksten gemmes ikke *@
-        <textarea id="fact" class="a-input" rows="4">@fact</textarea>
+        <textarea id="fact" class="a-input" rows="4" @bind="fact"></textarea>
 
         <div class="number-fields">
             <div>
@@ -139,10 +181,17 @@
     private int points = 100;
     private string? message;
 
-    // Kun til designet (findes ikke i databasen endnu)
+    // Spørgsmålstypen (navnet på den valgte knap) og tallene til "Gæt tallet"
     private string selectedType = "Flere valg";
-    private bool readAloud = true;
+    private int sliderMax = 100;
+    private int sliderAnswer = 50;
+    private string sliderUnit = string.Empty;
+
+    // "Vidste du?"-teksten (QuestionFact), vises på feedback-skærmen efter svaret
     private string fact = string.Empty;
+
+    // Kun til designet (findes ikke i databasen endnu)
+    private bool readAloud = true;
 
     // Et svar på siden. ID er null for et nyt svar, der ikke er gemt endnu
     private class AnswerRow
@@ -150,18 +199,34 @@
         public Guid? ID { get; set; }
         public string Text { get; set; } = string.Empty;
         public bool Correct { get; set; }
+        public string ImagePath { get; set; } = string.Empty; // Billedvalg og Sortér
+        public string Category { get; set; } = string.Empty;  // Sortér: spanden tingen skal i
     }
     private List<AnswerRow> answers = new();
 
     // ----- Faste lister til designet -----
-    private record QuestionType(string Name, string Icon);
+    // Kind er typen i databasen. "Sandt / falsk" er "flere valg" med præcis 2 svar
+    private record QuestionType(string Name, string Icon, QuestionKind Kind);
     private readonly QuestionType[] questionTypes =
     {
-        new("Flere valg", "images/admin/grid.svg"),
-        new("Sandt / falsk", "images/admin/checkcross.svg"),
-        new("Billedvalg", "images/kids/image.svg"),
-        new("Sortér", "images/kids/bin-dark.svg"),
-        new("Gæt tallet", "images/admin/slider.svg"),
+        new("Flere valg", "images/admin/grid.svg", QuestionKind.MultipleChoice),
+        new("Sandt / falsk", "images/admin/checkcross.svg", QuestionKind.MultipleChoice),
+        new("Billedvalg", "images/kids/image.svg", QuestionKind.PictureChoice),
+        new("Sortér", "images/kids/bin-dark.svg", QuestionKind.Sorting),
+        new("Gæt tallet", "images/admin/slider.svg", QuestionKind.Slider),
+    };
+
+    private QuestionKind Kind => questionTypes.First(t => t.Name == selectedType).Kind;
+    private bool IsTrueFalse => selectedType == "Sandt / falsk";
+
+    // Hvor mange svarfelter typen bruger (de andre gemmes ikke)
+    private int AnswerCount => Kind == QuestionKind.Slider ? 0 : IsTrueFalse ? 2 : answers.Count;
+
+    private string AnswersLabel => Kind switch
+    {
+        QuestionKind.Sorting => "Ting · skriv hvilken spand hver ting skal i",
+        QuestionKind.PictureChoice => "Billeder · markér det rigtige",
+        _ => "Svar · markér det rigtige",
     };
 
     //samme farver og ikoner som svarknapperne på børneskærmen
@@ -192,6 +257,11 @@
             imagePath = string.Empty;
             answers = Enumerable.Range(0, 4).Select(_ => new AnswerRow()).ToList();
             answers[0].Correct = true;
+            selectedType = "Flere valg";
+            sliderMax = 100;
+            sliderAnswer = 50;
+            sliderUnit = string.Empty;
+            fact = string.Empty;
         }
         else
         {
@@ -204,8 +274,15 @@
             points = question.QuestionPointValue;
             imagePath = question.QuestionFilePath;
             answers = question.AnswerOptions
-                .Select(o => new AnswerRow { ID = o.ID, Text = o.AnswerOptionText, Correct = o.Correct })
+                .Select(o => new AnswerRow { ID = o.ID, Text = o.AnswerOptionText, Correct = o.Correct, ImagePath = o.AnswerOptionFilePath, Category = o.Category })
                 .ToList();
+            selectedType = question.QuestionType == QuestionKind.MultipleChoice && answers.Count == 2
+                ? "Sandt / falsk"
+                : questionTypes.First(t => t.Kind == question.QuestionType).Name;
+            sliderMax = question.QuestionType == QuestionKind.Slider ? question.SliderMax : 100;
+            sliderAnswer = question.QuestionType == QuestionKind.Slider ? question.SliderAnswer : 50;
+            sliderUnit = question.SliderUnit;
+            fact = question.QuestionFact;
             while (answers.Count < 4) answers.Add(new AnswerRow()); // altid 4 felter, som i Figma
 
             QuizDTO quiz = await quizService.GetQuizByID(quizID);
@@ -214,6 +291,32 @@
 
         MainPageDTO mainPage = await mainPageService.GetMainPageByID(Guid.Parse(stationID));
         stationName = mainPage.MainPageTitle;
+    }
+
+    // Billeder (se Services/ImageFile.cs). Fejlen vises i beskedfeltet under formularen
+    private async Task PickImage(InputFileChangeEventArgs e)
+    {
+        string? image = await ImageFile.ToDataUrl(e.File);
+        message = image == null ? ImageFile.ErrorText : null;
+        if (image != null) imagePath = image;
+    }
+
+    private async Task PickAnswerImage(InputFileChangeEventArgs e, AnswerRow answer)
+    {
+        string? image = await ImageFile.ToDataUrl(e.File);
+        message = image == null ? ImageFile.ErrorText : null;
+        if (image != null) answer.ImagePath = image;
+    }
+
+    // Sandt / falsk udfylder de to svar, hvis de er tomme
+    private void SelectType(QuestionType type)
+    {
+        selectedType = type.Name;
+        if (IsTrueFalse)
+        {
+            if (string.IsNullOrWhiteSpace(answers[0].Text)) answers[0].Text = "Sandt";
+            if (string.IsNullOrWhiteSpace(answers[1].Text)) answers[1].Text = "Falsk";
+        }
     }
 
     // Kun ét svar kan være det rigtige
@@ -236,6 +339,19 @@
             return;
         }
 
+        // De svarfelter typen bruger og har tekst i
+        List<AnswerRow> used = answers.Take(AnswerCount).Where(a => !string.IsNullOrWhiteSpace(a.Text)).ToList();
+        if (Kind == QuestionKind.Slider && (sliderMax <= 0 || sliderAnswer < 0 || sliderAnswer > sliderMax))
+        {
+            message = "Det rigtige tal skal ligge mellem 0 og det højeste tal";
+            return;
+        }
+        if (Kind == QuestionKind.Sorting && (used.Count < 2 || used.Any(a => string.IsNullOrWhiteSpace(a.Category))))
+        {
+            message = "Skriv mindst 2 ting, og hvilken spand hver ting skal i";
+            return;
+        }
+
         Guid questionID;
         if (IsNew)
         {
@@ -243,7 +359,7 @@
             // Derfor husker vi de ID'er der fandtes før, og finder det nye bagefter.
             List<QuestionDTO> before = await questionService.GetQuestionsByQuizID(quizID);
             await questionService.AddQuestion(new QuestionDTO(Guid.NewGuid(), questionText, imagePath, seconds, order, points,
-                quizID, new List<AnswerOptionDTO>()));
+                quizID, new List<AnswerOptionDTO>(), Kind, sliderMax, sliderAnswer, sliderUnit, fact));
             List<QuestionDTO> after = await questionService.GetQuestionsByQuizID(quizID);
             questionID = after.First(q => before.All(b => b.ID != q.ID)).ID;
         }
@@ -251,14 +367,17 @@
         {
             questionID = Guid.Parse(QuestionID!);
             await questionService.UpdateQuestion(new QuestionDTO(questionID, questionText, imagePath, seconds, order, points,
-                quizID, new List<AnswerOptionDTO>()));
+                quizID, new List<AnswerOptionDTO>(), Kind, sliderMax, sliderAnswer, sliderUnit, fact));
         }
 
         // Svarene: nye gemmes, rettede opdateres, og tømte felter slettes
+        // (felter typen ikke bruger, fx svar 3-4 ved Sandt / falsk, tæller som tomme)
         foreach (AnswerRow answer in answers)
         {
-            bool empty = string.IsNullOrWhiteSpace(answer.Text);
-            AnswerOptionDTO dto = new AnswerOptionDTO(answer.ID ?? Guid.NewGuid(), answer.Text, answer.Correct, questionID);
+            bool empty = !used.Contains(answer);
+            bool correct = Kind != QuestionKind.Sorting && answer.Correct;
+            string category = Kind == QuestionKind.Sorting ? answer.Category : string.Empty;
+            AnswerOptionDTO dto = new AnswerOptionDTO(answer.ID ?? Guid.NewGuid(), answer.Text, correct, questionID, answer.ImagePath, category);
 
             if (answer.ID == null && !empty)
                 await answerOptionService.AddAnswerOption(dto);

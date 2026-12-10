@@ -19,7 +19,12 @@ namespace Infolariet.Shared.DTOMapper
                 question.QuestionPointValue,
                 question.QuizID,
                 // FIX B5 (se bugs.md): børnene mappes til DTO'er
-                question.AnswerOptions.Select(AnswerOptionDTOMapper.ToAnswerOptionDTO).ToList()
+                question.AnswerOptions.Select(AnswerOptionDTOMapper.ToAnswerOptionDTO).ToList(),
+                question.QuestionType,
+                question.SliderMax,
+                question.SliderAnswer,
+                question.SliderUnit,
+                question.QuestionFact
             );
         }
 
@@ -30,6 +35,8 @@ namespace Infolariet.Shared.DTOMapper
             Question question = Question.Create(questionDTO.QuestionText, questionDTO.QuestionOrder, questionDTO.QuizID);
             question.Update(questionDTO.QuestionText, questionDTO.QuestionFilePath, questionDTO.QuestionTimeSeconds,
                 questionDTO.QuestionOrder, questionDTO.QuestionPointValue);
+            question.SetQuestionType(questionDTO.QuestionType, questionDTO.SliderMax, questionDTO.SliderAnswer, questionDTO.SliderUnit);
+            question.SetFact(questionDTO.QuestionFact);
             return question;
         }
 

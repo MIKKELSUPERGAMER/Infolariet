@@ -1,9 +1,15 @@
 @page "/question/{QuestionID}"
 @layout BlankLayout
 @using Client.IServices
+@using Client.Services
+@using Infolariet.Client.Pages.Kids
+@using QuestionType = Infolariet.Domain.Entity.QuestionType
+@implements IDisposable
 @inject NavigationManager Navigation
+@inject TimeProvider Time
 
-@* Figma: "question / multiple choice" og, når der er præcis 2 svar, "question / true or false" *@
+@* Figma: "question / multiple choice" og, når der er præcis 2 svar, "question / true or false".
+   Billedvalg, Gæt tallet og Sortér vises med skærmene i Pages/Kids (afhænger af question.QuestionType) *@
 
 @if (question == null || quiz == null)
 {
@@ -11,11 +17,30 @@
         <p class="k-center k-hint k-muted k-loading">Indlæser...</p>
     </KidsStage>
 }
+else if (timeUp)
+{
+    @* Tiden løb ud: rød skærm. Efter 10 sekunder uden svar går den selv tilbage til stationen *@
+    <TimeUpScreen NextLabel="@(nextQuestion != null ? "Næste spørgsmål" : "Færdig")"
+                  OnNext="NavigateToNextQuestion"
+                  OnQuit="NavigateToStation" />
+}
 else if (IsAnswerSelected && selectedAnswer != null)
 {
     <FeedbackScreen IsCorrect="selectedAnswer.Correct"
                     Points="question.QuestionPointValue"
                     CorrectAnswer="@answerOptions.FirstOrDefault(a => a.Correct)?.AnswerOptionText"
+                    Fact="@question.QuestionFact"
+                    NextLabel="@(nextQuestion != null ? "Næste" : "Færdig")"
+                    OnNext="NavigateToNextQuestion" />
+}
+else if (IsAnswerSelected)
+{
+    @* Gæt tallet og Sortér: der er ikke ét valgt svar, så resultatet står i felterne herunder *@
+    <FeedbackScreen IsCorrect="answeredCorrect"
+                    Points="question.QuestionPointValue"
+                    CorrectAnswer="@correctAnswerText"
+                    Message="@feedbackMessage"
+                    Fact="@question.QuestionFact"
                     NextLabel="@(nextQuestion != null ? "Næste" : "Færdig")"
                     OnNext="NavigateToNextQuestion" />
 }
@@ -25,7 +50,26 @@ else
     <KidsStage @key="question.ID" ThemeColor="@ColorTheme">
         <QuestionBar StationName="@(mainPage?.MainPageTitle)" QuestionText="@question.QuestionText" OnChipClick="() => NavigateToQuiz(quiz.ID)" />
 
-        @if (IsTrueFalse)
+        @* Nedtællingen (alle typer). Når den når 0, vises "Tiden er gået"-skærmen *@
+        <div class="k-pos k-timer k-pop question-timer">@SecondsLeft</div>
+        <p class="k-timer-label k-muted k-enter question-timer-label">sekunder</p>
+
+        @if (question.QuestionType == QuestionType.PictureChoice)
+        {
+            <ProgressLeaves Done="question.QuestionOrder" Total="questions.Count" Top="240" />
+            <PictureChoiceScreen AnswerOptions="answerOptions" OnSelect="SelectAnswerOption" />
+        }
+        else if (question.QuestionType == QuestionType.Slider)
+        {
+            <ProgressLeaves Done="question.QuestionOrder" Total="questions.Count" Top="240" />
+            <SliderScreen Max="question.SliderMax" Unit="@question.SliderUnit" OnAnswer="AnswerSlider" />
+        }
+        else if (question.QuestionType == QuestionType.Sorting)
+        {
+            <ProgressLeaves Done="question.QuestionOrder" Total="questions.Count" Top="210" />
+            <SortingScreen Items="answerOptions" OnSorted="AnswerSorting" />
+        }
+        else if (IsTrueFalse)
         {
             <ProgressLeaves Done="question.QuestionOrder" Total="questions.Count" Top="260" />
 
@@ -49,9 +93,6 @@ else
         }
         else
         {
-            <div class="k-pos k-timer k-pop question-timer">@question.QuestionTimeSeconds</div>
-            <p class="k-timer-label k-muted k-enter question-timer-label">sekunder</p>
-
             <p class="k-points k-enter question-points">@question.QuestionPointValue point</p>
             <ProgressLeaves Done="question.QuestionOrder" Total="questions.Count" Top="490" />
 
@@ -95,6 +136,11 @@ else
     public string ColorTheme = "blue";
 
     public bool IsAnswerSelected { get; set; } = false;
+
+    // Spørgsmålets nedtælling (se Services/Countdown.cs)
+    private Countdown? countdown;
+    private bool timeUp;
+    private int SecondsLeft => countdown?.SecondsLeft ?? question.QuestionTimeSeconds;
     public string Result { get; set; } = "Du har ikke svaret endnu";
 
     QuestionDTO question { get; set; }
@@ -104,6 +150,11 @@ else
     QuizDTO quiz { get; set; }
     MainPageDTO? mainPage { get; set; } //bruges til stationens navn i toppen
     AnswerOptionDTO? selectedAnswer { get; set; } //det svar barnet valgte, bruges af feedback-skærmen
+
+    // Resultatet ved Gæt tallet og Sortér (de har ikke ét valgt svar)
+    private bool answeredCorrect;
+    private string? correctAnswerText; // "Svaret var: ..."
+    private string? feedbackMessage;   // fx "3 af 4 rigtige" (Sortér)
 
     //farver og ikoner til svarknapperne i rækkefølge (Figma: grøn/blad, blå/dråbe, gul/sol, rød/blomst)
     private record AnswerStyle(string Color, string TextColor, string Icon);
@@ -129,11 +180,38 @@ else
 
     protected override async Task OnParametersSetAsync()
     {
+        countdown?.Stop(); // et nyt spørgsmål: den gamle nedtælling må ikke køre videre mens vi henter
         await OnInitializedAsync();
         IsAnswerSelected = false;
         selectedAnswer = null;
+        answeredCorrect = false;
+        correctAnswerText = null;
+        feedbackMessage = null;
+        timeUp = false;
         Result = "Du har ikke svaret endnu";
+        StartCountdown();
     }
+
+    // Blazor genbruger siden fra spørgsmål til spørgsmål (kun QuestionID skifter),
+    // så timeren startes forfra her og ikke kun første gang siden åbnes
+    private void StartCountdown()
+    {
+        countdown ??= new Countdown(Time);
+        countdown.Start(question.QuestionTimeSeconds,
+            onTick: () => _ = InvokeAsync(StateHasChanged),
+            onFinished: () => _ = InvokeAsync(() =>
+            {
+                timeUp = true; // 0 point, ligesom et forkert svar
+                StateHasChanged();
+            }));
+    }
+
+    private void NavigateToStation()
+    {
+        Navigation.NavigateTo("/mainpage/" + quiz.MainPageID); // tilbage til stationens egen side, ikke forsiden
+    }
+
+    public void Dispose() => countdown?.Dispose(); // stop timeren når barnet forlader siden
 
     private void NavigateToQuiz(Guid quizID)
     {
@@ -154,9 +232,42 @@ else
 
     async Task SelectAnswerOption(AnswerOptionDTO answerOption)
     {
+        countdown?.Stop();
         IsAnswerSelected = true;
         selectedAnswer = answerOption;
         if (answerOption.Correct == true)
+        {
+            Result = "Du har svaret korrekt!";
+            ScoreService.Score = ScoreService.Score + question.QuestionPointValue;
+        }
+        else
+        {
+            Result = "Du har svaret forkert!";
+        }
+    }
+
+    // Gæt tallet: rigtigt hvis gættet er højst 10 % af skalaen fra det rigtige tal (dog mindst ét slider-spring)
+    private void AnswerSlider(int guess)
+    {
+        int allowed = Math.Max(SliderScreen.StepFor(question.SliderMax), question.SliderMax / 10);
+        bool correct = Math.Abs(guess - question.SliderAnswer) <= allowed;
+        ShowResult(correct, $"{question.SliderAnswer} {question.SliderUnit}".Trim());
+    }
+
+    // Sortér: point kun hvis alle ting kom i den rigtige spand
+    private void AnswerSorting(int right)
+    {
+        ShowResult(right == answerOptions.Count, null, $"{right} af {answerOptions.Count} rigtige");
+    }
+
+    private void ShowResult(bool correct, string? rightAnswer, string? message = null)
+    {
+        countdown?.Stop();
+        IsAnswerSelected = true;
+        answeredCorrect = correct;
+        correctAnswerText = rightAnswer;
+        feedbackMessage = message;
+        if (correct)
         {
             Result = "Du har svaret korrekt!";
             ScoreService.Score = ScoreService.Score + question.QuestionPointValue;

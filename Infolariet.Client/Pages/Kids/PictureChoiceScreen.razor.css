@@ -8,3 +8,11 @@
 .picture-hint {
     --y: 1290;
 }
+
+/* Et rigtigt billede fylder hele billedfeltet (pladsholder-ikonet er lille og centreret) */
+.picture-photo {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover;
+    border-radius: inherit;
+}

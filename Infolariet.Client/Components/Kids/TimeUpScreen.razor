@@ -1,0 +1,55 @@
+@using Infolariet.Client.Services
+@implements IDisposable
+@inject TimeProvider Time
+
+@* Vises når spørgsmålets tid løber ud: rød skærm hvor barnet vælger at fortsætte eller stoppe.
+   Svarer barnet ikke inden for 10 sekunder, sendes det tilbage til stationens side (OnQuit),
+   så skærmen er klar til det næste barn. *@
+
+<KidsStage Background="#e5484d">
+    <img class="k-pos k-float tu-leaf-1" src="images/kids/feedback-leaf-1.svg" alt="" />
+    <img class="k-pos k-float tu-leaf-2" src="images/kids/feedback-leaf-2.svg" alt="" />
+    <img class="k-pos k-float tu-leaf-3" src="images/kids/feedback-leaf-3.svg" alt="" />
+    <img class="k-pos k-float tu-leaf-4" src="images/kids/feedback-leaf-4.svg" alt="" />
+
+    <div class="k-pos k-pop tu-clock">@countdown.SecondsLeft</div>
+
+    <h1 class="k-center k-feedback-title k-zoom tu-title">Tiden er gået!</h1>
+    <p class="k-center k-enter tu-question">Vil du fortsætte, eller vil du stoppe?</p>
+
+    <button type="button" class="k-pos k-btn k-feedback-next k-enter tu-next" @onclick="Next">@NextLabel</button>
+    <button type="button" class="k-pos k-btn k-enter tu-quit" @onclick="Quit">Afslut</button>
+
+    <p class="k-center k-enter tu-hint">Du kommer tilbage til stationen om @countdown.SecondsLeft sekunder</p>
+</KidsStage>
+
+@code {
+    [Parameter] public string NextLabel { get; set; } = "Næste spørgsmål";
+    [Parameter] public int Seconds { get; set; } = 10;
+    [Parameter] public EventCallback OnNext { get; set; }
+    [Parameter] public EventCallback OnQuit { get; set; } // også når de 10 sekunder er gået
+
+    private Countdown countdown = default!;
+
+    protected override void OnInitialized()
+    {
+        countdown = new Countdown(Time);
+        countdown.Start(Seconds,
+            onTick: () => _ = InvokeAsync(StateHasChanged),
+            onFinished: () => _ = InvokeAsync(OnQuit.InvokeAsync));
+    }
+
+    private async Task Next()
+    {
+        countdown.Stop();
+        await OnNext.InvokeAsync();
+    }
+
+    private async Task Quit()
+    {
+        countdown.Stop();
+        await OnQuit.InvokeAsync();
+    }
+
+    public void Dispose() => countdown.Dispose();
+}

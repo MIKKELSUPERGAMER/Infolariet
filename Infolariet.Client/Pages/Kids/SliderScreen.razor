@@ -1,56 +1,59 @@
-@page "/kids/gaet-tallet"
-@layout BlankLayout
+@* Figma: "question / slider". Vises af Question.razor når spørgsmålet er af typen Gæt tallet.
+   Barnet trækker dråben og trykker "Svar". Om gættet er tæt nok på, afgøres i Question.razor *@
 
-@* Figma: "question / slider".
-   Slideren virker (træk dråben), men "Svar" gør ikke noget endnu.
-   TODO: spørgsmålstypen og det rigtige tal findes ikke i databasen endnu, så skærmen bruger eksempel-data *@
+<div class="k-pos k-value-pill slider-value">@Value @Unit</div>
 
-<KidsStage ThemeColor="#00acc1">
-    <QuestionBar StationName="Drikkevand" StationIcon="drop" QuestionText="Hvor mange liter vand bruger du i et bad?" TextSize="64" />
-
-    <div class="k-pos k-value-pill slider-value">@Value liter</div>
-
-    @for (int i = 0; i < DropCount; i++)
+@for (int i = 0; i < DropCount; i++)
+{
+    if (i < FilledDrops)
     {
-        if (i < FilledDrops)
-        {
-            <span class="k-pos k-mask k-drop-on slider-drop" style="--x:@(780 + i * 130)"></span>
-        }
-        else
-        {
-            <img class="k-pos slider-drop" style="--x:@(780 + i * 130)" src="images/kids/slider-drop-off.svg" alt="" />
-        }
+        <span class="k-pos k-mask k-drop-on slider-drop" style="--x:@(780 + i * 130)"></span>
     }
+    else
+    {
+        <img class="k-pos slider-drop" style="--x:@(780 + i * 130)" src="images/kids/slider-drop-off.svg" alt="" />
+    }
+}
 
-    <div class="k-pos k-track slider-track"></div>
-    <div class="k-pos k-track-fill slider-fill" style="--w:@FillWidth"></div>
-    <div class="k-pos k-knob slider-knob" style="--x:@(380 + FillWidth - 60)">
-        <img src="images/kids/slider-knob-drop.svg" alt="" />
-    </div>
-    <input class="k-pos k-range slider-range" type="range" min="0" max="@Max" step="5" aria-label="Antal liter"
-           @bind="Value" @bind:event="oninput" />
+<div class="k-pos k-track slider-track"></div>
+<div class="k-pos k-track-fill slider-fill" style="--w:@FillWidth"></div>
+<div class="k-pos k-knob slider-knob" style="--x:@(380 + FillWidth - 60)">
+    <img src="images/kids/slider-knob-drop.svg" alt="" />
+</div>
+<input class="k-pos k-range slider-range" type="range" min="0" max="@Max" step="@Step" aria-label="Dit gæt"
+       @bind="Value" @bind:event="oninput" />
 
-    <p class="k-pos k-slider-label k-muted slider-min">0</p>
-    <p class="k-pos k-slider-label k-muted slider-max">@Max liter</p>
+<p class="k-pos k-slider-label k-muted slider-min">0</p>
+<p class="k-pos k-slider-label k-muted slider-max">@Max @Unit</p>
 
-    <p class="k-center k-hint-lg k-muted slider-hint">Træk dråben for at gætte</p>
+<p class="k-center k-hint-lg k-muted slider-hint">Træk dråben for at gætte</p>
 
-    <button type="button" class="k-pos k-btn k-btn-green k-answer-button slider-answer" @onclick="Answer">
-        Svar
-    </button>
-</KidsStage>
+<button type="button" class="k-pos k-btn k-btn-green k-answer-button slider-answer" @onclick="() => OnAnswer.InvokeAsync(Value)">
+    Svar
+</button>
 
 @code {
-    private const int Max = 200;
+    [Parameter] public int Max { get; set; } = 100;
+    [Parameter] public string Unit { get; set; } = string.Empty;
+    [Parameter] public EventCallback<int> OnAnswer { get; set; }
+
     private const int DropCount = 8;
 
-    private int Value { get; set; } = 60;
+    // Små tal kan gættes præcist, store tal i spring af 5
+    public static int StepFor(int max) => max <= 50 ? 1 : 5;
+    private int Step => StepFor(Max);
 
-    private int FillWidth => 1800 * Value / Max; //heltal, så CSS'en ikke får komma-decimaler (dansk kultur)
-    private int FilledDrops => (int)Math.Ceiling(DropCount * (double)Value / Max);
+    private int Value { get; set; }
+    private int? startedForMax;
 
-    private void Answer()
+    protected override void OnParametersSet()
     {
-        // TODO: sammenlign med det rigtige tal og vis feedback-skærmen
+        // Siden tegnes igen hvert sekund (timeren), så gættet må kun sættes i midten når spørgsmålet skifter
+        if (startedForMax == Max) return;
+        startedForMax = Max;
+        Value = Max / 2 / Step * Step;
     }
+
+    private int FillWidth => Max > 0 ? 1800 * Value / Max : 0; //heltal, så CSS'en ikke får komma-decimaler (dansk kultur)
+    private int FilledDrops => Max > 0 ? (int)Math.Ceiling(DropCount * (double)Value / Max) : 0;
 }

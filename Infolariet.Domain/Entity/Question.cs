@@ -13,6 +13,15 @@ namespace Infolariet.Domain.Entity
         public int QuestionOrder { get; private set; }
         public int QuestionPointValue { get; private set; }
 
+        // Spørgsmålstype (se QuestionType.cs). Slider-felterne bruges kun af "Gæt tallet"
+        public QuestionType QuestionType { get; private set; } = QuestionType.MultipleChoice;
+        public int SliderMax { get; private set; }
+        public int SliderAnswer { get; private set; }
+        public string SliderUnit { get; private set; } = string.Empty;
+
+        // "Vidste du?"-teksten der vises efter svaret (tom = ingen boks)
+        public string QuestionFact { get; private set; } = string.Empty;
+
         //EF
         public virtual Quiz Quiz { get; private set; }
         public Guid QuizID { get; private set; }
@@ -45,6 +54,30 @@ namespace Infolariet.Domain.Entity
             QuestionTimeSeconds = questionTimeSeconds > 0 ? questionTimeSeconds : QuestionTimeSeconds; // 0 sek. ville ødelægge timeren
             QuestionOrder = questionOrder;
             QuestionPointValue = questionPointValue;
+        }
+
+        public void SetFact(string fact)
+        {
+            QuestionFact = fact?.Trim() ?? string.Empty;
+        }
+
+        // Sætter spørgsmålstypen. For "Gæt tallet" skal der være et højeste tal (over 0),
+        // og det rigtige tal holdes inden for 0 til det højeste tal.
+        public void SetQuestionType(QuestionType questionType, int sliderMax, int sliderAnswer, string sliderUnit)
+        {
+            QuestionType = questionType;
+            if (questionType == QuestionType.Slider)
+            {
+                SliderMax = sliderMax > 0 ? sliderMax : 100;
+                SliderAnswer = Math.Clamp(sliderAnswer, 0, SliderMax);
+                SliderUnit = sliderUnit?.Trim() ?? string.Empty;
+            }
+            else
+            {
+                SliderMax = 0;
+                SliderAnswer = 0;
+                SliderUnit = string.Empty;
+            }
         }
     }
 }

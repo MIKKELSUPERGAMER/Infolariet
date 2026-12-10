@@ -55,7 +55,8 @@ namespace Infolariet.Infrastructure.Data
         protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
         {
             optionsBuilder //denne blok er så den lader os oprette seed data, normalt lader den kun en oprette seed data som er fast, men da vi opretter random Guid for hver entity så giver den en warning, denne blok ignorer den warning (warnings i EF er basically en error, stopper oprettelse af databasen)
-                .UseSqlServer("Server=infolariet-db,1433;Database=InfolarietDB;User ID=sa;Password=YourStrong!Passw0rd;TrustServerCertificate=True;") //der skal ikke stå connectionstring 3 steder...
+                // Connectionstringen står kun i Infolariet.API/appsettings.json ("ConnectionStrings:Default").
+                // API'en sætter den i DependencyInjection.cs, og EF-værktøjerne (migrations) i InfolarietDbContextFactory.cs
                 .ConfigureWarnings(w =>
                     w.Ignore(RelationalEventId.PendingModelChangesWarning));
         }

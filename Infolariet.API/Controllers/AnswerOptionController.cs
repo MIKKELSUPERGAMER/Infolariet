@@ -68,6 +68,7 @@ namespace Infolariet.API.Controllers
             if (answerOption == null) return NotFound();
 
             answerOption.Update(answerOptionDTO.AnswerOptionText, answerOptionDTO.Correct);
+            answerOption.SetPictureAndCategory(answerOptionDTO.AnswerOptionFilePath, answerOptionDTO.Category);
             await _answerOptionRepository.UpdateAnswerOptionAsync(answerOption);
             return NoContent();
         }

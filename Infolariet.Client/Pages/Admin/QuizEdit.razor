@@ -2,6 +2,7 @@
 @page "/admin/quiz/{QuizID}"
 @layout AdminLayout
 @using Client.IServices
+@using Client.Services
 @inject NavigationManager Navigation
 @inject IJSRuntime JS
 
@@ -46,8 +47,9 @@
 
     <div>
         <span class="a-label">Billede</span>
-        @* TODO (logik): <InputFile> til at vælge et billede (QuizFilePath) *@
-        <button type="button" class="a-image-drop">
+        @* Tryk på feltet for at vælge et billede. Det gemmes i QuizFilePath når der trykkes "Gem" (se Services/ImageFile.cs) *@
+        <label class="a-image-drop">
+            <InputFile accept="image/*" hidden OnChange="PickImage" />
             @if (string.IsNullOrEmpty(imagePath))
             {
                 <img src="images/kids/image.svg" alt="" />
@@ -57,7 +59,11 @@
             {
                 <img class="image-preview" src="@imagePath" alt="" />
             }
-        </button>
+        </label>
+        @if (imageError != null)
+        {
+            <p class="a-hint">@imageError</p>
+        }
     </div>
 </section>
 
@@ -104,6 +110,14 @@
     private string title = string.Empty;
     private string text = string.Empty;
     private string imagePath = string.Empty;
+    private string? imageError;
+
+    private async Task PickImage(InputFileChangeEventArgs e)
+    {
+        string? image = await ImageFile.ToDataUrl(e.File);
+        imageError = image == null ? ImageFile.ErrorText : null;
+        if (image != null) imagePath = image;
+    }
     private List<HiScoreEntryDTO> hiScores = new();
 
     protected override async Task OnParametersSetAsync()
@@ -129,7 +143,7 @@
 
     private async Task Save()
     {
-        QuizDTO updatedQuiz = quiz! with { QuizTitle = title, QuizText = text };
+        QuizDTO updatedQuiz = quiz! with { QuizTitle = title, QuizText = text, QuizFilePath = imagePath };
         await quizService.UpdateQuiz(updatedQuiz);
         Navigation.NavigateTo($"admin/stationer/{stationID}");
     }

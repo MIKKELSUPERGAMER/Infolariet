@@ -175,6 +175,17 @@
     height: 36px;
 }
 
+/* Det valgte billede fylder hele feltet */
+.image-drop {
+    overflow: hidden;
+}
+
+.image-drop .image-preview {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
 .fact-label {
     margin-top: 18px;
 }
@@ -194,4 +205,38 @@
 .danger-zone {
     max-width: 940px;
     margin-top: 20px;
+}
+
+/* ---------- Billedvalg, Sortér og Gæt tallet ---------- */
+
+/* Spanden under hvert svar ved Sortér */
+.answer-extra {
+    display: flex;
+    gap: 14px;
+    margin: 6px 0 0 46px;
+}
+
+.answer-extra .a-input {
+    flex: 1;
+    height: 38px;
+    font-size: 16px;
+}
+
+/* Billedet vises i knappen, når der er valgt et */
+.answer-image img:not([src="images/kids/image.svg"]) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.slider-fields {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 12px;
+    margin-top: 24px;
+}
+
+.slider-fields .a-input {
+    height: 42px;
 }

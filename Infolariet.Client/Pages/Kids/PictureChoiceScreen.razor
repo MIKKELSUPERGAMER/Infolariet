@@ -1,29 +1,36 @@
-@page "/kids/billedvalg"
-@layout BlankLayout
+@* Figma: "question / picture choice". Vises af Question.razor når spørgsmålet er af typen Billedvalg.
+   Et kort med billede og tekst for hvert svar. Kortene står til højre for timeren, så 2, 3 eller 4 svar passer. *@
 
-@* Figma: "question / picture choice".
-   TODO: databasen har endnu ingen spørgsmålstype eller billeder på svarene, så skærmen bruger eksempel-data fra designet *@
-
-<KidsStage ThemeColor="#1e88e5">
-    <QuestionBar StationName="Fjord & Hav" StationIcon="fish" QuestionText="Hvilket dyr lever i fjorden?" />
-
-    <ProgressLeaves Done="3" Total="5" Top="240" />
-
-    @for (int i = 0; i < pictures.Length; i++)
-    {
-        string picture = pictures[i];
-        <button type="button" class="k-pos k-picture-card picture-card @(selected == picture ? "k-selected" : "")" style="--x:@(120 + i * 800)" @onclick="() => selected = picture">
-            <span class="k-picture">
+@for (int i = 0; i < AnswerOptions.Count; i++)
+{
+    AnswerOptionDTO answerOption = AnswerOptions[i];
+    <button type="button" class="k-pos k-picture-card picture-card" style="--x:@CardX(i); --w:@CardWidth" @onclick="() => OnSelect.InvokeAsync(answerOption)">
+        <span class="k-picture">
+            @if (string.IsNullOrEmpty(answerOption.AnswerOptionFilePath))
+            {
                 <img src="images/kids/pc-image.svg" alt="" />
-            </span>
-            <span class="k-picture-label">@picture</span>
-        </button>
-    }
+            }
+            else
+            {
+                <img class="picture-photo" src="@answerOption.AnswerOptionFilePath" alt="@answerOption.AnswerOptionText" />
+            }
+        </span>
+        <span class="k-picture-label">@answerOption.AnswerOptionText</span>
+    </button>
+}
 
-    <p class="k-center k-hint-lg k-muted picture-hint">Tryk på det rigtige billede</p>
-</KidsStage>
+<p class="k-center k-hint-lg k-muted picture-hint">Tryk på det rigtige billede</p>
 
 @code {
-    private readonly string[] pictures = { "Krabbe", "Kamel", "Ugle" };
-    private string? selected;
+    [Parameter] public List<AnswerOptionDTO> AnswerOptions { get; set; } = new();
+    [Parameter] public EventCallback<AnswerOptionDTO> OnSelect { get; set; }
+
+    // Området til kortene i Figma-pixels (til højre for timeren)
+    private const int AreaX = 480;
+    private const int AreaWidth = 2000;
+    private const int Gap = 60;
+
+    private int Count => Math.Max(1, AnswerOptions.Count);
+    private int CardWidth => Math.Min(720, (AreaWidth - (Count - 1) * Gap) / Count);
+    private int CardX(int i) => AreaX + (AreaWidth - (Count * CardWidth + (Count - 1) * Gap)) / 2 + i * (CardWidth + Gap);
 }

@@ -9,6 +9,10 @@ namespace Infolariet.Domain.Entity
         public string AnswerOptionText { get; private set; } = string.Empty;
         public bool Correct { get; private set; }
 
+        // Billede til "Billedvalg" og "Sortér", og spanden tingen skal i ved "Sortér" (fx "Plast")
+        public string AnswerOptionFilePath { get; private set; } = string.Empty;
+        public string Category { get; private set; } = string.Empty;
+
         //EF
         public virtual Question Question { get; private set; }
         public Guid QuestionID { get; private set; }
@@ -33,6 +37,12 @@ namespace Infolariet.Domain.Entity
         {
             AnswerOptionText = answerOptionText;
             Correct = correct;
+        }
+
+        public void SetPictureAndCategory(string filePath, string category)
+        {
+            AnswerOptionFilePath = filePath?.Trim() ?? string.Empty;
+            Category = category?.Trim() ?? string.Empty;
         }
     }
 }

@@ -3,6 +3,7 @@
 @page "/admin/stationer/{StationID}/ny-infoside"
 @layout AdminLayout
 @using Client.IServices
+@using Client.Services
 @inject NavigationManager Navigation
 @inject IJSRuntime JS
 
@@ -36,8 +37,9 @@
 
     <div>
         <span class="a-label">Billede</span>
-        @* TODO (logik): <InputFile> til at vælge et billede (InfoPageFilePath) *@
-        <button type="button" class="a-image-drop">
+        @* Tryk på feltet for at vælge et billede. Det gemmes i InfoPageFilePath når der trykkes "Gem" (se Services/ImageFile.cs) *@
+        <label class="a-image-drop">
+            <InputFile accept="image/*" hidden OnChange="PickImage" />
             @if (string.IsNullOrEmpty(imagePath))
             {
                 <img src="images/kids/image.svg" alt="" />
@@ -47,7 +49,11 @@
             {
                 <img class="image-preview" src="@imagePath" alt="" />
             }
-        </button>
+        </label>
+        @if (imageError != null)
+        {
+            <p class="a-hint">@imageError</p>
+        }
     </div>
 </section>
 
@@ -106,6 +112,14 @@
     private string title = string.Empty;
     private string text = string.Empty;
     private string imagePath = string.Empty;
+    private string? imageError;
+
+    private async Task PickImage(InputFileChangeEventArgs e)
+    {
+        string? image = await ImageFile.ToDataUrl(e.File);
+        imageError = image == null ? ImageFile.ErrorText : null;
+        if (image != null) imagePath = image;
+    }
     private List<InfoSubPageDTO> subPages = new();
 
     protected override async Task OnParametersSetAsync()

@@ -14,6 +14,12 @@ namespace Infolariet.Shared.DTO
         int QuestionPointValue,
         Guid QuizID,
         // FIX B5 (se bugs.md): listen er nu DTO'er i stedet for Domain-entities (ingen JSON-løkker)
-        List<AnswerOptionDTO> AnswerOptions
+        List<AnswerOptionDTO> AnswerOptions,
+        // Spørgsmålstypen. Har standardværdier, så "flere valg" virker som før
+        QuestionType QuestionType = QuestionType.MultipleChoice,
+        int SliderMax = 0,
+        int SliderAnswer = 0,
+        string SliderUnit = "",
+        string QuestionFact = "" // "Vidste du?" efter svaret
         );
 }

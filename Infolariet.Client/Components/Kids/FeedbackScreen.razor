@@ -31,6 +31,10 @@
     {
         <div class="k-feedback-pill k-pop fb-pill">+@Points point</div>
     }
+    else if (!string.IsNullOrEmpty(Message))
+    {
+        <div class="k-feedback-pill k-wrong-pill k-pop fb-pill">@Message</div>
+    }
     else if (!string.IsNullOrEmpty(CorrectAnswer))
     {
         <div class="k-feedback-pill k-wrong-pill k-pop fb-pill">Svaret var: @CorrectAnswer</div>
@@ -53,7 +57,8 @@
     [Parameter] public bool IsCorrect { get; set; }
     [Parameter] public int Points { get; set; }
     [Parameter] public string? CorrectAnswer { get; set; }
-    [Parameter] public string? Fact { get; set; } // TODO: "Vidste du?"-tekst findes ikke i databasen endnu, så boksen vises kun hvis der er en tekst
+    [Parameter] public string? Message { get; set; } // vises i stedet for "Svaret var: ..." (fx "3 af 4 rigtige" ved Sortér)
+    [Parameter] public string? Fact { get; set; } // "Vidste du?"-teksten (QuestionFact). Boksen vises kun hvis der er en tekst
     [Parameter] public string NextLabel { get; set; } = "Næste";
     [Parameter] public EventCallback OnNext { get; set; }
 

@@ -14,7 +14,7 @@ public class TestDb : InfolarietDbContext
     {
     }
 
-    // InfolarietDbContext sætter selv UseSqlServer her. Det slår vi fra i tests.
+    // InfolarietDbContext slår en SQL Server-advarsel fra her. Den er ligegyldig for databasen i hukommelsen.
     protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
     {
     }
